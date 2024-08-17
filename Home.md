@@ -1,3 +1,17 @@
+---
+title: "geohash precision table"
+format: revealjs
+include-in-header: 
+  text: |
+    <style>
+      .custom-small table {
+        font-size: .5em
+      }
+    </style>
+---
+
+## 
+
 # Welcome to the "Huawei Solar HEMS" Wiki!
 
 Please note that the provided custom template sensors are based on a setup with one inverter and two batteries. This is reflected throughout the [README](https://github.com/heinemannj/huawei_solar_hems/blob/main/README.md) and these Wiki Pages.
@@ -11,11 +25,7 @@ These definitions are used in the naming convention of the custom template senso
 | ----------------------------------------------------------------------------------------------- |
 | ![Dashboard-6](https://github.com/heinemannj/huawei_solar_ems/blob/main/assets/dashboard-6.png) |
 
-<style>
-{
-  font-size:0.5em
-}
-</style>
+::: custom-small
 
 |Address  |Sensor                                  |Unit|Calculation                                                                |Note          |Usage|
 | -------:| -------------------------------------- | --:| ------------------------------------------------------------------------- | --------------- | ------ |
