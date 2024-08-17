@@ -13,13 +13,13 @@ These definitions are used in the naming convention of the custom template senso
 
 |<sup>Address  |<sup>Sensor                                  |<sup>Unit|<sup>Calculation                                                                |<sup>Note          |<sup>Usage|
 | -------:| -------------------------------------- | --:| ------------------------------------------------------------------------- | --------------- | ------ |
-|<sup>**32064**|<sup>Inverter_Input_Power                    |<sup>W   |                                                                           |In(+)          |Power&#160;Flows&#160;(Now)|
+|<sup>**32064**|<sup>Inverter_Input_Power                    |<sup>W   |                                                                           |<sup>In(+)          |<sup>Power&#160;Flows&#160;(Now)|
 |         |<sup>**Inverter_Input_Power_Corrected**      |<sup>W   |<sup>= [32064] * n                                                    |<sup>In(+)          ||
-|<sup>**32080**|<sup>**Inverter_Active_Power**               |<sup>W   |                                                                           |In(-)<br>Out(+)||
-|<sup>37765    |<sup>Battery_Charge_Discharge_Power          |<sup>W   |                                                                           |In(+)<br>Out(-)||
-|         |<sup>Battery_Charge_Discharge_Power_with_Loss|<sup>W   |<sup>= [32064] * n - [32080]                                                    |In(+)<br>Out(-)||
-|<sup>**37113**|<sup>**Power_Meter_Active_Power**            |<sup>W   |                                                                           |In(-)<br>Out(+)||
-|         |<sup>House_Consumption_Power                 |<sup>W   |<sup>= [32064] - **(** [32064] - [32080] **)** - [37113]<br>= [32080] - [37113] |In(+)          ||
+|<sup>**32080**|<sup>**Inverter_Active_Power**               |<sup>W   |                                                                           |<sup>In(-)<br>Out(+)||
+|<sup>37765    |<sup>Battery_Charge_Discharge_Power          |<sup>W   |                                                                           |<sup>In(+)<br>Out(-)||
+|         |<sup>Battery_Charge_Discharge_Power_with_Loss|<sup>W   |<sup>= [32064] * n - [32080]                                                    |<sup>In(+)<br>Out(-)||
+|<sup>**37113**|<sup>**Power_Meter_Active_Power**            |<sup>W   |                                                                           |<sup>In(-)<br>Out(+)||
+|         |<sup>House_Consumption_Power                 |<sup>W   |<sup>= [32064] - **(** [32064] - [32080] **)** - [37113]<br>= [32080] - [37113] |<sup>In(+)          ||
 |         |                                        |    |                                                                           |               ||
 |         |<sup>Solar_Yield_not_Corrected               |<sup>kWh |<sup>= Riemann_Integration( [32064] )                                           |               ||
 |         |<sup>Solar_Yield                             |<sup>kWh |<sup>= Riemann_Integration( [32064] * n )                                       |               ||
