@@ -8,6 +8,7 @@ The diagram and the table below shows the definitions and calculations used for 
 These definitions are used in the naming convention of the custom template sensors included in the "Huawei Solar HEMS packages".
 
 <span style="font-size:0.5em;">
+
 | Dashboard: Level 6                                                                              |
 | ----------------------------------------------------------------------------------------------- |
 | ![Dashboard-6](https://github.com/heinemannj/huawei_solar_ems/blob/main/assets/dashboard-6.png) |
@@ -42,4 +43,5 @@ These definitions are used in the naming convention of the custom template senso
 |         |                                        |    |                                                                           |               ||
 |37004    |Battery_State_of_Capacity               |%   |                                                                           |               ||
 |         |Solar_Yield_Self_Sufficiency_Total      |%   |=&#160;Solar_Yield_Self_Use_Total&#160;/&#160;House_Consumption_Energy_Total<br>= ( [32106] - [37119] ) / ( [32106] + [37121] - [37119] )                                                                           |               ||
+
 </span>
