@@ -12,8 +12,8 @@ These definitions are used in the naming convention of the custom template senso
 | ![Dashboard-6](https://github.com/heinemannj/huawei_solar_ems/blob/main/assets/dashboard-6.png) |
 
 |Address  |Sensor                                  |Unit|Calculation                                                                |Note          |Usage|
-| -------:| -------------------------------------- | --:| ------------------------------------------------------------------------- | --------------- | --- |
-|**32064**|Inverter_Input_Power                    |W   |                                                                           |In (+)           ||
+| -------:| -------------------------------------- | --:| ------------------------------------------------------------------------- | --------------- | ------ |
+|**32064**|Inverter_Input_Power                    |W   |                                                                           |In (+)           |Power Flows (Now)|
 |         |**Inverter_Input_Power_Corrected**      |W   |= [32064] * n                                                              |In (+)           ||
 |**32080**|**Inverter_Active_Power**               |W   |                                                                           |In (-)<br>Out (+)||
 |37765    |Battery_Charge_Discharge_Power          |W   |                                                                           |In (+)<br>Out (-)||
