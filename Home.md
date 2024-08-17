@@ -11,7 +11,7 @@ These definitions are used in the naming convention of the custom template senso
 | ----------------------------------------------------------------------------------------------- |
 | ![Dashboard-6](https://github.com/heinemannj/huawei_solar_ems/blob/main/assets/dashboard-6.png) |
 
-|<sup>Address  |<sup>Sensor                                  |<sup>Unit|<sup>Calculation                                                                |<sup>Note          |<sup>Usage|
+|<sup>Reg  |<sup>Sensor                                  |<sup>Unit|<sup>Calculation                                                                |<sup>Note          |<sup>Usage|
 | -------:| -------------------------------------- | --:| ------------------------------------------------------------------------- | --------------- | ------ |
 |<sup>**32064**|<sup>Inverter_Input_Power                    |<sup>W   |                                                                           |<sup>In(+)          |<sup>Power&#160;Flows&#160;(Now)|
 |         |<sup>**Inverter_Input_Power_Corrected**      |<sup>W   |<sup>= [32064] * n                                                    |<sup>In(+)          ||
