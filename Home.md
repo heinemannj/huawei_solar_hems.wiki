@@ -7,7 +7,7 @@ Please note that the provided custom template sensors are based on a setup with 
 The diagram and the table below shows the definitions and calculations used for the power- and energy flows between the Solar PV, House, Batteries, and Grid.
 These definitions are used in the naming convention of the custom template sensors included in the "Huawei Solar HEMS packages".
 
-<span style="font-size:0.5em;">
+<span style='font-size:0.5em;'>
 
 | Dashboard: Level 6                                                                              |
 | ----------------------------------------------------------------------------------------------- |
