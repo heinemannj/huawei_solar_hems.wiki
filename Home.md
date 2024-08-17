@@ -40,4 +40,4 @@ These definitions are used in the naming convention of the custom template senso
 |         |<sup>Solar_Yield_Self_Use_Total              |<sup>kWh |<sup>= [32106] - [37119]                                                        |               ||
 |         |                                        |    |                                                                           |               ||
 |<sup>37004    |<sup>Battery_State_of_Capacity               |<sup>%   |                                                                           |               ||
-|         |<sup>Solar_Yield_Self_Sufficiency_Total      |<sup>%   |<sup>=&#160;Solar_Yield_Self_Use_Total&#160;/&#160;House_Consumption_Energy_Total<br>= ( [<sup>32106] - [37119] ) / ( [32106] + [37121] - [37119] )                                                                           |               ||
+|         |<sup>Solar_Yield_Self_Sufficiency_Total      |<sup>%   |<sup>=&#160;Solar_Yield_Self_Use_Total&#160;/&#160;House_Consumption_Energy_Total<br>= ( [32106] - [37119] ) / ( [32106] + [37121] - [37119] )                                                                           |               ||
