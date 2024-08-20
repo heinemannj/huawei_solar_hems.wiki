@@ -23,6 +23,7 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>**Batteries_Charge_Discharge_Power_with_Loss**|<sub>W|<sub>= [32064] - [32080]|<sub>In(+)<br>Out(-)|<sub>Power&#160;Flows&#160;(Now)|
 |<sub>**37113**|<sub>**Power_Meter_Active_Power**|<sub>W||<sub>In(-)<br>Out(+)|<sub>Power&#160;Flows&#160;(Now)|
 ||<sub>**House_Consumption_Power**|<sub>W|<sub>= [32064] - **(** [32064] - [32080] **)** - [37113]<br>= [32080] - [37113]|<sub>In(+)|<sub>Power&#160;Flows&#160;(Now)|
+||<sub>**Batteries_Charge_from_Grid_Power_with_Loss**|<sub>W|<sub>if([32080] < 0)<br>= - [32080]|<sub>In(+)||
 |||||||
 |<sub>**32108**|<sub>Inverter_Total_DC_Input_Energy<br>**Solar_Yield_Total <sup>1**|<sub>kWh||||
 ||<sub>Solar_Yield_Daily|<sub>kWh|<sub>= UM[32108]||<sub>Energy&#160;Flows&#160;(Now)<br>Solar&#160;Yield&#160;-&#160;Usage&#160;(Today)<br>Inverter - Input/Output (Today)|
