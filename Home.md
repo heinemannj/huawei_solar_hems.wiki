@@ -32,7 +32,7 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>Batteries_Discharge_Power_Average_last_24h|<sub>W|<sub>= stat(-min(0, [32064] - [32080]), mean, 24h)|<sub>Out(+)||
 |||||||
 |<sub>32108|<sub>Inverter_Total_DC_Input_Energy|<sub>kWh||||
-||<sub>**Solar_Yield <sup>3**|<sub>kWh|<sub>= Riemann_Integration( [32064]*n )|||
+||<sub>**Solar_Yield <sup>3**|<sub>kWh|<sub>= Integration([32064]*n, left)|||
 ||<sub>Solar_Yield_Daily|<sub>kWh|<sub>= UM[<sup>3 </sup>Solar_Yield]||<sub>Energy&#160;Flows&#160;(Now)<br>Solar&#160;Yield&#160;-&#160;Usage&#160;(Today)<br>Inverter - Input/Output (Today)|
 ||<sub>~FusionSolar_Yield_Total~|<sub>kWh|<sub>= [32106] + [37066] - [37068]|||
 ||<sub>~FusionSolar_Yield_Daily~|<sub>kWh|<sub>= [32114] + [37015] - [37017]|||
@@ -43,7 +43,7 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>**37121**|<sub>**Power_Meter_Consumption**|<sub>kWh||||
 ||<sub>Power_Meter_Consumption_Energy_Daily|<sub>kWh|<sub>= UM[37121]||<sub>Energy&#160;Flows&#160;(Now)<br>House&#160;-&#160;Consumption&#160;(Today)|
 |<sub>37066|<sub>Batteries_Total_Charge|<sub>kWh||||
-|<sub>37066|<sub>Batteries_Charge_from_Grid_Energy_total|<sub>kWh|<sub>= Riemann_Integration(Batteries_Charge_from_Grid_Power)|||
+|<sub>37066|<sub>Batteries_Charge_from_Grid_Energy_total|<sub>kWh|<sub>= Integration(Batteries_Charge_from_Grid_Power, left)|||
 |<sub>37068|<sub>Batteries_Total_Discharge|<sub>kWh||||
 |<sub>37015|<sub>Batteries_Day_Charge|<sub>kWh|||<sub>Inverter - Input/Output (Today)|
 ||<sub>Batteries_Day_Charge_with_Loss|<sub>kWh|<sub>= [37015] + <sup>5 </sup>bat_in_loss||<sub>Energy&#160;Flows&#160;(Now)<br>Solar&#160;Yield&#160;-&#160;Usage&#160;(Today)|
