@@ -64,5 +64,5 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>Batteries_State_of_Capacity_remaining_Charge_Energy|<sub>kWh|<sub>= [37758] * 1.15 * (1 - [37760] / 100)||<sub>Diagnostic - Batteries|
 ||<sub>Batteries_State_of_Capacity_remaining_Charge_Time|<sub>h|<sub>= bat_soc_energy_remaining / bat_charge_power_average_last_30mins / 1000||<sub>Diagnostic - Batteries|
 ||<sub>Batteries_State_of_Capacity_remaining_Discharge_Time|<sub>h|<sub>= bat_soc_energy / bat_discharge_power_average_last_24h / 1000||<sub>Diagnostic - Batteries|
-||<sub>Solar_Yield_Self_Sufficiency_Total|<sub>%|<sub>=&#160;<sup>8 </sup>Self_Use&#160;/&#160;<sup>7 </sup>House_Consumption<br>= ( [32106] - [37119] ) / ( [32106] + [37121] - [37119] )||<sub>Solar&#160;Yield&#160;-&#160;Self&#160;Sufficiency|
+||<sub>Solar_Yield_Self_Sufficiency_Total|<sub>%|<sub>=&#160;<sup>8 </sup>Self_Use&#160;/&#160;<sup>7 </sup>House_Consumption<br>=&#160;(&#160;[32106]&#160;-&#160;[37119]&#160;)&#160;/&#160;(&#160;[32106]&#160;+&#160;[37121]&#160;-&#160;[37119]&#160;)||<sub>Solar&#160;Yield&#160;-&#160;Self&#160;Sufficiency|
 |<sub>32087|<sub>Inverter_Internal_Temperature|<sub>%|||<sub>Diagnostic&#160;-&#160;Inverter|
