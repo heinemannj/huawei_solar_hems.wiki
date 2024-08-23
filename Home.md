@@ -43,7 +43,7 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>**37121**|<sub>**Power_Meter_Consumption**|<sub>kWh||||
 ||<sub>Power_Meter_Consumption_Energy_Daily|<sub>kWh|<sub>= UM[37121]||<sub>Energy&#160;Flows&#160;(Now)<br>House&#160;-&#160;Consumption&#160;(Today)|
 |<sub>37066|<sub>Batteries_Total_Charge|<sub>kWh||||
-|<sub>37066|<sub>Batteries_Charge_from_Grid_Energy_total|<sub>kWh|<sub>= Integration(Batteries_Charge_from_Grid_Power, left)|||
+|<sub>37066|<sub>Batteries_Charge_from_Grid_Energy_total|<sub>kWh|<sub>=&#160;Integration(Batteries_Charge_from_Grid_Power,&#160;left)|||
 |<sub>37068|<sub>Batteries_Total_Discharge|<sub>kWh||||
 |<sub>37015|<sub>Batteries_Day_Charge|<sub>kWh|||<sub>Inverter - Input/Output (Today)|
 ||<sub>Batteries_Day_Charge_with_Loss|<sub>kWh|<sub>= [37015] + <sup>5 </sup>bat_in_loss||<sub>Energy&#160;Flows&#160;(Now)<br>Solar&#160;Yield&#160;-&#160;Usage&#160;(Today)|
