@@ -74,7 +74,7 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>House_Consumption_Energy_Total <sup>7|<sub>kWh|<sub>= [32106] + [37121] - [37119]|||
 ||<sub>House_Consumption_Energy_Daily|<sub>kWh|<sub>= [32114] + UM[37121] - UM[37119]||<sub>Energy&#160;Flows&#160;(Now)<br>House&#160;-&#160;Consumption&#160;(Today)|
 ||<sub>House_Consumption_Solar_Energy_Daily|<sub>kWh|<sub>= UM[32108] - [37015] - <sup>5 </sup>bat_in_loss - UM[37119]||<sub>Solar&#160;Yield&#160;-&#160;Usage&#160;(Today)|
-||<sub>Solar_Yield_Self_Use_Total <sup>8|<sub>kWh|<sub>= [32106] - [37119]||<sub>Solar&#160;Yield&#160;-&#160;Self&#160;Use|
+||<sub>Solar_Yield_Self_Use_Total <sup>8</sup><br>Inverter_Yield_Self_Use_Total|<sub>kWh|<sub>= [32106] - [37119]||<sub>Solar&#160;Yield&#160;-&#160;Self&#160;Use|
 |||||||
 |<sub>37760|<sub>Batteries_State_of_Capacity|<sub>%|||<sub>Diagnostic&#160;-&#160;Batteries|
 |<sub>37758|<sub>Batteries_Rated_Capacity|<sub>Wh||||
@@ -83,7 +83,7 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>Batteries_State_of_Capacity_remaining_Charge_Energy|<sub>kWh|<sub>= [37758] * 1.15 * (1 - [37760] / 100)||<sub>Diagnostic - Batteries|
 ||<sub>Batteries_State_of_Capacity_remaining_Charge_Time|<sub>h|<sub>= bat_soc_energy_remaining / bat_charge_power_average_last_30mins / 1000||<sub>Diagnostic - Batteries|
 ||<sub>Batteries_State_of_Capacity_remaining_Discharge_Time|<sub>h|<sub>= bat_soc_energy / bat_discharge_power_average_last_24h / 1000||<sub>Diagnostic - Batteries|
-||<sub>Solar_Yield_Self_Sufficiency_Total|<sub>%|<sub>=&#160;<sup>8 </sup>Self_Use&#160;/&#160;<sup>7 </sup>House_Consumption<br>=&#160;(&#160;[32106]&#160;-&#160;[37119]&#160;)&#160;/&#160;(&#160;[32106]&#160;+&#160;[37121]&#160;-&#160;[37119]&#160;)||<sub>Solar&#160;Yield&#160;-&#160;Self&#160;Sufficiency|
+||<sub>Solar_Yield_Self_Sufficiency_Total<br>House_Self_Sufficiency_Total|<sub>%|<sub>=&#160;<sup>8 </sup>Self_Use&#160;/&#160;<sup>7 </sup>House_Consumption<br>=&#160;(&#160;[32106]&#160;-&#160;[37119]&#160;)&#160;/&#160;(&#160;[32106]&#160;+&#160;[37121]&#160;-&#160;[37119]&#160;)||<sub>Solar&#160;Yield&#160;-&#160;Self&#160;Sufficiency|
 |<sub>32087|<sub>Inverter_Internal_Temperature|<sub>%|||<sub>Diagnostic&#160;-&#160;Inverter|
 ||<sub>Inverter_Efficiency_Daily|<sub>%|||<sub>Diagnostic&#160;-&#160;Inverter|
 ||<sub>Inverter_Efficiency_Average|<sub>%|||<sub>Diagnostic&#160;-&#160;Inverter|
