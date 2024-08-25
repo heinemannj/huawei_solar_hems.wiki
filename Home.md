@@ -16,27 +16,27 @@ The diagram and the table below shows the definitions and calculations used for 
 
 |<sub>Reg|<sub>Sensor|<sub>Unit|<sub>Calculation|<sub> Note|<sub>Usage by|
 | ------:| --------- | -------:| -------------- | --------:| -------- |
-|<sub>32016|<sub>Inverter_PV_1_Voltage|<sub>V||||
-|<sub>32017|<sub>Inverter_PV_1_Current|<sub>A||||
-||<sub>Inverter_PV_1_Power|<sub>W|<sub>= [32016] * [32017]|<sub>In(+)||
-|<sub>32018|<sub>Inverter_PV_2_Voltage|<sub>V||||
-|<sub>32019|<sub>Inverter_PV_2_Current|<sub>A||||
-||<sub>Inverter_PV_2_Power|<sub>W|<sub>= [32018] * [32019]|<sub>In(+)||
-||<sub>Inverter_PV_Power|<sub>W|<sub>= pv_1_power * pv_2_power<br>= [32016] * [32017] + [32018] * [32019]|<sub>In(+)||
+|<sub>**32016**|<sub>Inverter_PV_1_Voltage|<sub>V||||
+|<sub>**32017**|<sub>Inverter_PV_1_Current|<sub>A||||
+||<sub>Inverter_PV_1_Power|<sub>W|<sub>= **[32016] * [32017]**|<sub>In(+)||
+|<sub>**32018**|<sub>Inverter_PV_2_Voltage|<sub>V||||
+|<sub>**32019**|<sub>Inverter_PV_2_Current|<sub>A||||
+||<sub>Inverter_PV_2_Power|<sub>W|<sub>= **[32018] * [32019]**|<sub>In(+)||
+||<sub>**Inverter_PV_Power**|<sub>W|<sub>= pv_1_power * pv_2_power<br>= **[32016] * [32017]** + **[32018] * [32019]**|<sub>In(+)||
 |<sub>**32064**|<sub>**Inverter_Input_Power**|<sub>W||<sub>In(+)|<sub>Power&#160;Flows&#160;(Now)<br>Diagnostic&#160;-&#160;Inverter|
-||<sub>~Inverter_Input_Power_Corrected<sup> 1~|<sub>W|<sub>= [32064]*n|<sub>In(+)||
+||<sub>~Inverter_Input_Power_Corrected<sup> 1~|<sub>W|~<sub>= [32064]*n~|<sub>In(+)||
 |<sub>**32080**|<sub>**Inverter_Active_Power**|<sub>W||<sub>In(-)<br>Out(+)||
+|<sub>37765|<sub>~Batteries_Charge_Discharge_Power~|<sub>W||<sub>In(+)<br>Out(-)||
+||<sub>**Batteries_Active_Power**|<sub>W|<sub>= bat_charge_discharge_power<br>= inv_in_power - inv_active_power<br>**= [32064] - [32080]**|<sub>In(+)<br>Out(-)|<sub>Power&#160;Flows&#160;(Now)<br>Inverter - Loss (Today)|
+||<sub>Batteries_Charge_Power|<sub>W|<sub>= max(0, **[32064] - [32080]**)|<sub>In(+)||
+||<sub>Batteries_Charge_Power_Average_last_30mins|<sub>W|<sub>= statistics(max(0, **[32064] - [32080]**, mean, 0.5h)|<sub>In(+)||
+||<sub>Batteries_Charge_from_Grid_Power|<sub>W|<sub>= -min(0, **[32080]**)|<sub>In(+)||
+||<sub>Batteries_Discharge_Power|<sub>W|<sub>= -min(0, **[32064] - [32080]**)|<sub>Out(+)||
+||<sub>Batteries_Discharge_Power_Average_last_24h|<sub>W|<sub>= statistics(-min(0, **[32064] - [32080]**), mean, 24h)|<sub>Out(+)||
 |<sub>**37113**|<sub>**Power_Meter_Active_Power**|<sub>W||<sub>In(-)<br>Out(+)|<sub>Power&#160;Flows&#160;(Now)|
-||<sub>Grid_Import_Power|<sub>W|<sub>= -min(0, [37113])|<sub>In(+)||
-||<sub>Grid_Export_Power|<sub>W|<sub>= max(0, [37113])|<sub>Out(+)||
+||<sub>Grid_Import_Power|<sub>W|<sub>= -min(0, **[37113]**)|<sub>In(+)||
+||<sub>Grid_Export_Power|<sub>W|<sub>= max(0, **[37113]**)|<sub>Out(+)||
 ||<sub>**House_Consumption_Power**|<sub>W|<sub>= inv_in_power - bat_active_power - pm_active_power<br>= inv_in_power - (inv_in_power - inv_active_power) - pm_active_power<br>= inv_active_power - pm_active_power<br>= **[32080] - [37113]**|<sub>In(+)|<sub>Power&#160;Flows&#160;(Now)|
-|<sub>37765|<sub>Batteries_Charge_Discharge_Power|<sub>W||<sub>In(+)<br>Out(-)||
-||<sub>**Batteries_Active_Power**|<sub>W|<sub>= inv_in_power - inv_active_power<br>= [32064] - [32080]|<sub>In(+)<br>Out(-)|<sub>Power&#160;Flows&#160;(Now)<br>Inverter - Loss (Today)|
-||<sub>Batteries_Charge_Power|<sub>W|<sub>= max(0, [32064] - [32080])|<sub>In(+)||
-||<sub>Batteries_Charge_Power_Average_last_30mins|<sub>W|<sub>= statistics(max(0, [32064] - [32080], mean, 0.5h)|<sub>In(+)||
-||<sub>Batteries_Charge_from_Grid_Power|<sub>W|<sub>= -min(0, [32080])|<sub>In(+)||
-||<sub>Batteries_Discharge_Power|<sub>W|<sub>= -min(0, [32064] - [32080])|<sub>Out(+)||
-||<sub>Batteries_Discharge_Power_Average_last_24h|<sub>W|<sub>= statistics(-min(0, [32064] - [32080]), mean, 24h)|<sub>Out(+)||
 |||||||
 |<sub>32108|<sub>Inverter_Total_DC_Input_Energy<br>PV_Yield|<sub>kWh||||
 ||<sub>PV_Yield_Quarter_Hourly|<sub>kWh|<sub>= UM([32108])|||
