@@ -64,22 +64,22 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>Inverter_Loss_Daily <sup>4|<sub>kWh|<sub>= <sup>5 </sup>bat_in_loss + <sup>6 </sup>bat_out_loss<br>= Solar_Yield_Daily + [37017] - [37015] - [32114]||<sub>Inverter - Loss (Today)<br>Inverter - Input/Output (Today)|
 ||<sub>Batteries_Charge_Loss_Daily <sup>5</sup><br>bat_in_loss|<sub>kWh|<sub>if([37765] >= 0)<br>= <sup>4 </sup>inverter_loss - <sup>6 </sup>bat_out_loss||<sub>Inverter - Loss (Today)|
 ||<sub>Batteries_Discharge_Loss_Daily <sup>6</sup><br>bat_out_loss|<sub>kWh|<sub>if([37765] < 0)<br>= <sup>4 </sup>inverter_loss - <sup>5 </sup>bat_in_loss||<sub>Inverter - Loss (Today)|
-||<sub>**House_Consumption_Energy_Total** <sup>7</sup><br>house_consumption|<sub>kWh|<sub>= inv_out + grid_in - gid_out<br>= **[32106] + [37121] - [37119]**|||
-||<sub>House_Consumption_Energy_Weekly<br>House_Consumption_Energy_Monthly<br>House_Consumption_Energy_yearly|<sub>kWh|<sub>= UM(house_consumption)|||
-||<sub>**House_Consumption_Energy_Daily**|<sub>kWh|<sub>= **[32114]** + UM(**[37121]**) - UM(**[37119]**)||<sub>Energy&#160;Flows&#160;(Now)<br>House&#160;-&#160;Consumption&#160;(Today)|
+||<sub>**House_Consumption_Energy_Total**<br>house_in|<sub>kWh|<sub>= inv_out + grid_in - gid_out - inv_in_grid<br>= **[32106] + [37121] - [37119]** - inv_in_grid|||
+||<sub>House_Consumption_Energy_Weekly<br>House_Consumption_Energy_Monthly<br>House_Consumption_Energy_yearly|<sub>kWh|<sub>= UM(house_in)|||
+||<sub>**House_Consumption_Energy_Daily**|<sub>kWh|<sub>= **[32114]** + UM(**[37121]**) - UM(**[37119]** - UM(inv_in_grid) )||<sub>Energy&#160;Flows&#160;(Now)<br>House&#160;-&#160;Consumption&#160;(Today)|
 ||<sub>House_Consumption_Solar_Energy_Daily<br>house_consumption_solar|<sub>kWh|<sub>= inv_in_solar + inv_in_grid - bat_in - grid_out||<sub>Solar&#160;Yield&#160;-&#160;Usage&#160;(Today)|
-||<sub>Solar_Yield_Self_Use_Total <sup>8</sup><br>Inverter_Yield_Self_Use_Total|<sub>kWh|<sub>= inv_out - gid_out<br>= [32106] - [37119]||<sub>Solar&#160;Yield&#160;-&#160;Self&#160;Use|
-||<sub>Inverter_Yield_Self_Use_Daily|<sub>kWh|<sub>= [32114] - UM[37119]||<sub>Solar&#160;Yield&#160;-&#160;Self&#160;Use|
+||<sub>Solar_Yield_Self_Use_Total<br>Inverter_Yield_Self_Use_Total|<sub>kWh|<sub>= inv_out - gid_out - inv_in_grid<br>= **[32106]** - **[37119]** - inv_in_grid||<sub>Solar&#160;Yield&#160;-&#160;Self&#160;Use|
+||<sub>Inverter_Yield_Self_Use_Daily|<sub>kWh|<sub>= **[32114]** - UM(**[37119]**) - UM(inv_in_grid)||<sub>Solar&#160;Yield&#160;-&#160;Self&#160;Use|
 |||||||
-|<sub>37760|<sub>Batteries_State_of_Capacity|<sub>%|||<sub>Diagnostic&#160;-&#160;Batteries|
-|<sub>37758|<sub>Batteries_Rated_Capacity|<sub>Wh||||
-||<sub>Batteries_Rated_Charge_Energy|<sub>kWh|<sub>= [37758] * 1.15|||
-||<sub>Batteries_State_of_Capacity_Energy|<sub>kWh|<sub>= [37758] * 1.15 * [37760] / 100||<sub>Diagnostic - Batteries|
-||<sub>Batteries_State_of_Capacity_remaining_Charge_Energy|<sub>kWh|<sub>= [37758] * 1.15 * (1 - [37760] / 100)||<sub>Diagnostic - Batteries|
+|<sub>**37760**|<sub>Batteries_State_of_Capacity<br>bat_soc|<sub>%|||<sub>Diagnostic&#160;-&#160;Batteries|
+|<sub>**37758**|<sub>Batteries_Rated_Capacity|<sub>Wh||||
+||<sub>Batteries_Rated_Charge_Energy|<sub>kWh|<sub>= **[37758]** * 1.15|||
+||<sub>Batteries_State_of_Capacity_Energy<br>bat_soc_energy|<sub>kWh|<sub>= **[37758]** * 1.15 * **[37760]** / 100||<sub>Diagnostic - Batteries|
+||<sub>Batteries_State_of_Capacity_remaining_Charge_Energy|<sub>kWh|<sub>= **[37758]** * 1.15 * (1 - **[37760]** / 100)||<sub>Diagnostic - Batteries|
 ||<sub>Batteries_State_of_Capacity_remaining_Charge_Time|<sub>h|<sub>= bat_soc_energy_remaining / bat_charge_power_average_last_30mins / 1000||<sub>Diagnostic - Batteries|
 ||<sub>Batteries_State_of_Capacity_remaining_Discharge_Time|<sub>h|<sub>= bat_soc_energy / bat_discharge_power_average_last_24h / 1000||<sub>Diagnostic - Batteries|
-||<sub>Solar_Yield_Self_Sufficiency_Total<br>House_Self_Sufficiency_Total|<sub>%|<sub>=&#160;<sup>8 </sup>self_use&#160;/&#160;<sup>7 </sup>house_consumption<br>=&#160;(&#160;[32106]&#160;-&#160;[37119]&#160;)&#160;/&#160;(&#160;[32106]&#160;+&#160;[37121]&#160;-&#160;[37119]&#160;)||<sub>Solar&#160;Yield&#160;-&#160;Self&#160;Sufficiency|
-||<sub>House_Self_Sufficiency_Daily|<sub>%|<sub>=&#160;<sup>8 </sup>self_use&#160;/&#160;<sup>7 </sup>house_consumption<br>=&#160;(&#160;[32106]&#160;-&#160;[37119]&#160;)&#160;/&#160;(&#160;[32106]&#160;+&#160;[37121]&#160;-&#160;[37119]&#160;)||<sub>Solar&#160;Yield&#160;-&#160;Self&#160;Sufficiency|
+||<sub>Solar_Yield_Self_Sufficiency_Total<br>House_Self_Sufficiency_Total|<sub>%|<sub>=&#160;self_use&#160;/&#160;house_in<br>= ( inv_out - gid_out - inv_in_grid ) / ( inv_out + grid_in - gid_out - inv_in_grid )<br>=&#160;(&#160;**[32106]**&#160;-&#160;**[37119]**&#160; - inv_in_grid )&#160;/&#160;(&#160;**[32106]**&#160;+&#160;**[37121]**&#160;-&#160;**[37119]** - inv_in_grid&#160;)||<sub>Solar&#160;Yield&#160;-&#160;Self&#160;Sufficiency|
+||<sub>House_Self_Sufficiency_Daily|<sub>%|<sub>= ( **[32114]** - UM(**[37119]**) - inv_in_grid ) / ( **[32114]** + UM(**[37121]**) - UM(**[37119]**) - UM(inv_in_grid) )||<sub>Solar&#160;Yield&#160;-&#160;Self&#160;Sufficiency|
 |<sub>32087|<sub>Inverter_Internal_Temperature|<sub>%|||<sub>Diagnostic&#160;-&#160;Inverter|
 ||<sub>Inverter_Efficiency_Daily|<sub>%|||<sub>Diagnostic&#160;-&#160;Inverter|
 ||<sub>Inverter_Efficiency_Average|<sub>%|||<sub>Diagnostic&#160;-&#160;Inverter|
