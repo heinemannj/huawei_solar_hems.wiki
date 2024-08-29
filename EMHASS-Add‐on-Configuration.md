@@ -20,7 +20,32 @@ Below are the needed configuration parameters to correctly use this Add-on.
 |<sub>lp_solver_path|<sub>Path to the LP solver.||<sub>/usr/bin/cbc|<sub>/usr/bin/cbc|
 |<sub>load_forecast_method|<sub>Load forecast method.<br>Select 'mlforecaster' to use the machine learning forecaster.|<sub>naive<br>csv<br>list<br>mlforecaster|<sub>naive|<sub>mlforecaster|
 
-### SolCast PV power production forecast
+### Deferrable Load
+
+|Parameter|Description|Options|Default|Value|
+| ---| --- | ---| --- | --- |
+|<sub>number_of_deferrable_loads|<sub>Number of deferrable loads to consider.||<sub>2|<sub>1|
+|<sub>nominal_power_of_deferrable_loads|<sub>Nominal power for each deferrable load (in Watts).<br>Note: Number of items = Number_of_deferrable_loads||<sub>0<br>0|<sub>0<br>0|
+|<sub>operating_hours_of_each_deferrable_load|<sub>Total number of hours that each deferrable load should operate.<br>Note: Number of items = Number_of_deferrable_loads||<sub>0<br>0|<sub>0<br>0|
+|<sub>start_timesteps_of_each_deferrable_load|<sub>The timestep as from which each deferrable load is allowed to operate. Operation before this timestep is not allowed.<br>If value 0 is given, the deferrable load will be optimized as from the beginning of the complete prediction horizon window.<br>Note: Number of items = Number_of_deferrable_loads||<sub>0<br>0|<sub>0<br>0|
+|<sub>end_timesteps_of_each_deferrable_load|<sub>The timestep before which each deferrable load should operate. Operation after this timestep is not allowed.<br>If value 0 is given, the deferrable load optimization window will extend up to the end of the prediction horizon window.<br>Note: Number of items = Number_of_deferrable_loads||<sub>0<br>0|<sub>0<br>0|
+|<sub>peak_hours_periods_start_hours|<sub>Start hours of peak hours periods (in 24h HH:MM format).<br>Note: Number of items = Number_of_deferrable_loads||<sub>0<br>0|<sub>"05:54"<br>"17:54"|
+|<sub>peak_hours_periods_end_hours|<sub>End hours of peak hours periods (in 24h HH:MM format).<br>Note: Number of items = Number_of_deferrable_loads||<sub>0<br>0|<sub>"09:24"<br>"20:24"|
+|<sub>treat_deferrable_load_as_semi_cont|<sub>Define if we should treat each deferrable load as a semi-continuous variable. Semi-continuous variables are variables that can take either their nominal value or zero.<br>Note: Number of items = Number_of_deferrable_loads|<sub>true<br>false|<sub>true<br>true|<sub>true<br>true|
+|<sub>set_deferrable_load_single_constant|<sub>Set each deferrable load as a constant fixed value variable with just one startup for each optimization task (ex. each 24h)<br>Note: Number of items = Number_of_deferrable_loads|<sub>true<br>false|<sub>false<br>false|<sub>false<br>false|
+|<sub>set_deferrable_startup_penalty|<sub>Add a penalty P (Power) each time the deferrable load turns on.<br>The deferrable load turns on will incur an additional cost of P * list_nominal_power_of_deferrable_loads * cost_of_electricity at that time.<br>Note: Number of items = Number_of_deferrable_loads||<sub>0<br>0|<sub>0<br>0|
+
+### Electricity spot price forecast
+
+|Parameter|Description|Options|Default|Value|Entity|Setting|
+| ---| --- | ---| --- | --- | --- | --- |
+|<sub>load_cost_forecast_method|<sub>Define the method that will be used for load cost forecast.<br>The options are 'hp_hc_periods' for peak and non-peak hours contracts and 'csv' to load custom cost from CSV file.|<sub>hp_hc_periods<br>csv|<sub>hp_hc_periods|<sub>hp_hc_periods|
+|<sub>production_price_forecast_method|<sub>Define the method that will be used for PV power production price forecast. This is the price that is payed by the utility for energy injected to the grid.<br>The options are 'constant' for constant fixed value or 'csv' to load custom price forecast from a CSV file.|<sub>constant<br>csv|<sub>constant|<sub>constant|
+|<sub>load_peak_hours_cost|<sub>The cost of the electrical energy from the grid during peak hours (in €/kWh).||<sub>0.1907|<sub>0.36|
+|<sub>load_offpeak_hours_cost|<sub>The cost of the electrical energy from the grid during non-peak hours (in €/kWh).||<sub>0.1419|<sub>0.28|
+|<sub>photovoltaic_production_sell_price|<sub>The paid price for energy injected to the grid from excedent PV production (in €/kWh).||<sub>0.065|<sub>0.08|
+
+### PV power production forecast
 
 |Parameter|Description|Options|Default|Value|Entity|Setting|
 | ---| --- | ---| --- | --- | --- | --- |
@@ -38,22 +63,13 @@ Below are the needed configuration parameters to correctly use this Add-on.
 |<sub>set_total_pv_sell|<sub>Set this parameter to true to consider that all the PV power produced is injected to the grid (No direct self-consumption).<br>The default is false, for a system with direct self-consumption.|<sub>true<br>false|<sub>false|<sub>false|<sub>select.batteries_working_mode|<sub>Maximise self consumption|
 |<sub>set_nocharge_from_grid|<sub>Set this to true if you want to forbidden to charge the battery from the grid. The battery will only be charged from excess PV.|<sub>true<br>false|<sub>false|<sub>false|<sub>switch.batteries_charge_from_grid|<sub>on/off<br>by HA automation|
 |<sub>set_nodischarge_to_grid|<sub>Set this to true if you want to forbidden to discharge the battery power to the grid.|<sub>true<br>false|<sub>false|<sub>true|<sub>select.batteries_excess_pv_energy_use_in_tou|<sub>Charge|
+|<sub>maximum_power_from_grid|<sub>The maximum power that can be supplied by the utility grid (consumption in Watts).||<sub>9000|<sub>9000|**???**|
+|<sub>maximum_power_to_grid|<sub>The maximum power that can be supplied to the utility grid (injection in Watts).||<sub>9000|<sub>6600|<sub>sensor.inverter_power
 |<sub>set_battery_dynamic|<sub>Set a power dynamic limiting condition to the battery power. This is an additional constraint on the battery dynamic in power per unit of time.|
 |<sub>battery_dynamic_max|<sub>The maximum positive battery power dynamic. This is the power variation in percentage of battery maximum power.|
 |<sub>battery_dynamic_min|<sub>The minimum negative battery power dynamic. This is the power variation in percentage of battery maximum power.|
 |<sub>weight_battery_discharge|<sub>An additional weight applied in cost function to battery usage for discharge.|
 |<sub>weight_battery_charge|<sub>An additional weight applied in cost function to battery usage for charge.|
-|<sub>number_of_deferrable_loads|<sub>Define the number of deferrable loads to consider. Defaults to 2.|
-|<sub>nominal_power_of_deferrable_loads|<sub>The nominal power for each deferrable load in Watts. This is a list of comma separated values with a number of elements consistent with the number of deferrable loads defined before. For example: 3000, 750|
-|<sub>operating_hours_of_each_deferrable_load|<sub>The total number of hours that each deferrable load should operate. A list of comma separated values. For example: 5, 8|
-|<sub>peak_hours_periods_start_hours|<sub>This is a list of start hours of peak hours periods. A list of hours in 24h HH:MM format.|
-|<sub>peak_hours_periods_end_hours|<sub>This is a list of end hours of peak hours periods. A list of hours in 24h HH:MM format.|
-|<sub>treat_deferrable_load_as_semi_cont|<sub>Define if we should treat each deferrable load as a semi-continuous variable. Semi-continuous variables are variables that can take either their nominal value or zero.|
-|<sub>load_peak_hours_cost|<sub>The cost of the electrical energy from the grid during peak hours in €/kWh. Defaults to 0.1907.|
-|<sub>load_offpeak_hours_cost|<sub>The cost of the electrical energy from the grid during non-peak hours in €/kWh. Defaults to 0.1419.|
-|<sub>photovoltaic_production_sell_price|<sub>The paid price for energy injected to the grid from excedent PV production in €/kWh. Defaults to 0.065.|
-|<sub>maximum_power_from_grid|<sub>The maximum power that can be supplied by the utility grid in Watts (consumption). Defaults to 9000.|
-|<sub>maximum_power_to_grid|<sub>The maximum power that can be supplied to the utility grid in Watts (injection). Defaults to 9000.|
 |<sub>pv_module_model|<sub>The PV module model. For example: 'CSUN_Eurasia_Energy_Systems_Industry_and_Trade_CSUN295_60M'. This parameter can be a list of strings to enable the simulation of mixed orientation systems, for example one east-facing array (azimuth=90) and one west-facing array (azimuth=270). When finding the correct model for your installation remember to replace all the special characters in the model name by '_'.|
 |<sub>pv_inverter_model|<sub>The PV inverter model. For example: 'Fronius_International_GmbH__Fronius_Primo_5_0_1_208_240__240V_'. This parameter can be a list of strings to enable the simulation of mixed orientation systems, for example one east-facing array (azimuth=90) and one west-facing array (azimuth=270). When finding the correct model for your installation remember to replace all the special characters in the model name by '_'.|
 |<sub>surface_tilt|<sub>The tilt angle of your solar panels. This is a value between 0 and 90. Defaults to 30. This parameter can be a list of integers to enable the simulation of mixed orientation systems, for example one east-facing array (azimuth=90) and one west-facing array (azimuth=270).|
