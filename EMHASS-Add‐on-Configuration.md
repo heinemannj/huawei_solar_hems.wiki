@@ -51,7 +51,7 @@ Below are the needed configuration parameters to correctly use this Add-on.
 
 |Parameter|Description|Options|Default|Value|Entity|Setting|
 | ---| --- | ---| --- | --- | --- | --- |
-|<sub><sup>weather_forecast_method|<sub><sup>Weather forecast method.|<sub><sup>scrapper (ClearOutside)<br>Solcast<br>solar.forecast<br>csv|<sub><sup>scrapper|<sub><sup>scrapper|XXXXX|XXXXX|
+|<sub><sup>weather_forecast_method|<sub><sup>Weather forecast method.|<sub><sup>scrapper (ClearOutside)<br>Solcast<br>solar.forecast<br>csv|<sub><sup>scrapper|<sub><sup>scrapper|**XXXXX**|**XXXXX**|
 |<sub><sup>pv_module_model|<sub><sup>PV module model.<br>Note: This parameter can be a list of strings to enable the simulation of mixed orientation systems, for example one east-facing array (azimuth=90) and one west-facing array (azimuth=270).|||<sub><sup>Trina_Solar_TSM_390DE09_05|
 |<sub><sup>pv_inverter_model|<sub><sup>PV inverter model.<br>Note: This parameter can be a list of strings to enable the simulation of mixed orientation systems, for example one east-facing array (azimuth=90) and one west-facing array (azimuth=270).|||<sub><sup>SolaX_Power_Network_Technology__<br>Zhe_jiang__Co___Ltd___A1_Hybrid_7_0_US__240V_|
 |<sub><sup>surface_tilt|<sub><sup>Tilt angle of your solar panels.<br>Note: This parameter can be a list of integers to enable the simulation of mixed orientation systems, for example one east-facing array (azimuth=90) and one west-facing array (azimuth=270).|<sub><sup>[0 - 90]|<sub><sup>30|<sub><sup>45|
@@ -76,18 +76,18 @@ Below are the needed configuration parameters to correctly use this Add-on.
 
 |Parameter|Description|Options|Default|Value|Entity|Setting|
 | ---| --- | ---| --- | --- | --- | --- |
+|<sub><sup>set_use_battery|<sub><sup>Battery is present.<br>Set to True if we should consider an energy storage device such as a Li-Ion battery.|<sub><sup>true<br>false|<sub><sup>false|<sub><sup>true|
 |<sub><sup>costfun|<sub><sup>Type of cost function (optional).|<sub><sup>profit<br>cost<br>self-consumption|<sub><sup>profit|<sub><sup>self-consumption|<sub><sup>select.batteries_working_mode|<sub><sup>Maximise self consumption|
 |<sub><sup>set_total_pv_sell|<sub><sup>Set this parameter to true to consider that all the PV power produced is injected to the grid (No direct self-consumption).<br>The default is false, for a system with direct self-consumption.|<sub><sup>true<br>false|<sub><sup>false|<sub><sup>false|<sub><sup>select.batteries_working_mode|<sub><sup>Maximise self consumption|
 |<sub><sup>set_nocharge_from_grid|<sub><sup>Set this to true if you want to forbidden to charge the battery from the grid. The battery will only be charged from excess PV.|<sub><sup>true<br>false|<sub><sup>false|<sub><sup>false|<sub><sup>switch.batteries_charge_from_grid|<sub><sup>on/off<br>by HA automation|
 |<sub><sup>set_nodischarge_to_grid|<sub><sup>Set this to true if you want to forbidden to discharge the battery power to the grid.|<sub><sup>true<br>false|<sub><sup>false|<sub><sup>true|<sub><sup>select.batteries_excess_pv_energy_use_in_tou|<sub><sup>Charge|
-|<sub><sup>set_use_battery|<sub><sup>Set to True if we should consider an energy storage device such as a Li-Ion battery. Defaults to False.|
-|<sub><sup>set_battery_dynamic|<sub><sup>Set a power dynamic limiting condition to the battery power. This is an additional constraint on the battery dynamic in power per unit of time.|
-|<sub><sup>battery_dynamic_max|<sub><sup>The maximum positive battery power dynamic. This is the power variation in percentage of battery maximum power.|
-|<sub><sup>battery_dynamic_min|<sub><sup>The minimum negative battery power dynamic. This is the power variation in percentage of battery maximum power.|
-|<sub><sup>weight_battery_discharge|<sub><sup>An additional weight applied in cost function to battery usage for discharge.|
-|<sub><sup>weight_battery_charge|<sub><sup>An additional weight applied in cost function to battery usage for charge.|
-|<sub><sup>battery_discharge_power_max|<sub><sup>The maximum discharge power in Watts. Defaults to 1000.|
-|<sub><sup>battery_charge_power_max|<sub><sup>The maximum charge power in Watts. Defaults to 1000.|
+|<sub><sup>set_battery_dynamic|<sub><sup>Set a power dynamic limiting condition to the battery power.<br>This is an additional constraint on the battery dynamic in power per unit of time.|<sub><sup>true<br>false|<sub><sup>false|<sub><sup>true|**???**|
+|<sub><sup>battery_dynamic_max|<sub><sup>The maximum positive battery power dynamic.<br>This is the power variation in percentage of battery maximum power.||<sub><sup>0.9|<sub><sup>1|**???**|
+|<sub><sup>battery_dynamic_min|<sub><sup>The minimum negative battery power dynamic.<br>This is the power variation in percentage of battery maximum power.||<sub><sup>-0.9|<sub><sup>-1|**???**|
+|<sub><sup>weight_battery_discharge|<sub><sup>An additional weight applied in cost function to battery usage for discharge (currency/kWh).||<sub><sup>0.0|<sub><sup>0.0|**???**|
+|<sub><sup>weight_battery_charge|<sub><sup>An additional weight applied in cost function to battery usage for charge (currency/kWh).||<sub><sup>0.0|<sub><sup>0.0|**???**|
+|<sub><sup>battery_discharge_power_max|<sub><sup>Maximum discharge power (in Watts).||<sub><sup>1000|<sub><sup>6600|**???**|
+|<sub><sup>battery_charge_power_max|<sub><sup>Maximum charge power (in Watts).||<sub><sup>1000|<sub><sup>7500|**???**|
 |<sub><sup>battery_discharge_efficiency|<sub><sup>The discharge efficiency. Defaults to 0.95.|
 |<sub><sup>battery_charge_efficiency|<sub><sup>The charge efficiency. Defaults to 0.95.|
 |<sub><sup>battery_nominal_energy_capacity|<sub><sup>The total capacity of the battery stack in Wh. Defaults to 5000.|
