@@ -10,6 +10,8 @@ Below are the needed configuration parameters to correctly use this Add-on.
 | ---| --- | ---| --- | --- |
 |<sub>hass_url|<sub>URL of your HA instance.||<sub>empty|<sub>empty|
 |<sub>long_lived_token|<sub>A Long-Lived Access Token that can be created from the Lovelace profile page.||<sub>empty|<sub>empty|
+|<sub>data_path|<sub>Set folder path where EMHASS data will be stored.<br>Selecting /data/ will store data in an enclosed folder, only assessable by the addon itself. Select /share/ to store data in the mounted share folder, accessible outside of the Addon.|<sub>default<br>/data/<br>/share/|<sub>default|<sub>default|
+|<sub>logging_level|<sub>Set the logger level.<br>Change to WARNING or ERROR to reduce logging if needed.|<sub>DEBUG<br>INFO<br>WARNING<br>ERROR|<sub>INFO|<sub>INFO|
 ||
 |<sub>optimization_time_step|<sub>The time step (in mins) to resample retrieved data from HA.<br>It should not be defined too low or you will run into memory problems when defining the Linear Programming optimization.||<sub>30|<sub>30|
 |<sub>historic_days_to_retrieve<sub>|<sub>We will retrieve data from now and up to 'historic_days_to_retrieve' days.<br>This will be used for the perfect-optim task.||<sub>2|<sub>2|
@@ -50,12 +52,12 @@ Below are the needed configuration parameters to correctly use this Add-on.
 |Parameter|Description|Options|Default|Value|Entity|Setting|
 | ---| --- | ---| --- | --- | --- | --- |
 |<sub>weather_forecast_method|<sub>Weather forecast method.|<sub>scrapper (ClearOutside)<br>Solcast<br>solar.forecast<br>csv|<sub>scrapper|<sub>scrapper|XXXXX|XXXXX|
-|<sub>pv_module_model|<sub>The PV module model. For example: 'CSUN_Eurasia_Energy_Systems_Industry_and_Trade_CSUN295_60M'. This parameter can be a list of strings to enable the simulation of mixed orientation systems, for example one east-facing array (azimuth=90) and one west-facing array (azimuth=270). When finding the correct model for your installation remember to replace all the special characters in the model name by '_'.|
-|<sub>pv_inverter_model|<sub>The PV inverter model. For example: 'Fronius_International_GmbH__Fronius_Primo_5_0_1_208_240__240V_'. This parameter can be a list of strings to enable the simulation of mixed orientation systems, for example one east-facing array (azimuth=90) and one west-facing array (azimuth=270). When finding the correct model for your installation remember to replace all the special characters in the model name by '_'.|
-|<sub>surface_tilt|<sub>The tilt angle of your solar panels. This is a value between 0 and 90. Defaults to 30. This parameter can be a list of integers to enable the simulation of mixed orientation systems, for example one east-facing array (azimuth=90) and one west-facing array (azimuth=270).|
-|<sub>surface_azimuth|<sub>The azimuth of your PV installation. This is a value between 0 and 360. Defaults to 205. This parameter can be a list of integers to enable the simulation of mixed orientation systems, for example one east-facing array (azimuth=90) and one west-facing array (azimuth=270).|
-|<sub>modules_per_string|<sub>The number of modules per string. Defaults to 16. This parameter can be a list of integers to enable the simulation of mixed orientation systems, for example one east-facing array (azimuth=90) and one west-facing array (azimuth=270).|
-|<sub>strings_per_inverter|<sub>The number of used strings per inverter. Defaults to 1. This parameter can be a list of integers to enable the simulation of mixed orientation systems, for example one east-facing array (azimuth=90) and one west-facing array (azimuth=270).|
+|<sub>pv_module_model|<sub>PV module model.<br>Note: This parameter can be a list of strings to enable the simulation of mixed orientation systems, for example one east-facing array (azimuth=90) and one west-facing array (azimuth=270).|||<sub>Trina_Solar_TSM_390DE09_05|
+|<sub>pv_inverter_model|<sub>PV inverter model.<br>Note: This parameter can be a list of strings to enable the simulation of mixed orientation systems, for example one east-facing array (azimuth=90) and one west-facing array (azimuth=270).|||<sub>SolaX_Power_Network_Technology__Zhe_jiang__Co___Ltd___A1_Hybrid_7_0_US__240V_|
+|<sub>surface_tilt|<sub>Tilt angle of your solar panels.<br>Note: This parameter can be a list of integers to enable the simulation of mixed orientation systems, for example one east-facing array (azimuth=90) and one west-facing array (azimuth=270).|<sub>[0 - 90]|<sub>30|<sub>45|
+|<sub>surface_azimuth|<sub>Azimuth of your PV installation.<br>Note: This parameter can be a list of integers to enable the simulation of mixed orientation systems, for example one east-facing array (azimuth=90) and one west-facing array (azimuth=270).|<sub>[0 - 360]|<sub>205|<sub>139|
+|<sub>modules_per_string|<sub>Number of modules per string.<br>Note: This parameter can be a list of integers to enable the simulation of mixed orientation systems, for example one east-facing array (azimuth=90) and one west-facing array (azimuth=270).||<sub>16|<sub>10|
+|<sub>strings_per_inverter|<sub>Number of used strings per inverter.<br>Note: This parameter can be a list of integers to enable the simulation of mixed orientation systems, for example one east-facing array (azimuth=90) and one west-facing array (azimuth=270).||<sub>1|<sub>2|
 
 ### Huawei Smart Energy Controller
 
