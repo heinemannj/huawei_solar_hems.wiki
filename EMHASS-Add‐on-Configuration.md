@@ -61,14 +61,10 @@ Below are the needed configuration parameters to correctly use this Add-on.
 
 |Parameter|Description|Options|Default|Value|Entity|Setting|
 | ---| --- | ---| --- | --- | --- | --- |
-|<sub>costfun|<sub>Type of cost function (optional).|<sub>profit<br>cost<br>self-consumption|<sub>profit|<sub>self-consumption|<sub>select.batteries_working_mode|<sub>Maximise self consumption|
 |<sub>sensor_power_photovoltaics|<sub>Name of the photovoltaic produced power sensor from Home Assistant (in Watts).|||<sub>sensor.inverter_input_power|<sub>sensor.inverter_input_power|
 |<sub>sensor_power_load_no_var_loads|<sub>Name of the household power consumption sensor from Home Assistant (in Watts).<br>The deferrable loads that we will want to include in the optimization problem should be substracted from this sensor in HASS.|||<sub>sensor.house_consumption_power|<sub>sensor.house_consumption_power|
 |<sub>load_negative|<sub>If the retrived load variable is negative by convention|<sub>true<br>false|<sub>false|<sub>false|<sub>sensor.house_consumption_power|
 |<sub>set_zero_min|<sub>To give a special treatment for a minimum value saturation to zero for power consumption data.<br>Values below zero are replaced by nans.|<sub>true<br>false|<sub>true|<sub>true|<sub>sensor.house_consumption_power|
-|<sub>set_total_pv_sell|<sub>Set this parameter to true to consider that all the PV power produced is injected to the grid (No direct self-consumption).<br>The default is false, for a system with direct self-consumption.|<sub>true<br>false|<sub>false|<sub>false|<sub>select.batteries_working_mode|<sub>Maximise self consumption|
-|<sub>set_nocharge_from_grid|<sub>Set this to true if you want to forbidden to charge the battery from the grid. The battery will only be charged from excess PV.|<sub>true<br>false|<sub>false|<sub>false|<sub>switch.batteries_charge_from_grid|<sub>on/off<br>by HA automation|
-|<sub>set_nodischarge_to_grid|<sub>Set this to true if you want to forbidden to discharge the battery power to the grid.|<sub>true<br>false|<sub>false|<sub>true|<sub>select.batteries_excess_pv_energy_use_in_tou|<sub>Charge|
 |<sub>maximum_power_from_grid|<sub>The maximum power that can be supplied by the utility grid (consumption in Watts).||<sub>9000|<sub>9000|**???**|
 |<sub>maximum_power_to_grid|<sub>The maximum power that can be supplied to the utility grid (injection in Watts).||<sub>9000|<sub>6600|<sub>sensor.inverter_power|
 |<sub>inverter_is_hybrid|<sub>Set to True to consider that the inverter is hybrid for PV and batteries.<br>A special parameter to consider that the inverter is hybrid for PV and batteries.|<sub>true<br>false|<sub>false|<sub>true|
@@ -78,6 +74,10 @@ Below are the needed configuration parameters to correctly use this Add-on.
 
 |Parameter|Description|Options|Default|Value|Entity|Setting|
 | ---| --- | ---| --- | --- | --- | --- |
+|<sub>costfun|<sub>Type of cost function (optional).|<sub>profit<br>cost<br>self-consumption|<sub>profit|<sub>self-consumption|<sub>select.batteries_working_mode|<sub>Maximise self consumption|
+|<sub>set_total_pv_sell|<sub>Set this parameter to true to consider that all the PV power produced is injected to the grid (No direct self-consumption).<br>The default is false, for a system with direct self-consumption.|<sub>true<br>false|<sub>false|<sub>false|<sub>select.batteries_working_mode|<sub>Maximise self consumption|
+|<sub>set_nocharge_from_grid|<sub>Set this to true if you want to forbidden to charge the battery from the grid. The battery will only be charged from excess PV.|<sub>true<br>false|<sub>false|<sub>false|<sub>switch.batteries_charge_from_grid|<sub>on/off<br>by HA automation|
+|<sub>set_nodischarge_to_grid|<sub>Set this to true if you want to forbidden to discharge the battery power to the grid.|<sub>true<br>false|<sub>false|<sub>true|<sub>select.batteries_excess_pv_energy_use_in_tou|<sub>Charge|
 |<sub>set_use_battery|<sub>Set to True if we should consider an energy storage device such as a Li-Ion battery. Defaults to False.|
 |<sub>set_battery_dynamic|<sub>Set a power dynamic limiting condition to the battery power. This is an additional constraint on the battery dynamic in power per unit of time.|
 |<sub>battery_dynamic_max|<sub>The maximum positive battery power dynamic. This is the power variation in percentage of battery maximum power.|
