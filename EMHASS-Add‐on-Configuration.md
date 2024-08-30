@@ -88,12 +88,12 @@ Below are the needed configuration parameters to correctly use this Add-on.
 |<sub><sup>weight_battery_charge|<sub><sup>An additional weight applied in cost function to battery usage for charge (currency/kWh).||<sub><sup>0.0|<sub><sup>0.0|**???**|
 |<sub><sup>battery_discharge_power_max|<sub><sup>Maximum discharge power (in Watts).||<sub><sup>1000|<sub><sup>6600|**???**|
 |<sub><sup>battery_charge_power_max|<sub><sup>Maximum charge power (in Watts).||<sub><sup>1000|<sub><sup>7500|**???**|
-|<sub><sup>battery_discharge_efficiency|<sub><sup>The discharge efficiency. Defaults to 0.95.|
-|<sub><sup>battery_charge_efficiency|<sub><sup>The charge efficiency. Defaults to 0.95.|
-|<sub><sup>battery_nominal_energy_capacity|<sub><sup>The total capacity of the battery stack in Wh. Defaults to 5000.|
-|<sub><sup>battery_minimum_state_of_charge|<sub><sup>The minimun allowable battery state of charge. Defaults to 0.3.|
-|<sub><sup>battery_maximum_state_of_charge|<sub><sup>The maximum allowable battery state of charge. Defaults to 0.9.|
-|<sub><sup>battery_target_state_of_charge|<sub><sup>The desired battery state of charge at the end of each optimization cycle. Defaults to 0.6.|
+|<sub><sup>battery_discharge_efficiency|<sub><sup>Discharge efficiency.||<sub><sup>0.95|<sub><sup>0.9|**???**|
+|<sub><sup>battery_charge_efficiency|<sub><sup>Charge efficiency.||<sub><sup>0.95|<sub><sup>0.9|**???**|
+|<sub><sup>battery_nominal_energy_capacity|<sub><sup>Total capacity of the battery stack (in Wh).||<sub><sup>5000|<sub><sup>15000|**???**|
+|<sub><sup>battery_minimum_state_of_charge|<sub><sup>Minimum allowable battery state of charge.||0.3.|0.15|**???**|
+|<sub><sup>battery_maximum_state_of_charge|<sub><sup>Maximum allowable battery state of charge.||0.9.|1.0|**???**|
+|<sub><sup>battery_target_state_of_charge|<sub><sup>Desired battery state of charge at the end of each optimization cycle.||0.6.|1.0|**???**|
 
 
 
