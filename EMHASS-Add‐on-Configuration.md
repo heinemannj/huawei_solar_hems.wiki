@@ -91,9 +91,9 @@ Below are the needed configuration parameters to correctly use this Add-on.
 |<sub><sup>battery_discharge_efficiency|<sub><sup>Discharge efficiency.||<sub><sup>0.95|<sub><sup>0.9|**???**|
 |<sub><sup>battery_charge_efficiency|<sub><sup>Charge efficiency.||<sub><sup>0.95|<sub><sup>0.9|**???**|
 |<sub><sup>battery_nominal_energy_capacity|<sub><sup>Total capacity of the battery stack (in Wh).||<sub><sup>5000|<sub><sup>15000|**???**|
-|<sub><sup>battery_minimum_state_of_charge|<sub><sup>Minimum allowable battery state of charge.||0.3.|0.15|**???**|
-|<sub><sup>battery_maximum_state_of_charge|<sub><sup>Maximum allowable battery state of charge.||0.9.|1.0|**???**|
-|<sub><sup>battery_target_state_of_charge|<sub><sup>Desired battery state of charge at the end of each optimization cycle.||0.6.|1.0|**???**|
+|<sub><sup>battery_minimum_state_of_charge|<sub><sup>Minimum allowable battery state of charge.||<sub><sup>0.3.|<sub><sup>0.15|**???**|
+|<sub><sup>battery_maximum_state_of_charge|<sub><sup>Maximum allowable battery state of charge.||<sub><sup>0.9.|<sub><sup>1.0|**???**|
+|<sub><sup>battery_target_state_of_charge|<sub><sup>Desired battery state of charge at the end of each optimization cycle.||<sub><sup>0.6.|<sub><sup>1.0|**???**|
 
 
 
