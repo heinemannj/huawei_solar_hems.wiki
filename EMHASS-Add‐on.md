@@ -1,5 +1,22 @@
 # Energy Management for Home Assistant (EMHASS)
 
+[EMHASS](https://github.com/davidusb-geek/emhass) (Energy Management for Home Assistant) is a powerful energy management and optimization tool designed for residential households connected to Home Assistant (HA).
+
+EMHASS uses a [Linear Programming](https://emhass.readthedocs.io/en/latest/lpems.html) approach to optimize energy usage while considering factors such as electricity prices, power generation from solar panels and energy storage from batteries.
+
+<img alt="EMHASS" src="https://raw.githubusercontent.com/davidusb-geek/emhass/master/docs/images/ems_schema.png">
+
+<br>With [EMHASS](https://github.com/davidusb-geek/emhass), households can define their energy management objectives and constraints, such as maximizing self-consumption and/or minimizing energy costs, and EMHASS will generate an [optimization plan](https://emhass.readthedocs.io/en/latest/lpems.html#the-emhass-optimizations) accordingly.
+
+<img alt="EMHASS_optimization" src="https://emhass.readthedocs.io/en/latest/_images/optimization_graphics.png">
+
+<br>[Home Assistant](https://www.home-assistant.io/) provides a platform for the automation of devices based on the EMHASS optimization plan, allowing households to create a fully customized and optimized energy management solution.
+
+Overall, the integration of EMHASS and Home Assistant offers a comprehensive energy management solution that provides significant cost savings, increased energy efficiency, and greater sustainability for households. By leveraging advanced energy management features and automation capabilities, households can achieve their energy management objectives while enjoying the benefits of more efficient and sustainable energy usage, including optimized EV charging schedules.
+
+<img alt="EMHASS_deferrable_timewindow_evexample" src="https://emhass.readthedocs.io/en/latest/_images/deferrable_timewindow_evexample.png">
+
+
 ## Forecast data
 
 To provide EMHASS with forecast data just add the data as a list of values to a data dictionary during the call to emhass using the runtimeparams option.
@@ -7,7 +24,7 @@ To provide EMHASS with forecast data just add the data as a list of values to a 
 
 |Key|Forecast data|Integration|
 |:---| ---| --- |
-|load_power_forecast|**House load and batteries SOC forecasts** by the usage of the [EMHASS Add-on](https://github.com/davidusb-geek/emhass-add-on).<br>[EMHASS](https://github.com/davidusb-geek/emhass) (Energy Management for Home Assistant) is an optimization tool designed for residential households connected to HA.|<img alt="EMHASS" src="https://raw.githubusercontent.com/davidusb-geek/emhass/master/docs/images/emhass_logo.png" height="30px">|
+|load_power_forecast|**House load and batteries SOC forecasts** by the usage of the [EMHASS Add-on](https://github.com/davidusb-geek/emhass-add-on).|<img alt="EMHASS" src="https://raw.githubusercontent.com/davidusb-geek/emhass/master/docs/images/emhass_logo.png" height="30px">|
 |pv_power_forecast|**PV Solar forecasts** by the usage of [Solcast integration](https://github.com/BJReplay/ha-solcast-solar).<br>This custom component integrates the [Solcast Hobby PV Forecast API](https://solcast.com/free-rooftop-solar-forecasting) into HA.|<img alt="Solcast" src="https://brands.home-assistant.io/solcast_solar/logo.png" height="30px">|
 |load_cost_forecast|**EPEX Spot electricity price forecasts** by the usage of [EPEXSpot integration](https://github.com/mampfes/ha_epex_spot).<br>This custom component adds electricity prices from the European Power EXchange ( [EPEX Spot](https://www.epexspot.com/en/about) ) into HA.|<img alt="EPEXSpot" src="https://brands.home-assistant.io/epex_spot/logo.png" height="30px">|
 ||**Hourly Weather forecasts** by the usage of [DWD Weather integration](https://github.com/FL550/dwd_weather).<br>This custom component adds hourly weather data from Deutscher Wetterdienst ( [DWD](https://www.dwd.de/DE/Home/home_node.html) ) into HA.|<img alt="Deutscher Wetterdienst" src="https://brands.home-assistant.io/dwd_weather/logo.png" height="30px">|
