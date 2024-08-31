@@ -9,6 +9,14 @@ Below are the needed configuration parameters to correctly use the [EMHASS-Add-o
 
 EMHASS configuration parameters are detailed in the [EMHASS documentation](https://emhass.readthedocs.io/en/latest/index.html).
 
+To provide EMHASS with your own forecast data just add the data as a list of values to a data dictionary during the call to emhass using the runtimeparams option.
+<br>Used dictionary keys to pass your own forecast data at runtime:
+
+|Key|Forecast data|Integration|
+|:---| ---| --- |
+|pv_power_forecast|**PV Solar forecasts** by the usage of [Solcast integration](https://github.com/BJReplay/ha-solcast-solar).<br>This custom component integrates the [Solcast Hobby PV Forecast API](https://solcast.com/free-rooftop-solar-forecasting) into HA.|<img alt="Solcast" src="https://brands.home-assistant.io/solcast_solar/logo.png" height="30px">|
+|load_cost_forecast|**EPEX Spot electricity price forecasts** by the usage of [EPEXSpot integration](https://github.com/mampfes/ha_epex_spot).<br>This custom component adds electricity prices from the European Power EXchange ( [EPEX Spot](https://www.epexspot.com/en/about) ) into HA.|<img alt="EPEXSpot" src="https://brands.home-assistant.io/epex_spot/logo.png" height="30px">|
+
 ### Home Assistant (HA) integration
 
 |Parameter|Description|Options|Default|Value|
