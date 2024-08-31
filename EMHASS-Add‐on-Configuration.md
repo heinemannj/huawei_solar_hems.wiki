@@ -1,7 +1,11 @@
 # Energy Management for Home Assistant (EMHASS)
 
 ## Configuration parameters
+|||
+|+--- |+--- |
+|<sub><sup>hass_url|<sub><sup>URL of your HA instance.|<sub><sup>empty|
 
+<img alt="EMHASS" src="https://raw.githubusercontent.com/davidusb-geek/emhass/master/docs/images/emhass_logo.png" width="300px">
 Below are the needed configuration parameters to correctly use the [EMHASS-Add-on](https://github.com/davidusb-geek/emhass-add-on).
 <br>This add-on uses the [EMHASS core module](https://github.com/davidusb-geek/emhass).
 
