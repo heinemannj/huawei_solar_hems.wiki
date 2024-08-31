@@ -6,13 +6,21 @@ EMHASS uses a [Linear Programming](https://emhass.readthedocs.io/en/latest/lpems
 
 <img alt="EMHASS" src="https://raw.githubusercontent.com/davidusb-geek/emhass/master/docs/images/ems_schema.png">
 
-<br>With [EMHASS](https://github.com/davidusb-geek/emhass), households can define their energy management objectives and constraints, such as maximizing self-consumption and/or minimizing energy costs, and EMHASS will generate an [optimization plan](https://emhass.readthedocs.io/en/latest/lpems.html#the-emhass-optimizations) accordingly.
+
+<br>With [EMHASS](https://github.com/davidusb-geek/emhass), households can define their [energy management objectives and constraints](https://emhass.readthedocs.io/en/latest/lpems.html#household-ems-with-lp), such as maximizing self-consumption and/or minimizing energy costs, and EMHASS will generate an [optimization plan](https://emhass.readthedocs.io/en/latest/lpems.html#the-emhass-optimizations) accordingly.
 
 <img alt="EMHASS_optimization" src="https://emhass.readthedocs.io/en/latest/_images/optimization_graphics.png">
 
-<br>[Home Assistant](https://www.home-assistant.io/) provides a platform for the automation of devices based on the EMHASS optimization plan, allowing households to create a fully customized and optimized energy management solution.
 
-Overall, the integration of EMHASS and Home Assistant offers a comprehensive energy management solution including a [machine learning forecaster](https://emhass.readthedocs.io/en/latest/mlforecaster.html), a [machine learning regressor](https://emhass.readthedocs.io/en/latest/mlregressor.html) and an [deferrable load thermal model](https://emhass.readthedocs.io/en/latest/thermal_model.html) that provides significant cost savings, increased energy efficiency, and greater sustainability for households. By leveraging advanced energy management features and automation capabilities, households can achieve their energy management objectives while enjoying the benefits of more efficient and sustainable energy usage, including optimized EV charging schedules.
+- [Home Assistant](https://www.home-assistant.io/) provides the platform for automation.
+- Custom HA components (e.g. [Solcast](https://github.com/BJReplay/ha-solcast-solar), [EPEXSpot](https://github.com/mampfes/ha_epex_spot), [DWD Weather](https://github.com/FL550/dwd_weather), ...) integrate forecast data into HA.
+- [Huawei Solar HEMS](https://github.com/heinemannj/huawei_solar_hems) assist you with a set of custom HA template sensors, automations and dashboards based on the 
+- [EMHASS optimization plan](https://emhass.readthedocs.io/en/latest/lpems.html#the-emhass-optimizations),
+
+allowing households to create a **fully customized and optimized energy management solution**.
+
+Overall, the integration of reliable forecast data, Huawei Solar HEMS, EMHASS and Home Assistant offers a comprehensive energy management solution including a [machine learning forecaster](https://emhass.readthedocs.io/en/latest/mlforecaster.html), a [machine learning regressor](https://emhass.readthedocs.io/en/latest/mlregressor.html) and an [deferrable load thermal model](https://emhass.readthedocs.io/en/latest/thermal_model.html) that provides significant cost savings, increased energy efficiency, and greater sustainability for households. By leveraging advanced energy management features and automation capabilities, households can achieve their energy management objectives while enjoying the benefits of more efficient and sustainable energy usage, including optimized EV charging schedules.
+
 
 <img alt="EMHASS_deferrable_timewindow_evexample" src="https://emhass.readthedocs.io/en/latest/_images/deferrable_timewindow_evexample.png">
 
@@ -24,10 +32,10 @@ To provide EMHASS with forecast data just add the data as a list of values to a 
 
 |Key|Forecast data|Integration|
 |:---| ---| --- |
+||**Hourly Weather forecasts** by the usage of [DWD Weather integration](https://github.com/FL550/dwd_weather).<br>This custom component adds hourly weather data from Deutscher Wetterdienst ( [DWD](https://www.dwd.de/DE/Home/home_node.html) ) into HA.|<img alt="Deutscher Wetterdienst" src="https://brands.home-assistant.io/dwd_weather/logo.png" height="30px">|
 |load_power_forecast|**House load and batteries SOC forecasts** by the usage of the [EMHASS Add-on](https://github.com/davidusb-geek/emhass-add-on).|<img alt="EMHASS" src="https://raw.githubusercontent.com/davidusb-geek/emhass/master/docs/images/emhass_logo.png" height="30px">|
 |pv_power_forecast|**PV Solar forecasts** by the usage of [Solcast integration](https://github.com/BJReplay/ha-solcast-solar).<br>This custom component integrates the [Solcast Hobby PV Forecast API](https://solcast.com/free-rooftop-solar-forecasting) into HA.|<img alt="Solcast" src="https://brands.home-assistant.io/solcast_solar/logo.png" height="30px">|
 |load_cost_forecast|**EPEX Spot electricity price forecasts** by the usage of [EPEXSpot integration](https://github.com/mampfes/ha_epex_spot).<br>This custom component adds electricity prices from the European Power EXchange ( [EPEX Spot](https://www.epexspot.com/en/about) ) into HA.|<img alt="EPEXSpot" src="https://brands.home-assistant.io/epex_spot/logo.png" height="30px">|
-||**Hourly Weather forecasts** by the usage of [DWD Weather integration](https://github.com/FL550/dwd_weather).<br>This custom component adds hourly weather data from Deutscher Wetterdienst ( [DWD](https://www.dwd.de/DE/Home/home_node.html) ) into HA.|<img alt="Deutscher Wetterdienst" src="https://brands.home-assistant.io/dwd_weather/logo.png" height="30px">|
 
 <img alt="huawei_solar_hems_dashboard_2" src="https://github.com/heinemannj/huawei_solar_hems/raw/main/assets/dashboard-2.png">
 
