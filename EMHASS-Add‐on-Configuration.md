@@ -2,7 +2,10 @@
 
 ## Configuration parameters
 
-Below are the needed configuration parameters to correctly use this Add-on.
+Below are the needed configuration parameters to correctly use the [EMHASS-Add-on](https://github.com/davidusb-geek/emhass-add-on).
+<br>This add-on uses the [EMHASS core module](https://github.com/davidusb-geek/emhass).
+
+EMHASS configuration parameters are detailed in the [EMHASS documentation](https://emhass.readthedocs.io/en/latest/index.html).
 
 ### Home Assistant (HA) integration
 
