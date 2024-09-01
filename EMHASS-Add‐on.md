@@ -15,7 +15,7 @@ EMHASS uses a [Linear Programming](https://emhass.readthedocs.io/en/latest/lpems
 - [Home Assistant](https://www.home-assistant.io/) provides the platform for automation.
 - Custom HA components (e.g. [Solcast](https://github.com/BJReplay/ha-solcast-solar), [EPEXSpot](https://github.com/mampfes/ha_epex_spot), [DWD Weather](https://github.com/FL550/dwd_weather), ...) integrate forecast data into HA.
 - [Huawei Solar HEMS](https://github.com/heinemannj/huawei_solar_hems) assist you with a set of custom HA template sensors, automations and dashboards based on the 
-- [EMHASS optimization plan](https://emhass.readthedocs.io/en/latest/lpems.html#the-emhass-optimizations),
+- [Optimization plan](#optimization-plan),
 
 allowing households to create a **fully customized and optimized energy management solution**.
 
@@ -39,6 +39,92 @@ To provide EMHASS with forecast data just add the data as a list of values to a 
 
 <img alt="huawei_solar_hems_dashboard_2" src="https://github.com/heinemannj/huawei_solar_hems/raw/main/assets/dashboard-2.png">
 
+## Optimization plan
+
+```
+automation:
+  alias: EMHASS - naive mpc optim forecast
+  description: EMHASS - naive mpc optimization - upto 48 hours forecast.
+  trigger:
+    - platform: time_pattern
+      minutes: /1
+      enabled: true
+  action:
+    - metadata: {}
+      data: {}
+      enabled: true
+      continue_on_error: false
+      response_variable: rest_response
+      action: rest_command.emhass_naive_mpc_optim_forecast
+    - if:
+        - condition: template
+          value_template: "{{ rest_response['status'] < 400  }}"
+      then:
+        - data:
+            prefix: all
+          enabled: true
+          continue_on_error: true
+          response_variable: rest_response
+          action: rest_command.emhass_publish_data
+      else:
+        - metadata: {}
+          data:
+            level: warning
+            message: "{{ rest_response['content'] }}"
+            logger: EMHASS.MINUTE
+          action: system_log.write
+  mode: single
+```
+
+```
+rest_command:
+  emhass_publish_data:
+    url: http://localhost:5000/action/publish-data
+    method: POST
+    content_type: "application/json"
+    timeout: 30
+    payload: "{}"
+
+  emhass_naive_mpc_optim_forecast:
+    url: http://localhost:5000/action/naive-mpc-optim
+    method: POST
+    content_type: "application/json"
+    timeout: 30
+    payload: >-
+      {% set em_prediction_horizon = states('sensor.em_prediction_horizon')|int(0) %}
+      {
+        "pv_power_forecast": {{
+          ([states('sensor.inverter_input_power')|float(0)] +
+          (state_attr('sensor.epex_spot_data_net_quantile_forcast', 'data')|map(attribute='p_pv_forecast')|list)[1:-1]
+          )|tojson
+        }},
+        "load_cost_forecast": {{
+          ([states('sensor.epex_spot_data_net_price')|float(0)|round(2)/100] +
+          (state_attr('sensor.epex_spot_data_net_quantile_forcast', 'data')|map(attribute='price_eur_per_kwh')|list)[1:-1] 
+          )|tojson 
+        }},
+        "prediction_horizon": {{em_prediction_horizon}},
+        "soc_init": {{states('sensor.batteries_state_of_capacity')|float(0)/100}},
+        "soc_final": 1.0,
+        "def_total_hours": [0,0],
+        "alpha": 1,
+        "beta": 0,
+        "continual_publish":false
+      }
+```
+
+sensor.em_prediction_horizon: [96 - 1]
+```
+  state: 54
+  em_prediction_time_tomorrow: 2024-09-01 17:29:21.127801+02:00
+  elevation: 25
+  time-step: 30
+  last_updated: 2024-08-31T14:30:18.498380+02:00
+  friendly_name: em_prediction_horizon
+```
+<br>
+
+<img alt="huawei_solar_hems_dashboard_2" src="https://github.com/heinemannj/huawei_solar_hems/raw/main/assets/em_optimization_cycle.png">
 
 ## Configuration parameters
 
