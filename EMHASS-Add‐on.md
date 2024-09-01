@@ -116,9 +116,13 @@ rest_command:
 sensor.em_prediction_horizon: [96 - 1]
 ```
   state: 54
-  em_prediction_time_tomorrow: 2024-09-01 17:29:21.127801+02:00
-  elevation: 25
-  time-step: 30
+  solar_noon_time_today: 2024-08-31 13:32:48+02:00
+  solar_end_time_today: 2024-08-31 19:41:03.071554+02:00
+  prediction_time_today: 2024-08-31 17:31:40.127801+02:00
+  prediction_time_tomorrow: 2024-09-01 17:29:21.127801+02:00
+  prediction_time_step: 30
+  prediction_end_sun_elevation: 25
+  solar_end_sun_elevation: 5
   last_updated: 2024-08-31T14:30:18.498380+02:00
   friendly_name: em_prediction_horizon
 ```
