@@ -31,11 +31,12 @@ To provide EMHASS with forecast data just add the data as a list of values to a 
 <br>Used dictionary keys to **pass your customized forecast data at runtime**:
 
 |Key|Forecast data|Integration|
-|:---| ---| --- |
+|:---| ---|:---:|
 ||**Hourly Weather forecasts** by the usage of [DWD Weather integration](https://github.com/FL550/dwd_weather).<br>This custom component adds hourly weather data from Deutscher Wetterdienst ( [DWD](https://www.dwd.de/DE/Home/home_node.html) ) into HA.|<img alt="Deutscher Wetterdienst" src="https://brands.home-assistant.io/dwd_weather/logo.png" height="30px">|
-|load_power_forecast|**House load and batteries SOC forecasts** by the usage of the [EMHASS Add-on](https://github.com/davidusb-geek/emhass-add-on).|<img alt="EMHASS" src="https://raw.githubusercontent.com/davidusb-geek/emhass/master/docs/images/emhass_logo.png" height="30px">|
+||**Sunrise, Sunset and Solar Noon forecasts** by the usage of [ha-sun2 integration](https://github.com/pnbruckner/ha-sun2).<br>This custom component adds sensors that provide information about various sun related events into HA.<br>Additional info: [NOAA Solar Calculator](https://gml.noaa.gov/grad/solcalc/)|<img alt="Sun2" src="https://brands.home-assistant.io/sun2/logo.png" height="50px">|
 |pv_power_forecast|**PV Solar forecasts** by the usage of [Solcast integration](https://github.com/BJReplay/ha-solcast-solar).<br>This custom component integrates the [Solcast Hobby PV Forecast API](https://solcast.com/free-rooftop-solar-forecasting) into HA.|<img alt="Solcast" src="https://brands.home-assistant.io/solcast_solar/logo.png" height="30px">|
 |load_cost_forecast|**EPEX Spot electricity price forecasts** by the usage of [EPEXSpot integration](https://github.com/mampfes/ha_epex_spot).<br>This custom component adds electricity prices from the European Power EXchange ( [EPEX Spot](https://www.epexspot.com/en/about) ) into HA.|<img alt="EPEXSpot" src="https://brands.home-assistant.io/epex_spot/logo.png" height="30px">|
+|load_power_forecast|**House load and batteries SOC forecasts** by the usage of the [EMHASS Add-on](https://github.com/davidusb-geek/emhass-add-on).|<img alt="EMHASS" src="https://raw.githubusercontent.com/davidusb-geek/emhass/master/docs/images/emhass_logo.png" height="30px">|
 
 <img alt="huawei_solar_hems_dashboard_2" src="https://github.com/heinemannj/huawei_solar_hems/raw/main/assets/dashboard-2.png">
 
