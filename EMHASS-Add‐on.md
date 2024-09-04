@@ -117,15 +117,17 @@ rest_command:
 sensor.em_prediction_horizon: [96 - 1]
 ```
   state: 54
-  solar_noon_time_today: 2024-08-31 13:32:48+02:00
-  solar_end_time_today: 2024-08-31 19:41:03.071554+02:00
-  prediction_time_today: 2024-08-31 17:31:40.127801+02:00
-  prediction_time_tomorrow: 2024-09-01 17:29:21.127801+02:00
+  sun_rising_time_today: 2024-09-04 06:50:28.535907+02:00
+  solar_start_time_today: 2024-09-04 08:32:42.353392+02:00
+  solar_noon_time_today: 2024-09-04 13:31:31+02:00
+  solar_end_time_today: 2024-09-04 19:34:28.426203+02:00
+  sun_setting_time_today: 2024-09-04 20:11:10.690183+02:00
+  prediction_time_today: 2024-09-04 17:22:10.918321+02:00
+  prediction_time_tomorrow: 2024-09-05 17:19:43.799079+02:00
   prediction_time_step: 30
   prediction_end_sun_elevation: 25
+  solar_start_sun_elevation: 15
   solar_end_sun_elevation: 5
-  last_updated: 2024-08-31T14:30:18.498380+02:00
-  friendly_name: em_prediction_horizon
 ```
 <br>
 
