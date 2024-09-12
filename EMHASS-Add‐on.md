@@ -179,7 +179,7 @@ EMHASS configuration parameters are detailed in the [EMHASS documentation](https
 
 |Parameter|Description|Options|Default|Value|Entity|Setting|
 | ---| --- | ---| --- | --- | --- | --- |
-|<sub><sup>load_cost_forecast_method|<sub><sup>Define the method that will be used for load cost forecast.<br>The options are 'hp_hc_periods' for peak and non-peak hours contracts and 'csv' to load custom cost from CSV file.|<sub><sup>hp_hc_periods<br>csv|<sub><sup>hp_hc_periods|<sub><sup>hp_hc_periods|
+|<sub><sup>load_cost_forecast_method|<sub><sup>Define the method that will be used for load cost forecast.<br>The options are 'hp_hc_periods' for peak and non-peak hours contracts and 'csv' to load custom cost from CSV file.|<sub><sup>hp_hc_periods<br>csv|<sub><sup>hp_hc_periods|<sub><sup>hp_hc_periods|<sub><sup>sensor.emhass_forecast_data|<sub><sup>attribute='price_eur_per_kwh'|
 |<sub><sup>production_price_forecast_method|<sub><sup>Define the method that will be used for PV power production price forecast. This is the price that is payed by the utility for energy injected to the grid.<br>The options are 'constant' for constant fixed value or 'csv' to load custom price forecast from a CSV file.|<sub><sup>constant<br>csv|<sub><sup>constant|<sub><sup>constant|
 |<sub><sup>load_peak_hours_cost|<sub><sup>The cost of the electrical energy from the grid during peak hours (in €/kWh).||<sub><sup>0.1907|<sub><sup>0.36|
 |<sub><sup>load_offpeak_hours_cost|<sub><sup>The cost of the electrical energy from the grid during non-peak hours (in €/kWh).||<sub><sup>0.1419|<sub><sup>0.28|
@@ -189,7 +189,7 @@ EMHASS configuration parameters are detailed in the [EMHASS documentation](https
 
 |Parameter|Description|Options|Default|Value|Entity|Setting|
 | ---| --- | ---| --- | --- | --- | --- |
-|<sub><sup>weather_forecast_method|<sub><sup>Weather forecast method.|<sub><sup>scrapper (ClearOutside)<br>Solcast<br>solar.forecast<br>csv|<sub><sup>scrapper|<sub><sup>scrapper|**XXXXX**|**XXXXX**|
+|<sub><sup>weather_forecast_method|<sub><sup>Weather forecast method.|<sub><sup>scrapper (ClearOutside)<br>Solcast<br>solar.forecast<br>csv|<sub><sup>scrapper|<sub><sup>scrapper|<sub><sup>sensor.emhass_forecast_data|<sub><sup>attribute='p_pv_forecast'|
 |<sub><sup>pv_module_model|<sub><sup>PV module model.<br>Note: This parameter can be a list of strings to enable the simulation of mixed orientation systems, for example one east-facing array (azimuth=90) and one west-facing array (azimuth=270).|||<sub><sup>Trina_Solar_TSM_390DE09_05|
 |<sub><sup>pv_inverter_model|<sub><sup>PV inverter model.<br>Note: This parameter can be a list of strings to enable the simulation of mixed orientation systems, for example one east-facing array (azimuth=90) and one west-facing array (azimuth=270).|||<sub><sup>SolaX_Power_Network_Technology__<br>Zhe_jiang__Co___Ltd___A1_Hybrid_7_0_US__240V_|
 |<sub><sup>surface_tilt|<sub><sup>Tilt angle of your solar panels.<br>Note: This parameter can be a list of integers to enable the simulation of mixed orientation systems, for example one east-facing array (azimuth=90) and one west-facing array (azimuth=270).|<sub><sup>[0 - 90]|<sub><sup>30|<sub><sup>45|
