@@ -219,19 +219,19 @@ EMHASS configuration parameters are detailed in the [EMHASS documentation](https
 |<sub><sup>set_total_pv_sell|<sub><sup>Set this parameter to true to consider that all the PV power produced is injected to the grid (No direct self-consumption).<br>The default is false, for a system with direct self-consumption.|<sub><sup>true<br>false|<sub><sup>false|<sub><sup>false|<sub><sup>select.batteries_working_mode|<sub><sup>Maximise self consumption|
 |<sub><sup>set_nocharge_from_grid|<sub><sup>Set this to true if you want to forbidden to charge the battery from the grid. The battery will only be charged from excess PV.|<sub><sup>true<br>false|<sub><sup>false|<sub><sup>false|<sub><sup>switch.batteries_charge_from_grid|<sub><sup>on/off<br>by HA automation|
 |<sub><sup>set_nodischarge_to_grid|<sub><sup>Set this to true if you want to forbidden to discharge the battery power to the grid.|<sub><sup>true<br>false|<sub><sup>false|<sub><sup>true|<sub><sup>select.batteries_excess_pv_energy_use_in_tou|<sub><sup>Charge|
-|<sub><sup>set_battery_dynamic|<sub><sup>Set a power dynamic limiting condition to the battery power.<br>This is an additional constraint on the battery dynamic in power per unit of time.|<sub><sup>true<br>false|<sub><sup>false|<sub><sup>true|**???**|
+|<sub><sup>set_battery_dynamic|<sub><sup>Set a power dynamic limiting condition to the battery power.<br>This is an additional constraint on the battery dynamic in power per unit of time.|<sub><sup>true<br>false|<sub><sup>false|<sub><sup>false|**???**|
 |<sub><sup>battery_dynamic_max|<sub><sup>The maximum positive battery power dynamic.<br>This is the power variation in percentage of battery maximum power.||<sub><sup>0.9|<sub><sup>1|**???**|
 |<sub><sup>battery_dynamic_min|<sub><sup>The minimum negative battery power dynamic.<br>This is the power variation in percentage of battery maximum power.||<sub><sup>-0.9|<sub><sup>-1|**???**|
 |<sub><sup>weight_battery_discharge|<sub><sup>An additional weight applied in cost function to battery usage for discharge (currency/kWh).||<sub><sup>0.0|<sub><sup>0.0|**???**|
 |<sub><sup>weight_battery_charge|<sub><sup>An additional weight applied in cost function to battery usage for charge (currency/kWh).||<sub><sup>0.0|<sub><sup>0.0|**???**|
-|<sub><sup>battery_discharge_power_max|<sub><sup>Maximum discharge power (in Watts).||<sub><sup>1000|<sub><sup>6600|**???**|
-|<sub><sup>battery_charge_power_max|<sub><sup>Maximum charge power (in Watts).||<sub><sup>1000|<sub><sup>7500|**???**|
+|<sub><sup>battery_discharge_power_max|<sub><sup>Maximum discharge power (in Watts).||<sub><sup>1000|<sub><sup>6600|<sub><sup>sensor.batteries_maximum_discharge_power|
+|<sub><sup>battery_charge_power_max|<sub><sup>Maximum charge power (in Watts).||<sub><sup>1000|<sub><sup>7500|<sub><sup>sensor.batteries_maximum_charge_power|
 |<sub><sup>battery_discharge_efficiency|<sub><sup>Discharge efficiency.||<sub><sup>0.95|<sub><sup>0.9|**???**|
 |<sub><sup>battery_charge_efficiency|<sub><sup>Charge efficiency.||<sub><sup>0.95|<sub><sup>0.9|**???**|
-|<sub><sup>battery_nominal_energy_capacity|<sub><sup>Total capacity of the battery stack (in Wh).||<sub><sup>5000|<sub><sup>15000|**???**|
-|<sub><sup>battery_minimum_state_of_charge|<sub><sup>Minimum allowable battery state of charge.||<sub><sup>0.3.|<sub><sup>0.15|**???**|
-|<sub><sup>battery_maximum_state_of_charge|<sub><sup>Maximum allowable battery state of charge.||<sub><sup>0.9.|<sub><sup>1.0|**???**|
-|<sub><sup>battery_target_state_of_charge|<sub><sup>Desired battery state of charge at the end of each optimization cycle.||<sub><sup>0.6.|<sub><sup>1.0|**???**|
+|<sub><sup>battery_nominal_energy_capacity|<sub><sup>Total capacity of the battery stack (in Wh).||<sub><sup>5000|<sub><sup>15000|<sub><sup>sensor.batteries_rated_capacity|
+|<sub><sup>battery_minimum_state_of_charge|<sub><sup>Minimum allowable battery state of charge.||<sub><sup>0.3.|<sub><sup>0.05|<sub><sup>number.batteries_end_of_discharge_soc|<sub><sup>5%|
+|<sub><sup>battery_maximum_state_of_charge|<sub><sup>Maximum allowable battery state of charge.||<sub><sup>0.9.|<sub><sup>1.0|<sub><sup>number.batteries_end_of_charge_soc|<sub><sup>100%|
+|<sub><sup>battery_target_state_of_charge|<sub><sup>Desired battery state of charge at the end of each optimization cycle.||<sub><sup>0.6.|<sub><sup>1.0|<sub><sup>number.batteries_end_of_charge_soc|<sub><sup>100%|
 
 
 
