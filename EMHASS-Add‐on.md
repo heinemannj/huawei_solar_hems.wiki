@@ -79,32 +79,25 @@ automation:
 
 ```
 rest_command:
-  emhass_publish_data:
-    url: http://localhost:5000/action/publish-data
-    method: POST
-    content_type: "application/json"
-    timeout: 30
-    payload: "{}"
-
   emhass_naive_mpc_optim_forecast:
     url: http://localhost:5000/action/naive-mpc-optim
     method: POST
     content_type: "application/json"
     timeout: 30
     payload: >-
-      {% set em_prediction_horizon = states('sensor.em_prediction_horizon')|int(0) %}
+      {% set prediction_horizon = states('sensor.emhass_prediction_horizon')|int(0) %}
       {
         "pv_power_forecast": {{
           ([states('sensor.inverter_input_power')|float(0)] +
-          (state_attr('sensor.epex_spot_data_net_quantile_forcast', 'data')|map(attribute='p_pv_forecast')|list)[1:-1]
+          (state_attr('sensor.emhass_forecast_data', 'data')|map(attribute='p_pv_forecast')|list)[1:-1]
           )|tojson
         }},
         "load_cost_forecast": {{
           ([states('sensor.epex_spot_data_net_price')|float(0)|round(2)/100] +
-          (state_attr('sensor.epex_spot_data_net_quantile_forcast', 'data')|map(attribute='price_eur_per_kwh')|list)[1:-1] 
+          (state_attr('sensor.emhass_forecast_data', 'data')|map(attribute='epexspot_price_eur_per_kwh')|list)[1:-1] 
           )|tojson 
         }},
-        "prediction_horizon": {{em_prediction_horizon}},
+        "prediction_horizon": {{prediction_horizon}},
         "soc_init": {{states('sensor.batteries_state_of_capacity')|float(0)/100}},
         "soc_final": 1.0,
         "def_total_hours": [0,0],
@@ -114,20 +107,20 @@ rest_command:
       }
 ```
 
-sensor.em_prediction_horizon: [96 - 1]
+sensor.emhass_prediction_horizon: [96 - 1]
 ```
-  state: 54
-  sun_rising_time_today: 2024-09-04 06:50:28.535907+02:00
-  solar_start_time_today: 2024-09-04 08:32:42.353392+02:00
-  solar_noon_time_today: 2024-09-04 13:31:31+02:00
-  solar_end_time_today: 2024-09-04 19:34:28.426203+02:00
-  sun_setting_time_today: 2024-09-04 20:11:10.690183+02:00
-  prediction_time_today: 2024-09-04 17:22:10.918321+02:00
-  prediction_time_tomorrow: 2024-09-05 17:19:43.799079+02:00
-  prediction_time_step: 30
-  prediction_end_sun_elevation: 25
-  solar_start_sun_elevation: 15
-  solar_end_sun_elevation: 5
+state: 69
+sun_rising_time_today: 2024-09-14 07:04:47.755736+02:00
+sun_setting_time_today: 2024-09-14 19:49:57.332780+02:00
+solar_noon_time_today: 2024-09-14 13:28:03+02:00
+prediction_end_time_today: 2024-09-14 16:56:14.501027+02:00
+prediction_end_time_tomorrow: 2024-09-15 16:53:28.169285+02:00
+prediction_time_step: 30
+prediction_elevation: 25
+pv_excess_start_time_today: 2024-09-14 08:48:56.246871+02:00
+pv_excess_start_elevation: 15
+pv_excess_end_time_today: 2024-09-14 18:06:02.939180+02:00
+pv_excess_end_elevation: 15
 ```
 <br>
 
@@ -205,7 +198,7 @@ EMHASS configuration parameters are detailed in the [EMHASS documentation](https
 |<sub><sup>sensor_power_load_no_var_loads|<sub><sup>Name of the household power consumption sensor from Home Assistant (in Watts).<br>The deferrable loads that we will want to include in the optimization problem should be substracted from this sensor in HASS.|||<sub><sup>sensor.house_consumption_power|<sub><sup>sensor.house_consumption_power|
 |<sub><sup>load_negative|<sub><sup>If the retrived load variable is negative by convention|<sub><sup>true<br>false|<sub><sup>false|<sub><sup>false|<sub><sup>sensor.house_consumption_power|
 |<sub><sup>set_zero_min|<sub><sup>To give a special treatment for a minimum value saturation to zero for power consumption data.<br>Values below zero are replaced by nans.|<sub><sup>true<br>false|<sub><sup>true|<sub><sup>true|<sub><sup>sensor.house_consumption_power|
-|<sub><sup>maximum_power_from_grid|<sub><sup>The maximum power that can be supplied by the utility grid (consumption in Watts).||<sub><sup>9000|<sub><sup>9000|**???**|
+|<sub><sup>maximum_power_from_grid|<sub><sup>The maximum power that can be supplied by the utility grid (consumption in Watts).||<sub><sup>9000|<sub><sup>9000|
 |<sub><sup>maximum_power_to_grid|<sub><sup>The maximum power that can be supplied to the utility grid (injection in Watts).||<sub><sup>9000|<sub><sup>6600|<sub><sup>sensor.inverter_power|
 |<sub><sup>inverter_is_hybrid|<sub><sup>Set to True to consider that the inverter is hybrid for PV and batteries.<br>A special parameter to consider that the inverter is hybrid for PV and batteries.|<sub><sup>true<br>false|<sub><sup>false|<sub><sup>true|
 |<sub><sup>compute_curtailment|<sub><sup>Set to True to compute a PV curtailment variable.<br>A special parameter to define if we will compute a PV curtailment variable.|<sub><sup>true<br>false|<sub><sup>false|<sub><sup>true|
@@ -219,11 +212,11 @@ EMHASS configuration parameters are detailed in the [EMHASS documentation](https
 |<sub><sup>set_total_pv_sell|<sub><sup>Set this parameter to true to consider that all the PV power produced is injected to the grid (No direct self-consumption).<br>The default is false, for a system with direct self-consumption.|<sub><sup>true<br>false|<sub><sup>false|<sub><sup>false|<sub><sup>select.batteries_working_mode|<sub><sup>Maximise self consumption|
 |<sub><sup>set_nocharge_from_grid|<sub><sup>Set this to true if you want to forbidden to charge the battery from the grid. The battery will only be charged from excess PV.|<sub><sup>true<br>false|<sub><sup>false|<sub><sup>false|<sub><sup>switch.batteries_charge_from_grid|<sub><sup>on/off<br>by HA automation|
 |<sub><sup>set_nodischarge_to_grid|<sub><sup>Set this to true if you want to forbidden to discharge the battery power to the grid.|<sub><sup>true<br>false|<sub><sup>false|<sub><sup>true|<sub><sup>select.batteries_excess_pv_energy_use_in_tou|<sub><sup>Charge|
-|<sub><sup>set_battery_dynamic|<sub><sup>Set a power dynamic limiting condition to the battery power.<br>This is an additional constraint on the battery dynamic in power per unit of time.|<sub><sup>true<br>false|<sub><sup>false|<sub><sup>false|**???**|
-|<sub><sup>battery_dynamic_max|<sub><sup>The maximum positive battery power dynamic.<br>This is the power variation in percentage of battery maximum power.||<sub><sup>0.9|<sub><sup>1|**???**|
-|<sub><sup>battery_dynamic_min|<sub><sup>The minimum negative battery power dynamic.<br>This is the power variation in percentage of battery maximum power.||<sub><sup>-0.9|<sub><sup>-1|**???**|
-|<sub><sup>weight_battery_discharge|<sub><sup>An additional weight applied in cost function to battery usage for discharge (currency/kWh).||<sub><sup>0.0|<sub><sup>0.0|**???**|
-|<sub><sup>weight_battery_charge|<sub><sup>An additional weight applied in cost function to battery usage for charge (currency/kWh).||<sub><sup>0.0|<sub><sup>0.0|**???**|
+|<sub><sup>set_battery_dynamic|<sub><sup>Set a power dynamic limiting condition to the battery power.<br>This is an additional constraint on the battery dynamic in power per unit of time.|<sub><sup>true<br>false|<sub><sup>false|<sub><sup>false|
+|<sub><sup>battery_dynamic_max|<sub><sup>The maximum positive battery power dynamic.<br>This is the power variation in percentage of battery maximum power.||<sub><sup>0.9|<sub><sup>1|
+|<sub><sup>battery_dynamic_min|<sub><sup>The minimum negative battery power dynamic.<br>This is the power variation in percentage of battery maximum power.||<sub><sup>-0.9|<sub><sup>-1|
+|<sub><sup>weight_battery_discharge|<sub><sup>An additional weight applied in cost function to battery usage for discharge (currency/kWh).||<sub><sup>0.0|<sub><sup>0.0|
+|<sub><sup>weight_battery_charge|<sub><sup>An additional weight applied in cost function to battery usage for charge (currency/kWh).||<sub><sup>0.0|<sub><sup>0.0|
 |<sub><sup>battery_discharge_power_max|<sub><sup>Maximum discharge power (in Watts).||<sub><sup>1000|<sub><sup>6600|<sub><sup>sensor.batteries_maximum_discharge_power|
 |<sub><sup>battery_charge_power_max|<sub><sup>Maximum charge power (in Watts).||<sub><sup>1000|<sub><sup>7500|<sub><sup>sensor.batteries_maximum_charge_power|
 |<sub><sup>battery_discharge_efficiency|<sub><sup>Discharge efficiency.||<sub><sup>0.95|<sub><sup>0.9|**???**|
