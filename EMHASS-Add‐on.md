@@ -34,13 +34,13 @@ Used dictionary keys to [pass your customized forecast data at runtime](https://
 
 |Input|Output|Forecast data|Integration|
 |:---|:---| ---|:---:|
-|||**Hourly Weather forecasts** by the usage of [DWD Weather integration](https://github.com/FL550/dwd_weather).<br>This custom component adds hourly weather data from Deutscher Wetterdienst ( [DWD](https://www.dwd.de/DE/Home/home_node.html) ) into HA.|<img alt="Deutscher Wetterdienst" src="https://brands.home-assistant.io/dwd_weather/logo.png" height="30px">|
-|||**Sunrise, Sunset and Solar Noon forecasts** by the usage of [ha-sun2 integration](https://github.com/pnbruckner/ha-sun2).<br>This custom component adds sensors that provide information about various sun related events into HA.<br>Additional info: [NOAA Solar Calculator](https://gml.noaa.gov/grad/solcalc/)|<img alt="Sun2" src="https://brands.home-assistant.io/sun2/logo.png" height="50px">|
-|pv_power_forecast||**PV Solar forecasts** (in Watts) by the usage of [Solcast integration](https://github.com/BJReplay/ha-solcast-solar).<br>This custom component integrates the [Solcast Hobby PV Forecast API](https://solcast.com/free-rooftop-solar-forecasting) into HA.|<img alt="Solcast" src="https://brands.home-assistant.io/solcast_solar/logo.png" height="30px">|
-|load_cost_forecast||**EPEX Spot electricity price forecasts** (in EUR/kWh) by the usage of [EPEXSpot integration](https://github.com/mampfes/ha_epex_spot).<br>This custom component adds electricity prices from the European Power EXchange ( [EPEX Spot](https://www.epexspot.com/en/about) ) into HA.|<img alt="EPEXSpot" src="https://brands.home-assistant.io/epex_spot/logo.png" height="30px">|
-||p_load_forecast|**House load forecast** (in Watts) by the usage of the [EMHASS Add-on](https://github.com/davidusb-geek/emhass-add-on).|<img alt="EMHASS" src="https://raw.githubusercontent.com/davidusb-geek/emhass/master/docs/images/emhass_logo.png" height="30px">|
-||soc_batt_forecast|**Batteries Status Of Charge (SOC) forecast** (in %) by the usage of the [EMHASS Add-on](https://github.com/davidusb-geek/emhass-add-on).|<img alt="EMHASS" src="https://raw.githubusercontent.com/davidusb-geek/emhass/master/docs/images/emhass_logo.png" height="30px">|
-||p_grid_forecast|**Grid Import/Export forecast** (in Watts) by the usage of the [EMHASS Add-on](https://github.com/davidusb-geek/emhass-add-on).<br>Forecasted net power flow between your home and the grid.<br>A positive value indicates net export, while a negative value indicates net import.|<img alt="EMHASS" src="https://raw.githubusercontent.com/davidusb-geek/emhass/master/docs/images/emhass_logo.png" height="30px">|
+|||<sub><sup>**Hourly Weather forecasts** by the usage of [DWD Weather integration](https://github.com/FL550/dwd_weather).<br>This custom component adds hourly weather data from Deutscher Wetterdienst ( [DWD](https://www.dwd.de/DE/Home/home_node.html) ) into HA.|<img alt="Deutscher Wetterdienst" src="https://brands.home-assistant.io/dwd_weather/logo.png" height="30px">|
+|||<sub><sup>**Sunrise, Sunset and Solar Noon forecasts** by the usage of [ha-sun2 integration](https://github.com/pnbruckner/ha-sun2).<br>This custom component adds sensors that provide information about various sun related events into HA.<br>Additional info: [NOAA Solar Calculator](https://gml.noaa.gov/grad/solcalc/)|<img alt="Sun2" src="https://brands.home-assistant.io/sun2/logo.png" height="50px">|
+|<sub><sup>pv_power_forecast||<sub><sup>**PV Solar forecasts** (in Watts) by the usage of [Solcast integration](https://github.com/BJReplay/ha-solcast-solar).<br>This custom component integrates the [Solcast Hobby PV Forecast API](https://solcast.com/free-rooftop-solar-forecasting) into HA.|<img alt="Solcast" src="https://brands.home-assistant.io/solcast_solar/logo.png" height="30px">|
+|<sub><sup>load_cost_forecast||<sub><sup>**EPEX Spot electricity price forecasts** (in EUR/kWh) by the usage of [EPEXSpot integration](https://github.com/mampfes/ha_epex_spot).<br>This custom component adds electricity prices from the European Power EXchange ( [EPEX Spot](https://www.epexspot.com/en/about) ) into HA.|<img alt="EPEXSpot" src="https://brands.home-assistant.io/epex_spot/logo.png" height="30px">|
+||<sub><sup>p_load_forecast|<sub><sup>**House load forecast** (in Watts) by the usage of the [EMHASS Add-on](https://github.com/davidusb-geek/emhass-add-on).|<img alt="EMHASS" src="https://raw.githubusercontent.com/davidusb-geek/emhass/master/docs/images/emhass_logo.png" height="30px">|
+||<sub><sup>soc_batt_forecast|<sub><sup>**Batteries Status Of Charge (SOC) forecast** (in %) by the usage of the [EMHASS Add-on](https://github.com/davidusb-geek/emhass-add-on).|<img alt="EMHASS" src="https://raw.githubusercontent.com/davidusb-geek/emhass/master/docs/images/emhass_logo.png" height="30px">|
+||<sub><sup>p_grid_forecast|<sub><sup>**Grid Import/Export forecast** (in Watts) by the usage of the [EMHASS Add-on](https://github.com/davidusb-geek/emhass-add-on).<br>Forecasted net power flow between your home and the grid.<br>A positive value indicates net export, while a negative value indicates net import.|<img alt="EMHASS" src="https://raw.githubusercontent.com/davidusb-geek/emhass/master/docs/images/emhass_logo.png" height="30px">|
 
 <img alt="huawei_solar_hems_dashboard_2" src="https://github.com/heinemannj/huawei_solar_hems/raw/main/assets/dashboard-2.png">
 
@@ -57,15 +57,16 @@ The **prediction horizon** used by [Huawei Solar HEMS](https://github.com/heinem
 |<sub><sup>Latitude|<sub><sup>HA location parameters||<sub><sup>The location's latitude (in degrees).|
 |<sub><sup>Longitude|<sub><sup>HA location parameters||<sub><sup>The location's longitude (in degrees).|
 |<sub><sup>Observer elevation|<sub><sup>HA location parameters||<sub><sup>What affects sunrise & sunset as defined [here](https://github.com/pnbruckner/ha-sun2#observer-elevation).|
-|<sub><sup>Time_zone|<sub><sup>HA location parameters||<sub><sup>The location's time zone (including [Daylight Saving Time](https://en.wikipedia.org/wiki/Daylight_Saving_Time) (DST).<br>(See the "TZ database name" column at http://en.wikipedia.org/wiki/List_of_tz_database_time_zones.)|
+|<sub><sup>Time zone|<sub><sup>HA location parameters||<sub><sup>The location's time zone (including [Daylight Saving Time](https://en.wikipedia.org/wiki/Daylight_Saving_Time) (DST).<br>(See the "TZ database name" column at http://en.wikipedia.org/wiki/List_of_tz_database_time_zones.)|
 |<sub><sup>Season|||<sub><sup>What affects sunrise & sunset.<br>Additional info: [NOAA Solar Calculator](https://gml.noaa.gov/grad/solcalc/)|
-|<sub><sup>sun_rising_time_today||<sub><sup>0||
-|<sub><sup>sun_setting_time_today||<sub><sup>0||
-|<sub><sup>solar_noon_time_today||<sub><sup>Max||
-|<sub><sup>prediction_end_time_today|<sub><sup>25|<sub><sup>25||
-|<sub><sup>prediction_end_time_tomorrow|<sub><sup>25|<sub><sup>25||
-|<sub><sup>pv_excess_start_time_today|<sub><sup>25|<sub><sup>25||
-|<sub><sup>pv_excess_end_time_today|<sub><sup>15|<sub><sup>15||
+|<sub><sup>Midnight|||<sub><sup>Midnight local time.<br>**Start of new optimization cycle**.|
+|<sub><sup>Sunrise today||<sub><sup>0.833|<sub><sup>The time in the morning when the sun is 0.833 degrees below the horizon.<br>This is to account for refraction.|
+|<sub><sup>PV excess start time today|<sub><sup>15|<sub><sup>15|<sub><sup>Todays time at elevation in direction rising.<br>**Start of Batteries charging** under normal conditions.|
+|<sub><sup>Solar noon today||<sub><sup>Max|<sub><sup>The time when the sun is at its highest point.<br>**Batteries SOC target: 100%**|
+|<sub><sup>Prediction end time today|<sub><sup>25|<sub><sup>25|<sub><sup>Todays time at elevation in direction setting.<br>**Batteries SOC target: 100%**|
+|<sub><sup>PV excess end time today|<sub><sup>15|<sub><sup>15|<sub><sup>Todays time at elevation in direction setting.<br>**Start of Batteries discharging** under normal conditions.|
+|<sub><sup>Sunset today||<sub><sup>0.833|<sub><sup>The time in the evening when the sun is 0.833 degrees below the horizon.<br>This is to account for refraction.|
+|<sub><sup>Prediction end time tomorrow|<sub><sup>25|<sub><sup>25|<sub><sup>Tomorrows time at elevation in direction setting.**End of actual optimization cycle**.<br>**Batteries SOC target: 100%**|
 
 [Solcast integration](https://github.com/BJReplay/ha-solcast-solar) produce three solar PV generation estimates, broken down by 30 minute and hourly invervals across the day:
 
