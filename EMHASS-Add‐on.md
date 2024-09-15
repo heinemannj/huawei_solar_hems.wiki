@@ -53,23 +53,29 @@ For a complete list of [EMHASS computed variables and published data](https://em
 The **prediction horizon** used by [Huawei Solar HEMS](https://github.com/heinemannj/huawei_solar_hems) **is following the sun** elevation by the usage of [Sun2 integration](https://github.com/pnbruckner/ha-sun2), **taking into account your specific location** parameters:
 
 |Key|Default|Elevation|Description|
-|:---|:---|:---|:---|
-|Latitude|<sub><sup>HA location parameters||The location's latitude (in degrees).|
-|Longitude|<sub><sup>HA location parameters||The location's longitude (in degrees).|
-|Observer elevation|<sub><sup>HA location parameters||What affects sunrise & sunset as defined [here](https://github.com/pnbruckner/ha-sun2#observer-elevation).|
-|Time_zone|<br><sub><sup>HA location parameters||The location's time zone (including [Daylight Saving Time](https://en.wikipedia.org/wiki/Daylight_Saving_Time) (DST).<br>(See the "TZ database name" column at http://en.wikipedia.org/wiki/List_of_tz_database_time_zones.)|
-|Season|||What affects sunrise & sunset.<br>Additional info: [NOAA Solar Calculator](https://gml.noaa.gov/grad/solcalc/)|
-|sun_rising_time_today||||
-|sun_setting_time_today||||
-|solar_noon_time_today||||
-|prediction_end_time_today||||
-|prediction_end_time_tomorrow||||
-|prediction_time_step|30|||
-|prediction_elevation|25|||
-|pv_excess_start_time_today||||
-|pv_excess_start_elevation|15|||
-|pv_excess_end_time_today||||
-|pv_excess_end_elevation|15|||
+|:---|:---:|:---:|:---|
+|<sub><sup>Latitude|<sub><sup>HA location parameters||<sub><sup>The location's latitude (in degrees).|
+|<sub><sup>Longitude|<sub><sup>HA location parameters||<sub><sup>The location's longitude (in degrees).|
+|<sub><sup>Observer elevation|<sub><sup>HA location parameters||<sub><sup>What affects sunrise & sunset as defined [here](https://github.com/pnbruckner/ha-sun2#observer-elevation).|
+|<sub><sup>Time_zone|<sub><sup>HA location parameters||<sub><sup>The location's time zone (including [Daylight Saving Time](https://en.wikipedia.org/wiki/Daylight_Saving_Time) (DST).<br>(See the "TZ database name" column at http://en.wikipedia.org/wiki/List_of_tz_database_time_zones.)|
+|<sub><sup>Season|||<sub><sup>What affects sunrise & sunset.<br>Additional info: [NOAA Solar Calculator](https://gml.noaa.gov/grad/solcalc/)|
+|<sub><sup>sun_rising_time_today||<sub><sup>0||
+|<sub><sup>sun_setting_time_today||<sub><sup>0||
+|<sub><sup>solar_noon_time_today||<sub><sup>Max||
+|<sub><sup>prediction_end_time_today|<sub><sup>25|<sub><sup>25||
+|<sub><sup>prediction_end_time_tomorrow|<sub><sup>25|<sub><sup>25||
+|<sub><sup>pv_excess_start_time_today|<sub><sup>25|<sub><sup>25||
+|<sub><sup>pv_excess_end_time_today|<sub><sup>15|<sub><sup>15||
+
+[Solcast integration](https://github.com/BJReplay/ha-solcast-solar) produce three solar PV generation estimates, broken down by 30 minute and hourly invervals across the day:
+
+- `central` or 50% or most likely to occur PV forecast (or the forecast)
+- `10%` or 1 in 10 'worst case' PV forecast assuming more cloud coverage (forecast10)
+- `90%` or 1 in 10 'best case' PV forecast assuming less cloud coverage (forecast90)
+
+EMHASS **optimization time step** is configured as **30 min** by the usage of Solcast `central` estimation **for today and tommorrow**.
+
+### Framework conditions
 
 <img alt="huawei_solar_hems_dashboard_2" src="https://github.com/heinemannj/huawei_solar_hems/raw/main/assets/em_optimization_cycle.png">
 
