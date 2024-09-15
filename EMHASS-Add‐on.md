@@ -13,10 +13,10 @@ EMHASS uses a [Linear Programming](https://emhass.readthedocs.io/en/latest/lpems
 
 
 - [Home Assistant](https://www.home-assistant.io/) provides the platform for automation.
-- [Huawei Solar Integration](https://github.com/wlcrs/huawei_solar) exposes multiple services, allowing you to [actively control the amount of electricity exported to the grid](https://github.com/wlcrs/huawei_solar/wiki/Changing-Active-Power-Control) and [forcibly charge/discharge your battery](https://github.com/wlcrs/huawei_solar/wiki/Force-charge-discharge-battery).
 - Custom HA components (e.g. [Solcast](https://github.com/BJReplay/ha-solcast-solar), [EPEXSpot](https://github.com/mampfes/ha_epex_spot), [DWD Weather](https://github.com/FL550/dwd_weather), ...) integrate forecast data into HA.
+- [Huawei Solar Integration](https://github.com/wlcrs/huawei_solar) exposes multiple services, allowing you to [actively control the amount of electricity exported to the grid](https://github.com/wlcrs/huawei_solar/wiki/Changing-Active-Power-Control) and [forcibly charge/discharge your battery](https://github.com/wlcrs/huawei_solar/wiki/Force-charge-discharge-battery).
 - [Huawei Solar HEMS](https://github.com/heinemannj/huawei_solar_hems) (designed for the usage of [Huawei Solar Integration](https://github.com/wlcrs/huawei_solar)) assist you with a set of custom HA template sensors, automations and dashboards based on the 
-- [Optimization plan](#optimization-plan),
+- [EMHASS Optimization plan](#optimization-plan),
 
 allowing households to create a **fully customized and optimized energy management solution**.
 
@@ -29,17 +29,21 @@ Overall, the integration of reliable forecast data, Huawei Solar HEMS, EMHASS an
 ## Forecast data
 
 To provide EMHASS with forecast data just add the data as a list of values to a data dictionary during the call to emhass using the runtimeparams option.
-<br>Used dictionary keys to **pass your customized forecast data at runtime**:
+<br>Used dictionary keys to [pass your customized forecast data at runtime](https://emhass.readthedocs.io/en/latest/intro.html#passing-other-data-at-runtime):
 
-|Key|Forecast data|Integration|
-|:---| ---|:---:|
-||**Hourly Weather forecasts** by the usage of [DWD Weather integration](https://github.com/FL550/dwd_weather).<br>This custom component adds hourly weather data from Deutscher Wetterdienst ( [DWD](https://www.dwd.de/DE/Home/home_node.html) ) into HA.|<img alt="Deutscher Wetterdienst" src="https://brands.home-assistant.io/dwd_weather/logo.png" height="30px">|
-||**Sunrise, Sunset and Solar Noon forecasts** by the usage of [ha-sun2 integration](https://github.com/pnbruckner/ha-sun2).<br>This custom component adds sensors that provide information about various sun related events into HA.<br>Additional info: [NOAA Solar Calculator](https://gml.noaa.gov/grad/solcalc/)|<img alt="Sun2" src="https://brands.home-assistant.io/sun2/logo.png" height="50px">|
-|pv_power_forecast|**PV Solar forecasts** by the usage of [Solcast integration](https://github.com/BJReplay/ha-solcast-solar).<br>This custom component integrates the [Solcast Hobby PV Forecast API](https://solcast.com/free-rooftop-solar-forecasting) into HA.|<img alt="Solcast" src="https://brands.home-assistant.io/solcast_solar/logo.png" height="30px">|
-|load_cost_forecast|**EPEX Spot electricity price forecasts** by the usage of [EPEXSpot integration](https://github.com/mampfes/ha_epex_spot).<br>This custom component adds electricity prices from the European Power EXchange ( [EPEX Spot](https://www.epexspot.com/en/about) ) into HA.|<img alt="EPEXSpot" src="https://brands.home-assistant.io/epex_spot/logo.png" height="30px">|
-|load_power_forecast|**House load and batteries SOC forecasts** by the usage of the [EMHASS Add-on](https://github.com/davidusb-geek/emhass-add-on).|<img alt="EMHASS" src="https://raw.githubusercontent.com/davidusb-geek/emhass/master/docs/images/emhass_logo.png" height="30px">|
+|Input|Output|Forecast data|Integration|
+|:---|:---| ---|:---:|
+|||**Hourly Weather forecasts** by the usage of [DWD Weather integration](https://github.com/FL550/dwd_weather).<br>This custom component adds hourly weather data from Deutscher Wetterdienst ( [DWD](https://www.dwd.de/DE/Home/home_node.html) ) into HA.|<img alt="Deutscher Wetterdienst" src="https://brands.home-assistant.io/dwd_weather/logo.png" height="30px">|
+|||**Sunrise, Sunset and Solar Noon forecasts** by the usage of [ha-sun2 integration](https://github.com/pnbruckner/ha-sun2).<br>This custom component adds sensors that provide information about various sun related events into HA.<br>Additional info: [NOAA Solar Calculator](https://gml.noaa.gov/grad/solcalc/)|<img alt="Sun2" src="https://brands.home-assistant.io/sun2/logo.png" height="50px">|
+|pv_power_forecast||**PV Solar forecasts** (in Watts) by the usage of [Solcast integration](https://github.com/BJReplay/ha-solcast-solar).<br>This custom component integrates the [Solcast Hobby PV Forecast API](https://solcast.com/free-rooftop-solar-forecasting) into HA.|<img alt="Solcast" src="https://brands.home-assistant.io/solcast_solar/logo.png" height="30px">|
+|load_cost_forecast||**EPEX Spot electricity price forecasts** (in EUR/kWh) by the usage of [EPEXSpot integration](https://github.com/mampfes/ha_epex_spot).<br>This custom component adds electricity prices from the European Power EXchange ( [EPEX Spot](https://www.epexspot.com/en/about) ) into HA.|<img alt="EPEXSpot" src="https://brands.home-assistant.io/epex_spot/logo.png" height="30px">|
+||p_load_forecast|**House load forecast** (in Watts) by the usage of the [EMHASS Add-on](https://github.com/davidusb-geek/emhass-add-on).|<img alt="EMHASS" src="https://raw.githubusercontent.com/davidusb-geek/emhass/master/docs/images/emhass_logo.png" height="30px">|
+||soc_batt_forecast|**Batteries Status Of Charge (SOC) forecast** (in %) by the usage of the [EMHASS Add-on](https://github.com/davidusb-geek/emhass-add-on).|<img alt="EMHASS" src="https://raw.githubusercontent.com/davidusb-geek/emhass/master/docs/images/emhass_logo.png" height="30px">|
+||p_grid_forecast|**Grid Import/Export forecast** (in Watts) by the usage of the [EMHASS Add-on](https://github.com/davidusb-geek/emhass-add-on).<br>Forecasted net power flow between your home and the grid.<br>A positive value indicates net export, while a negative value indicates net import.|<img alt="EMHASS" src="https://raw.githubusercontent.com/davidusb-geek/emhass/master/docs/images/emhass_logo.png" height="30px">|
 
 <img alt="huawei_solar_hems_dashboard_2" src="https://github.com/heinemannj/huawei_solar_hems/raw/main/assets/dashboard-2.png">
+
+For a complete list of [EMHASS computed variables and published data](https://emhass.readthedocs.io/en/latest/intro.html#computed-variables-and-published-data) please look at [EMHASS documentation](https://emhass.readthedocs.io/en/latest/index.html). 
 
 ## Optimization plan
 
@@ -146,7 +150,7 @@ EMHASS configuration parameters are detailed in the [EMHASS documentation](https
 |<sub><sup>logging_level|<sub><sup>Set the logger level.<br>Change to WARNING or ERROR to reduce logging if needed.|<sub><sup>DEBUG<br>INFO<br>WARNING<br>ERROR|<sub><sup>INFO|<sub><sup>INFO|
 ||
 |<sub><sup>optimization_time_step|<sub><sup>The time step (in mins) to resample retrieved data from HA.<br>It should not be defined too low or you will run into memory problems when defining the Linear Programming optimization.||<sub><sup>30|<sub><sup>30|
-|<sub><sup>historic_days_to_retrieve<sub><sup>|<sub><sup>We will retrieve data from now and up to 'historic_days_to_retrieve' days.<br>This will be used for the perfect-optim task.||<sub><sup>2|<sub><sup>2|
+|<sub><sup>historic_days_to_retrieve<sub><sup>|<sub><sup>We will retrieve data from now and up to 'historic_days_to_retrieve' days.<br>This will be used for the perfect-optim task.||<sub><sup>2|<sub><sup>7|
 |<sub><sup>delta_forecast_daily|<sub><sup>Number of days for forecasted data (1 day = 1).||<sub><sup>1|<sub><sup>2|
 |<sub><sup>method_ts_round|<sub><sup>Method for timestamp rounding.|<sub><sup>first<br>last<br>nearest|<sub><sup>nearest|<sub><sup>first|
 ||
@@ -244,12 +248,91 @@ More info at:
 |<sub><sup>battery_maximum_state_of_charge|<sub><sup>Maximum allowable battery state of charge.||<sub><sup>0.9.|<sub><sup>1.0|<sub><sup>number.batteries_end_of_charge_soc|<sub><sup>100%|
 |<sub><sup>battery_target_state_of_charge|<sub><sup>Desired battery state of charge at the end of each optimization cycle.||<sub><sup>0.6.|<sub><sup>1.0|<sub><sup>number.batteries_end_of_charge_soc|<sub><sup>100%|
 
+### YAML configuration
 
-
-
-
-
-
-
-
-
+```
+logging_level: INFO
+data_path: default
+costfun: self-consumption
+sensor_power_photovoltaics: sensor.inverter_input_power
+sensor_power_load_no_var_loads: sensor.house_consumption_power
+set_total_pv_sell: false
+set_nocharge_from_grid: false
+set_nodischarge_to_grid: true
+maximum_power_from_grid: 9000
+maximum_power_to_grid: 6600
+number_of_deferrable_loads: 1
+list_nominal_power_of_deferrable_loads:
+  - nominal_power_of_deferrable_loads: 0
+  - nominal_power_of_deferrable_loads: 0
+list_operating_hours_of_each_deferrable_load:
+  - operating_hours_of_each_deferrable_load: 0
+  - operating_hours_of_each_deferrable_load: 0
+list_start_timesteps_of_each_deferrable_load:
+  - start_timesteps_of_each_deferrable_load: 0
+  - start_timesteps_of_each_deferrable_load: 0
+list_end_timesteps_of_each_deferrable_load:
+  - end_timesteps_of_each_deferrable_load: 0
+  - end_timesteps_of_each_deferrable_load: 0
+list_peak_hours_periods_start_hours:
+  - peak_hours_periods_start_hours: "05:54"
+  - peak_hours_periods_start_hours: "17:54"
+list_peak_hours_periods_end_hours:
+  - peak_hours_periods_end_hours: "09:24"
+  - peak_hours_periods_end_hours: "20:24"
+list_treat_deferrable_load_as_semi_cont:
+  - treat_deferrable_load_as_semi_cont: true
+  - treat_deferrable_load_as_semi_cont: true
+list_set_deferrable_load_single_constant:
+  - set_deferrable_load_single_constant: false
+  - set_deferrable_load_single_constant: false
+list_set_deferrable_startup_penalty:
+  - set_deferrable_startup_penalty: 0
+  - set_deferrable_startup_penalty: 0
+load_peak_hours_cost: 0.36
+load_offpeak_hours_cost: 0.28
+photovoltaic_production_sell_price: 0.08
+list_pv_module_model:
+  - pv_module_model: Trina_Solar_TSM_390DE09_05
+list_pv_inverter_model:
+  - pv_inverter_model: >-
+      SolaX_Power_Network_Technology__Zhe_jiang__Co___Ltd___A1_Hybrid_7_0_US__240V_
+list_surface_tilt:
+  - surface_tilt: 45
+list_surface_azimuth:
+  - surface_azimuth: 139
+list_modules_per_string:
+  - modules_per_string: 10
+list_strings_per_inverter:
+  - strings_per_inverter: 2
+inverter_is_hybrid: true
+compute_curtailment: true
+set_use_battery: true
+battery_nominal_energy_capacity: 15000
+hass_url: empty
+long_lived_token: empty
+optimization_time_step: 30
+historic_days_to_retrieve: 7
+method_ts_round: first
+lp_solver: COIN_CMD
+lp_solver_path: /usr/bin/cbc
+set_battery_dynamic: false
+battery_dynamic_max: 1
+battery_dynamic_min: -1
+weight_battery_discharge: 0
+weight_battery_charge: 0
+load_forecast_method: mlforecaster
+battery_discharge_power_max: 6600
+battery_charge_power_max: 7500
+battery_discharge_efficiency: 0.9
+battery_charge_efficiency: 0.9
+battery_minimum_state_of_charge: 0.05
+battery_maximum_state_of_charge: 1
+battery_target_state_of_charge: 1
+production_price_forecast_method: constant
+set_zero_min: true
+load_negative: false
+load_cost_forecast_method: hp_hc_periods
+weather_forecast_method: scrapper
+delta_forecast_daily: 2
+```
