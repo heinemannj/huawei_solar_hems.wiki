@@ -180,6 +180,23 @@ EMHASS configuration parameters are detailed in the [EMHASS documentation](https
 
 ### PV power production forecast
 
+Although [Huawei Solar HEMS](https://github.com/heinemannj/huawei_solar_hems) uses the HA [Solcast integration](https://github.com/BJReplay/ha-solcast-solar) for PV power production forecasts, all parameters below must be properly configured because for some modeling task [EMHASS](https://github.com/davidusb-geek/emhass) relies on the [PVLib Python package](https://pvlib-python.readthedocs.io/en/stable/).
+
+[EMHASS PV lib database - dedicated web app](https://emhass-pvlib-database.streamlit.app/) is useful for finding your inverter and solar panel models used by the PVLib module.
+
+**Attention**: The knowledge about all technical parameters is crusial for reliable forcasting whatever tool or service you will use!
+
+More info at:
+
+* EMHASS PV lib database web app: https://emhass-pvlib-database.streamlit.app/
+* EMHASS PV lib database: https://github.com/davidusb-geek/emhass-pvlib-database
+* PVLib Python package: https://pvlib-python.readthedocs.io/en/stable/
+
+* Photovoltaic Geographical Information System (PVGIS) by EU Science Hub: https://re.jrc.ec.europa.eu/pvg_tools/en/tools.html#PVP
+* [Solcast Hobby PV Forecast API](https://solcast.com/free-rooftop-solar-forecasting)
+<br>
+
+
 |Parameter|Description|Options|Default|Value|Entity|Setting|
 | ---| --- | ---| --- | --- | --- | --- |
 |<sub><sup>weather_forecast_method|<sub><sup>Weather forecast method.|<sub><sup>scrapper (ClearOutside)<br>Solcast<br>solar.forecast<br>csv|<sub><sup>scrapper|<sub><sup>scrapper|<sub><sup>sensor.emhass_forecast_data|<sub><sup>attribute='p_pv_forecast'|
