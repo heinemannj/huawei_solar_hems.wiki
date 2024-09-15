@@ -13,8 +13,9 @@ EMHASS uses a [Linear Programming](https://emhass.readthedocs.io/en/latest/lpems
 
 
 - [Home Assistant](https://www.home-assistant.io/) provides the platform for automation.
+- [Huawei Solar Integration](https://github.com/wlcrs/huawei_solar) exposes multiple services, allowing you to [actively control the amount of electricity exported to the grid](https://github.com/wlcrs/huawei_solar/wiki/Changing-Active-Power-Control) and [forcibly charge/discharge your battery](https://github.com/wlcrs/huawei_solar/wiki/Force-charge-discharge-battery).
 - Custom HA components (e.g. [Solcast](https://github.com/BJReplay/ha-solcast-solar), [EPEXSpot](https://github.com/mampfes/ha_epex_spot), [DWD Weather](https://github.com/FL550/dwd_weather), ...) integrate forecast data into HA.
-- [Huawei Solar HEMS](https://github.com/heinemannj/huawei_solar_hems) assist you with a set of custom HA template sensors, automations and dashboards based on the 
+- [Huawei Solar HEMS](https://github.com/heinemannj/huawei_solar_hems) (designed for the usage of [Huawei Solar Integration](https://github.com/wlcrs/huawei_solar)) assist you with a set of custom HA template sensors, automations and dashboards based on the 
 - [Optimization plan](#optimization-plan),
 
 allowing households to create a **fully customized and optimized energy management solution**.
@@ -184,16 +185,16 @@ Although [Huawei Solar HEMS](https://github.com/heinemannj/huawei_solar_hems) us
 
 [EMHASS PV lib database - dedicated web app](https://emhass-pvlib-database.streamlit.app/) is useful for finding your inverter and solar panel models used by the PVLib module.
 
-**Attention**: The knowledge about all technical parameters is crusial for reliable forcasting whatever tool or service you will use!
-
 More info at:
 
-* EMHASS PV lib database web app: https://emhass-pvlib-database.streamlit.app/
-* EMHASS PV lib database: https://github.com/davidusb-geek/emhass-pvlib-database
-* PVLib Python package: https://pvlib-python.readthedocs.io/en/stable/
+- [EMHASS PV lib database web app](https://emhass-pvlib-database.streamlit.app/)
+- [EMHASS PV lib database](https://github.com/davidusb-geek/emhass-pvlib-database)
+- [PVLib Python package](https://pvlib-python.readthedocs.io/en/stable/)
+- [Photovoltaic Geographical Information System (PVGIS)](https://re.jrc.ec.europa.eu/pvg_tools/en/tools.html#PVP) by [EU Science Hub](https://joint-research-centre.ec.europa.eu/index_en)
+- [Solcast Hobby PV Forecast API](https://solcast.com/free-rooftop-solar-forecasting)
 
-* Photovoltaic Geographical Information System (PVGIS) by EU Science Hub: https://re.jrc.ec.europa.eu/pvg_tools/en/tools.html#PVP
-* [Solcast Hobby PV Forecast API](https://solcast.com/free-rooftop-solar-forecasting)
+
+**Attention**: The knowledge about below technical parameters is crusial for reliable forcasting whatever tool or service you will use!
 <br>
 
 
