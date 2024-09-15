@@ -29,7 +29,8 @@ Overall, the integration of reliable forecast data, Huawei Solar HEMS, EMHASS an
 ## Forecast data
 
 To provide EMHASS with forecast data just add the data as a list of values to a data dictionary during the call to emhass using the runtimeparams option.
-<br>Used dictionary keys to [pass your customized forecast data at runtime](https://emhass.readthedocs.io/en/latest/intro.html#passing-other-data-at-runtime):
+
+Used dictionary keys to [pass your customized forecast data at runtime](https://emhass.readthedocs.io/en/latest/intro.html#passing-other-data-at-runtime):
 
 |Input|Output|Forecast data|Integration|
 |:---|:---| ---|:---:|
@@ -46,6 +47,47 @@ To provide EMHASS with forecast data just add the data as a list of values to a 
 For a complete list of [EMHASS computed variables and published data](https://emhass.readthedocs.io/en/latest/intro.html#computed-variables-and-published-data) please look at [EMHASS documentation](https://emhass.readthedocs.io/en/latest/index.html). 
 
 ## Optimization plan
+
+<img alt="Sun2" src="https://brands.home-assistant.io/sun2/logo.png" align="left" height="50px">
+
+The **prediction horizon** used by [Huawei Solar HEMS](https://github.com/heinemannj/huawei_solar_hems) **is following the sun** elevation by the usage of [Sun2 integration](https://github.com/pnbruckner/ha-sun2), **taking into account your specific location** parameters:
+
+|Key|Default|Elevation|Description|
+|:---|:---|:---|:---|
+|Latitude|<sub><sup>HA location parameters||The location's latitude (in degrees).|
+|Longitude|<sub><sup>HA location parameters||The location's longitude (in degrees).|
+|Observer elevation|<sub><sup>HA location parameters||What affects sunrise & sunset as defined [here](https://github.com/pnbruckner/ha-sun2#observer-elevation).|
+|Time_zone|<br><sub><sup>HA location parameters||The location's time zone (including [Daylight Saving Time](https://en.wikipedia.org/wiki/Daylight_Saving_Time) (DST).<br>(See the "TZ database name" column at http://en.wikipedia.org/wiki/List_of_tz_database_time_zones.)|
+|Season|||What affects sunrise & sunset.<br>Additional info: [NOAA Solar Calculator](https://gml.noaa.gov/grad/solcalc/)|
+|sun_rising_time_today||||
+|sun_setting_time_today||||
+|solar_noon_time_today||||
+|prediction_end_time_today||||
+|prediction_end_time_tomorrow||||
+|prediction_time_step|30|||
+|prediction_elevation|25|||
+|pv_excess_start_time_today||||
+|pv_excess_start_elevation|15|||
+|pv_excess_end_time_today||||
+|pv_excess_end_elevation|15|||
+
+<img alt="huawei_solar_hems_dashboard_2" src="https://github.com/heinemannj/huawei_solar_hems/raw/main/assets/em_optimization_cycle.png">
+
+sensor.emhass_prediction_horizon: [96 - 1]
+```
+state: 69
+sun_rising_time_today: 2024-09-14 07:04:47.755736+02:00
+sun_setting_time_today: 2024-09-14 19:49:57.332780+02:00
+solar_noon_time_today: 2024-09-14 13:28:03+02:00
+prediction_end_time_today: 2024-09-14 16:56:14.501027+02:00
+prediction_end_time_tomorrow: 2024-09-15 16:53:28.169285+02:00
+prediction_time_step: 30
+prediction_elevation: 25
+pv_excess_start_time_today: 2024-09-14 08:48:56.246871+02:00
+pv_excess_start_elevation: 15
+pv_excess_end_time_today: 2024-09-14 18:06:02.939180+02:00
+pv_excess_end_elevation: 15
+```
 
 ```
 automation:
@@ -111,25 +153,6 @@ rest_command:
         "continual_publish":false
       }
 ```
-
-sensor.emhass_prediction_horizon: [96 - 1]
-```
-state: 69
-sun_rising_time_today: 2024-09-14 07:04:47.755736+02:00
-sun_setting_time_today: 2024-09-14 19:49:57.332780+02:00
-solar_noon_time_today: 2024-09-14 13:28:03+02:00
-prediction_end_time_today: 2024-09-14 16:56:14.501027+02:00
-prediction_end_time_tomorrow: 2024-09-15 16:53:28.169285+02:00
-prediction_time_step: 30
-prediction_elevation: 25
-pv_excess_start_time_today: 2024-09-14 08:48:56.246871+02:00
-pv_excess_start_elevation: 15
-pv_excess_end_time_today: 2024-09-14 18:06:02.939180+02:00
-pv_excess_end_elevation: 15
-```
-<br>
-
-<img alt="huawei_solar_hems_dashboard_2" src="https://github.com/heinemannj/huawei_solar_hems/raw/main/assets/em_optimization_cycle.png">
 
 ## Configuration parameters
 
