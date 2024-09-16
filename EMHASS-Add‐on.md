@@ -13,7 +13,7 @@ EMHASS uses a [Linear Programming](https://emhass.readthedocs.io/en/latest/lpems
 
 
 - [Home Assistant](https://www.home-assistant.io/) provides the platform for automation.
-- Custom HA components (e.g. [Solcast](https://github.com/BJReplay/ha-solcast-solar), [EPEXSpot](https://github.com/mampfes/ha_epex_spot), [DWD Weather](https://github.com/FL550/dwd_weather), ...) integrate forecast data into HA.
+- Custom HA components (e.g. [Solcast](https://github.com/BJReplay/ha-solcast-solar), [EPEXSpot](https://github.com/mampfes/ha_epex_spot), [Sun2](https://github.com/pnbruckner/ha-sun2), [DWD Weather](https://github.com/FL550/dwd_weather), ...) integrate forecast data into HA.
 - [Huawei Solar Integration](https://github.com/wlcrs/huawei_solar) exposes multiple services, allowing you to [actively control the amount of electricity exported to the grid](https://github.com/wlcrs/huawei_solar/wiki/Changing-Active-Power-Control) and [forcibly charge/discharge your battery](https://github.com/wlcrs/huawei_solar/wiki/Force-charge-discharge-battery).
 - [Huawei Solar HEMS](https://github.com/heinemannj/huawei_solar_hems) (designed for the usage of [Huawei Solar Integration](https://github.com/wlcrs/huawei_solar)) assist you with a set of custom HA template sensors, automations and dashboards based on the 
 - [EMHASS Optimization plan](#optimization-plan),
@@ -28,7 +28,15 @@ Overall, the integration of reliable forecast data, Huawei Solar HEMS, EMHASS an
 
 ## Forecast data
 
-To provide EMHASS with forecast data just add the data as a list of values to a data dictionary during the call to emhass using the runtimeparams option.
+[Huawei Solar HEMS](https://github.com/heinemannj/huawei_solar_hems) assist you
+
+* to **collect** all required forecast data,
+* to **adjust** them,
+* to add the data as a list of values to an EMHASS **data dictionary**,
+* to automate EMHASS **optimization calls**,
+* to **pass** the data dictionary and all required optimization constraints
+
+using the EMHASS runtimeparams option.
 
 Used dictionary keys to [pass your customized forecast data at runtime](https://emhass.readthedocs.io/en/latest/intro.html#passing-other-data-at-runtime):
 
@@ -37,7 +45,7 @@ Used dictionary keys to [pass your customized forecast data at runtime](https://
 |||<sub><sup>**Hourly Weather forecasts** by the usage of [DWD Weather integration](https://github.com/FL550/dwd_weather).<br>This custom component adds hourly weather data from Deutscher Wetterdienst ( [DWD](https://www.dwd.de/DE/Home/home_node.html) ) into HA.|<img alt="Deutscher Wetterdienst" src="https://brands.home-assistant.io/dwd_weather/logo.png" height="30px">|
 |||<sub><sup>**Sunrise, Sunset and Solar Noon forecasts** by the usage of [ha-sun2 integration](https://github.com/pnbruckner/ha-sun2).<br>This custom component adds sensors that provide information about various sun related events into HA.<br>Additional info: [NOAA Solar Calculator](https://gml.noaa.gov/grad/solcalc/)|<img alt="Sun2" src="https://brands.home-assistant.io/sun2/logo.png" height="50px">|
 |<sub><sup>pv_power_forecast||<sub><sup>**PV Solar forecasts** (in Watts) by the usage of [Solcast integration](https://github.com/BJReplay/ha-solcast-solar).<br>This custom component integrates the [Solcast Hobby PV Forecast API](https://solcast.com/free-rooftop-solar-forecasting) into HA.|<img alt="Solcast" src="https://brands.home-assistant.io/solcast_solar/logo.png" height="30px">|
-|<sub><sup>load_cost_forecast||<sub><sup>**EPEXSpot electricity price forecasts** (in EUR/kWh) by the usage of [EPEXSpot integration](https://github.com/mampfes/ha_epex_spot).<br>This custom component adds electricity prices from the European Power EXchange ( [EPEX Spot](https://www.epexspot.com/en/about) ) into HA.|<img alt="EPEXSpot" src="https://brands.home-assistant.io/epex_spot/logo.png" height="30px">|
+|<sub><sup>load_cost_forecast||<sub><sup>**EPEXSpot electricity price forecasts** (in EUR/kWh) by the usage of [EPEXSpot integration](https://github.com/mampfes/ha_epex_spot).<br>This custom component adds electricity prices from the European Power EXchange ( [EPEXSpot](https://www.epexspot.com/en/about) ) into HA.|<img alt="EPEXSpot" src="https://brands.home-assistant.io/epex_spot/logo.png" height="30px">|
 ||<sub><sup>p_load_forecast|<sub><sup>**House load forecast** (in Watts) by the usage of the [EMHASS Add-on](https://github.com/davidusb-geek/emhass-add-on).|<img alt="EMHASS" src="https://raw.githubusercontent.com/davidusb-geek/emhass/master/docs/images/emhass_logo.png" height="30px">|
 ||<sub><sup>soc_batt_forecast|<sub><sup>**Batteries Status Of Charge (SOC) forecast** (in %) by the usage of the [EMHASS Add-on](https://github.com/davidusb-geek/emhass-add-on).|<img alt="EMHASS" src="https://raw.githubusercontent.com/davidusb-geek/emhass/master/docs/images/emhass_logo.png" height="30px">|
 ||<sub><sup>p_grid_forecast|<sub><sup>**Grid Import/Export forecast** (in Watts) by the usage of the [EMHASS Add-on](https://github.com/davidusb-geek/emhass-add-on).<br>Forecasted net power flow between your home and the grid.<br>A positive value indicates net export, while a negative value indicates net import.|<img alt="EMHASS" src="https://raw.githubusercontent.com/davidusb-geek/emhass/master/docs/images/emhass_logo.png" height="30px">|
@@ -72,11 +80,11 @@ The **prediction horizon** used by [Huawei Solar HEMS](https://github.com/heinem
 
 **Hourly** [EPEXSpot electricity price forecasts](https://github.com/mampfes/ha_epex_spot) **for the next day** are normally availiable every day **after ~13:00 CET**.
 
-To enable an extended optimization cycle, the current day's **EPEXSpot forecasts will also be used for the next day until the next day's data is officially provided**. At first glance, this approach looks risky, but in reality, this quick and dirty workaround works well.
+To enable an extended optimization cycle, the **current day's EPEXSpot forecasts will also be used for the next day until the next day's data is officially provided**. At first glance, this approach looks risky, but in reality, this quick and dirty workaround works well.
 
-[Solcast integration](https://github.com/BJReplay/ha-solcast-solar) produce three solar PV generation estimates, broken down by 30 minute and hourly invervals across the day, available for seven days:
+[Solcast integration](https://github.com/BJReplay/ha-solcast-solar) produce three solar PV generation estimates, broken down by **30 minute** and hourly **invervals** across the day, available for seven days:
 
-- `central` or 50% or most likely to occur PV forecast (or the forecast)
+- `central` or 50% or **most likely to occur** PV forecast (or the forecast)
 - `10%` or 1 in 10 'worst case' PV forecast assuming more cloud coverage (forecast10)
 - `90%` or 1 in 10 'best case' PV forecast assuming less cloud coverage (forecast90)
 
@@ -84,10 +92,10 @@ To enable an extended optimization cycle, the current day's **EPEXSpot forecasts
 
 * Optimization Time Step is configured to **30 minutes**.
 * Use Solcast's `central` estimate and EPEXSpot forecasts **for today and tomorrow**.
-* Use seven days of historical house load data,
-* ML prediction without training,
-* no defined defferable loads,
-* Perform mlforecaster MPC every minute with prediction horizon decreasing and above setpoints for start/stop and BAT_SOC forecasts.
+* Use **seven days** of historical **house load** data,
+* [Machine Learning](https://emhass.readthedocs.io/en/latest/mlforecaster.html) prediction without training,
+* `NO Deferrable Loads`,
+* Perform `mlforecaster` **MPC every minute** with decreasing prediction horizon and above setpoints for start/stop and BAT_SOC forecasts.
 
 <img alt="huawei_solar_hems_dashboard_2" src="https://github.com/heinemannj/huawei_solar_hems/raw/main/assets/em_optimization_cycle.png">
 
