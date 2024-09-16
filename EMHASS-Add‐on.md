@@ -76,6 +76,35 @@ The **prediction horizon** used by [Huawei Solar HEMS](https://github.com/heinem
 |<sub><sup>Sunset today||<sub><sup>0.833|<sub><sup>The time in the evening when the sun is 0.833 degrees below the horizon.<br>This is to account for refraction.|
 |<sub><sup>Prediction end time tomorrow|<sub><sup>25|<sub><sup>25|<sub><sup>Tomorrows time at elevation in direction setting.**End of actual optimization cycle**.<br>**Batteries SOC target: 100%**|
 
+```
+# ########## Sun2 Integration ##########
+#
+# sun2-package.yaml
+#
+# - sensor.hems_sun_prediction_end
+# - sensor.hems_sun_pv_excess_end
+# - sensor.hems_sun_pv_excess_start
+#
+sun2:
+  - unique_id: hems
+    sensors:
+      - unique_id: prediction_end
+        time_at_elevation: 25
+        direction: setting
+        icon: mdi:weather-sunset-down
+        name: Prediction end
+      - unique_id: pv_excess_end
+        time_at_elevation: 15
+        direction: setting
+        icon: mdi:weather-sunset-down
+        name: PV excess end
+      - unique_id: pv_excess_start
+        time_at_elevation: 15
+        direction: rising
+        icon: mdi:weather-sunset-up
+        name: PV excess start
+```
+
 ### Framework conditions
 
 **Hourly** [EPEXSpot electricity price forecasts](https://github.com/mampfes/ha_epex_spot) **for the next day** are normally availiable every day **after ~13:00 CET**.
@@ -93,7 +122,7 @@ To enable an extended optimization cycle, the **current day's EPEXSpot forecasts
 * Optimization Time Step is configured to **30 minutes**.
 * Use Solcast's `central` estimate and EPEXSpot forecasts **for today and tomorrow**.
 * Use **seven days** of historical **house load** data,
-* [Machine Learning](https://emhass.readthedocs.io/en/latest/mlforecaster.html) prediction without training,
+* [Machine Learning forecaster](https://emhass.readthedocs.io/en/latest/mlforecaster.html) to forecast the power load consumption ([a basic model fit](https://emhass.readthedocs.io/en/latest/mlforecaster.html#a-basic-model-fit)) without training,
 * `NO Deferrable Loads`,
 * Perform `mlforecaster` **MPC every minute** with decreasing prediction horizon and above setpoints for start/stop and BAT_SOC forecasts.
 
