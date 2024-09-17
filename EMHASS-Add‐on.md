@@ -119,12 +119,17 @@ To enable an extended optimization cycle, the **current day's EPEXSpot forecasts
 
 ### Framework setup
 
-* Optimization Time Step is configured to **30 minutes**.
-* Use Solcast's `central` estimate and EPEXSpot forecasts **for today and tomorrow**.
-* Use **seven days** of historical **house load** data,
-* [Machine Learning forecaster](https://emhass.readthedocs.io/en/latest/mlforecaster.html) to forecast the power load consumption ([a basic model fit](https://emhass.readthedocs.io/en/latest/mlforecaster.html#a-basic-model-fit)) without training,
-* `NO Deferrable Loads`,
-* Perform `mlforecaster` **MPC every minute** with decreasing prediction horizon and above setpoints for start/stop and BAT_SOC forecasts.
+* Use Solcast's `central` estimate.
+* Use EPEXSpot forecasts **for today and tomorrow**.
+* Use **30 minutes** Optimization Time Step.
+* Use **NO** [Deferrable Load](#deferrable-load).
+* Use [Machine Learning forecaster](https://emhass.readthedocs.io/en/latest/mlforecaster.html) to forecast the house load power ([a basic model fit](https://emhass.readthedocs.io/en/latest/mlforecaster.html#a-basic-model-fit) without training),
+    * Load forecast method: mlforecaster
+    * **Seven days** of historical **house load** data
+* Perform a [Model Predictive Control (MPC) optimization](https://emhass.readthedocs.io/en/latest/lpems.html#model-predictive-control-mpc-optimization)
+  * **Every minute** with decreasing prediction horizon,
+  * Setpoints for **prediction start/end** time
+  * **BAT SOC** final forecasts => **100%**.
 
 <img alt="huawei_solar_hems_dashboard_2" src="https://github.com/heinemannj/huawei_solar_hems/raw/main/assets/em_optimization_cycle.png">
 
