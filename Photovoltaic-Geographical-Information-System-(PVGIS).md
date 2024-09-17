@@ -1,6 +1,6 @@
 # What is PVGIS?
 
-PVGIS is a web site that gives you information about solar radiation and PhotoVoltaic (PV) system performance. You can use PVGIS to calculate how much energy you can get from different kinds of PV systems at nearly any place in the world, except the North and South Poles.
+[PVGIS](https://re.jrc.ec.europa.eu/pvg_tools/en/tools.html#api_5.2) is a web site that gives you information about solar radiation and PhotoVoltaic (PV) system performance. You can use PVGIS to calculate how much energy you can get from different kinds of PV systems at nearly any place in the world, except the North and South Poles.
 
 ![image](https://github.com/user-attachments/assets/3079d39d-d80b-4562-87e6-3365c8292f9c)
 
@@ -12,7 +12,7 @@ PVGIS is a web site that gives you information about solar radiation and PhotoVo
 
 # Key Features
 
-- Free and open access to photovoltaic (PV) electricity generation potential for different technologies and configurations.
+- [Free and open access](https://re.jrc.ec.europa.eu/pvg_tools/en/tools.html#api_5.2) to photovoltaic (PV) electricity generation potential for different technologies and configurations.
 - Available in English, French, Italian, Spanish and German.
 - No registration.
 - Extensive supporting [documentation](https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/getting-started-pvgis/pvgis-user-manual_en).
