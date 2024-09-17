@@ -1,6 +1,6 @@
 # Energy Management for Home Assistant (EMHASS)
 
-[EMHASS](https://github.com/davidusb-geek/emhass) (Energy Management for Home Assistant) is a powerful energy management and optimization tool designed for residential households connected to Home Assistant (HA).
+[EMHASS](https://github.com/davidusb-geek/emhass) is a powerful energy management and optimization tool designed for residential households connected to Home Assistant (HA).
 
 EMHASS uses a [Linear Programming](https://emhass.readthedocs.io/en/latest/lpems.html) approach to optimize energy usage while considering factors such as electricity prices, power generation from solar panels and energy storage from batteries.
 
