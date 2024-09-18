@@ -60,7 +60,7 @@ For a complete list of [EMHASS computed variables and published data](https://em
 
 The **prediction horizon** used by [Huawei Solar HEMS](https://github.com/heinemannj/huawei_solar_hems) **is following the sun** elevation by the usage of [Sun2 integration](https://github.com/pnbruckner/ha-sun2), **taking into account your specific location** parameters.
 
-### Framework check points
+### Check points
 
 |Key|Default|Elevation|Description|
 |:---|:---:|:---:|:---|
@@ -107,7 +107,7 @@ sun2:
         name: PV excess start
 ```
 
-### Framework conditions
+### Conditions
 
 **Hourly** [EPEXSpot electricity price forecasts](https://github.com/mampfes/ha_epex_spot) **for the next day** are normally availiable every day **after ~13:00 CET**.
 
@@ -129,7 +129,7 @@ Definition of the **main data** entering [EMHASS Add-on](https://github.com/davi
 * Use `sensor.emhass_prediction_horizon` ([Huawei Solar HEMS](https://github.com/heinemannj/huawei_solar_hems)) to calculate all required input for the decreasing prediction horizon used by the optimization plan.
 
 
-### Framework setup
+### Setup
 
 * Use Solcast's `central` estimate.
 * Use EPEXSpot and Solcast forecasts **for today and tomorrow**.
@@ -162,7 +162,7 @@ pv_excess_end_time_today: 2024-09-14 18:06:02.939180+02:00
 pv_excess_end_elevation: 15
 ```
 
-### Framework automation for regular Model Predictive Control (MPC) optimization
+### Automation
 
 ```
 automation:
@@ -229,7 +229,7 @@ rest_command:
       }
 ```
 
-### EMHASS Log
+### Logs
 
 Accessible under:
 
