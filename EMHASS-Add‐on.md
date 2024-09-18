@@ -117,6 +117,11 @@ To enable an extended optimization cycle, the **current day's EPEXSpot forecasts
 - `10%` or 1 in 10 'worst case' PV forecast assuming more cloud coverage (forecast10)
 - `90%` or 1 in 10 'best case' PV forecast assuming less cloud coverage (forecast90)
 
+Definition of the **main data** entering [EMHASS Add-on](https://github.com/davidusb-geek/emhass-add-on):
+
+* Use `sensor.inverter_input_power` ([Huawei Solar Integration](https://github.com/wlcrs/huawei_solar)) as the photovoltaic produced power sensor ([sensor_power_photovoltaics](https://emhass.readthedocs.io/en/latest/intro.html#configuration-and-installation)).<br><sub><sup>Note: **Seven days of historical data must be available** within HA!
+* Use `sensor.house_consumption_power` ([Huawei Solar HEMS](https://github.com/heinemannj/huawei_solar_hems)) as the household power consumption sensor **without any substraction of deferrable loads** ([sensor_power_load_no_var_loads](https://emhass.readthedocs.io/en/latest/intro.html#configuration-and-installation)).<br><sub><sup>Note: **Seven days of historical data must be available** within HA!
+
 ### Framework setup
 
 * Use Solcast's `central` estimate.
