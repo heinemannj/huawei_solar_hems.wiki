@@ -126,7 +126,7 @@ Definition of the **main data** entering [EMHASS Add-on](https://github.com/davi
 
 * Use Solcast's `central` estimate.
 * Use EPEXSpot forecasts **for today and tomorrow**.
-* Use **30 minutes** Optimization Time Step.
+* Use **30 minutes** [Optimization Time Step](#home-assistant-ha-integration).
 * Use **NO** [Deferrable Load](#deferrable-load).
 * Use [Machine Learning forecaster](https://emhass.readthedocs.io/en/latest/mlforecaster.html) to forecast the house load power ([a basic model fit](https://emhass.readthedocs.io/en/latest/mlforecaster.html#a-basic-model-fit) without training),
     * Load forecast method: mlforecaster
