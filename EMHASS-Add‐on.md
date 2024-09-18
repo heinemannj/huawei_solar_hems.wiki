@@ -119,22 +119,28 @@ To enable an extended optimization cycle, the **current day's EPEXSpot forecasts
 
 Definition of the **main data** entering [EMHASS Add-on](https://github.com/davidusb-geek/emhass-add-on):
 
-* Use `sensor.inverter_input_power` ([Huawei Solar Integration](https://github.com/wlcrs/huawei_solar)) as the photovoltaic produced power sensor ([sensor_power_photovoltaics](https://emhass.readthedocs.io/en/latest/intro.html#configuration-and-installation)).<br><sub><sup>Note: **Seven days of historical data must be available** within HA!
-* Use `sensor.house_consumption_power` ([Huawei Solar HEMS](https://github.com/heinemannj/huawei_solar_hems)) as the household power consumption sensor **without any substraction of deferrable loads** ([sensor_power_load_no_var_loads](https://emhass.readthedocs.io/en/latest/intro.html#configuration-and-installation)).<br><sub><sup>Note: **Seven days of historical data must be available** within HA!
+* Use `sensor.inverter_input_power` ([Huawei Solar Integration](https://github.com/wlcrs/huawei_solar)) as the photovoltaic produced power sensor ([sensor_power_photovoltaics](https://emhass.readthedocs.io/en/latest/intro.html#configuration-and-installation)).<br><sub><sup>Note: **7 days of historical data must be available** within HA!
+* Use `sensor.house_consumption_power` ([Huawei Solar HEMS](https://github.com/heinemannj/huawei_solar_hems)) as the household power consumption sensor **without any substraction of deferrable loads** ([sensor_power_load_no_var_loads](https://emhass.readthedocs.io/en/latest/intro.html#configuration-and-installation)).<br><sub><sup>Note: **7 days of historical data must be available** within HA!
+* Use `sensor.batteries_state_of_capacity` ([Huawei Solar Integration](https://github.com/wlcrs/huawei_solar)) as the sensor for the current Battieries SOC used by the optimization plan.
+* Use `sensor.epex_spot_data_net_price` ([EPEXSpot integration](https://github.com/mampfes/ha_epex_spot)) as the sensor for the current EPEXSpot price used by the optimization plan.
+* Use `sensor.emhass_forecast_data` ([Huawei Solar HEMS](https://github.com/heinemannj/huawei_solar_hems)) as the sensor for attribute='p_pv_forecast' and attribute='epexspot_price_eur_per_kwh' used by the optimization plan.
+* Use `sensor.emhass_prediction_horizon` ([Huawei Solar HEMS](https://github.com/heinemannj/huawei_solar_hems)) to calculate all required input for the decreasing prediction horizon used by the optimization plan.
+
 
 ### Framework setup
 
 * Use Solcast's `central` estimate.
-* Use EPEXSpot forecasts **for today and tomorrow**.
+* Use EPEXSpot and Solcast forecasts **for today and tomorrow**.
 * Use **30 minutes** [Optimization Time Step](#home-assistant-ha-integration).
 * Use **NO** [Deferrable Load](#deferrable-load).
 * Use [Machine Learning forecaster](https://emhass.readthedocs.io/en/latest/mlforecaster.html) to forecast the house load power ([a basic model fit](https://emhass.readthedocs.io/en/latest/mlforecaster.html#a-basic-model-fit) without training),
-    * Load forecast method: mlforecaster
-    * **Seven days** of historical **house load** data
-* Perform a [Model Predictive Control (MPC) optimization](https://emhass.readthedocs.io/en/latest/lpems.html#model-predictive-control-mpc-optimization)
-  * **Every minute** with decreasing prediction horizon,
-  * Setpoints for **prediction start/end** time
-  * **BAT SOC** final forecasts => **100%**.
+    * with at least **7 days** of historical **house load** data (but not more then 14 days).
+* Perform a [Model Predictive Control (MPC) optimization](https://emhass.readthedocs.io/en/latest/lpems.html#model-predictive-control-mpc-optimization) by HA automation
+  * **every minute** with [Prediction end time tomorrow](#optimization-plan) and related decreasing prediction horizon,
+  * for **2 days** of forecasted data [delta_forecast_daily](#home-assistant-ha-integration),
+  * with `mlforecaster` as [load forecast method](#home-assistant-ha-integration),
+  * with **current BAT SOC** as BAT SOC init,
+  * with **100% BAT SOC target** at the end of the optimization plan.
 
 <img alt="huawei_solar_hems_dashboard_2" src="https://github.com/heinemannj/huawei_solar_hems/raw/main/assets/em_optimization_cycle.png">
 
@@ -217,6 +223,37 @@ rest_command:
         "beta": 0,
         "continual_publish":false
       }
+```
+```
+2024-09-18 11:29:00,087 - web_server - INFO - Passed runtime parameters: {'pv_power_forecast': [1733.0, 1731, 3689, 5519, 5712, 5341, 4897, 4351, 3747, 3057, 2269, 1477, 762, 349, 275, 185, 86, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 297, 1159, 2020, 2741, 3394, 4036, 4662, 5276, 5742, 5905, 5921, 5676, 5321, 4848, 4327, 3678, 2988, 2209, 1451, 778, 396, 295, 186, 76, 0, 0, 0, 0, 0, 0, 0, 0], 'load_cost_forecast': [0.26539999999999997, 0.26544, 0.20614, 0.20614, 0.19961, 0.19961, 0.1995, 0.1995, 0.20085, 0.20085, 0.24727, 0.24727, 0.30376, 0.30376, 0.33516, 0.33516, 0.35422, 0.35422, 0.32837, 0.32837, 0.31058, 0.31058, 0.30662, 0.30662, 0.2942, 0.2942, 0.30095, 0.30095, 0.29593, 0.29593, 0.29923, 0.29923, 0.29918, 0.29918, 0.2978, 0.2978, 0.30662, 0.30662, 0.32467, 0.32467, 0.3685, 0.3685, 0.35796, 0.35796, 0.32151, 0.32151, 0.29362, 0.29362, 0.26544, 0.26544, 0.20614, 0.20614, 0.19961, 0.19961, 0.1995, 0.1995, 0.20085, 0.20085, 0.24727, 0.24727, 0.30376, 0.30376, 0.33516, 0.33516, 0.35422, 0.35422, 0.32837, 0.32837, 0.31058, 0.31058, 0.30662, 0.30662, 0.2942], 'prediction_horizon': 59, 'soc_init': 0.35, 'soc_final': 1.0, 'def_total_hours': [0, 0], 'alpha': 1, 'beta': 0, 'continual_publish': False}
+2024-09-18 11:29:00,087 - web_server - INFO -  >> Setting input data dict
+2024-09-18 11:29:00,087 - web_server - INFO - Setting up needed data
+2024-09-18 11:29:00,089 - web_server - INFO - Retrieve hass get data method initiated...
+2024-09-18 11:29:05,927 - web_server - INFO - Retrieving weather forecast data using method = list
+2024-09-18 11:29:05,927 - web_server - INFO - Retrieving data from hass for load forecast using method = mlforecaster
+2024-09-18 11:29:05,928 - web_server - INFO - Retrieve hass get data method initiated...
+2024-09-18 11:29:17,467 - web_server - INFO -  >> Performing naive MPC optimization...
+2024-09-18 11:29:17,467 - web_server - INFO - Performing naive MPC optimization
+2024-09-18 11:29:17,471 - web_server - INFO - Perform an iteration of a naive MPC controller
+2024-09-18 11:29:17,582 - web_server - INFO - Status: Optimal
+2024-09-18 11:29:17,582 - web_server - INFO - Total value of the Cost function = 2.05
+2024-09-18 11:29:17,709 - web_server - INFO - Passed runtime parameters: {}
+2024-09-18 11:29:17,709 - web_server - INFO -  >> Setting input data dict
+2024-09-18 11:29:17,709 - web_server - INFO - Setting up needed data
+2024-09-18 11:29:17,710 - web_server - INFO -  >> Publishing data...
+2024-09-18 11:29:17,710 - web_server - INFO - Publishing data to HASS instance
+2024-09-18 11:29:17,718 - web_server - INFO - Successfully posted to sensor.p_pv_forecast = 1733.0
+2024-09-18 11:29:17,724 - web_server - INFO - Successfully posted to sensor.p_load_forecast = 899.31
+2024-09-18 11:29:17,728 - web_server - INFO - Successfully posted to sensor.p_pv_curtailment = 0.0
+2024-09-18 11:29:17,734 - web_server - INFO - Successfully posted to sensor.p_hybrid_inverter = 899.31
+2024-09-18 11:29:17,739 - web_server - INFO - Successfully posted to sensor.p_deferrable0 = 0.0
+2024-09-18 11:29:17,744 - web_server - INFO - Successfully posted to sensor.p_batt_forecast = -833.69
+2024-09-18 11:29:17,750 - web_server - INFO - Successfully posted to sensor.soc_batt_forecast = 37.5
+2024-09-18 11:29:17,755 - web_server - INFO - Successfully posted to sensor.p_grid_forecast = 0.0
+2024-09-18 11:29:17,760 - web_server - INFO - Successfully posted to sensor.total_cost_fun_value = 2.05
+2024-09-18 11:29:17,764 - web_server - INFO - Successfully posted to sensor.optim_status = Optimal
+2024-09-18 11:29:17,768 - web_server - INFO - Successfully posted to sensor.unit_load_cost = 0.2654
+2024-09-18 11:29:17,773 - web_server - INFO - Successfully posted to sensor.unit_prod_price = 0.08
 ```
 
 ## Configuration parameters
