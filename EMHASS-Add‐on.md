@@ -58,7 +58,9 @@ For a complete list of [EMHASS computed variables and published data](https://em
 
 <img alt="Sun2" src="https://brands.home-assistant.io/sun2/logo.png" align="left" height="50px">
 
-The **prediction horizon** used by [Huawei Solar HEMS](https://github.com/heinemannj/huawei_solar_hems) **is following the sun** elevation by the usage of [Sun2 integration](https://github.com/pnbruckner/ha-sun2), **taking into account your specific location** parameters:
+The **prediction horizon** used by [Huawei Solar HEMS](https://github.com/heinemannj/huawei_solar_hems) **is following the sun** elevation by the usage of [Sun2 integration](https://github.com/pnbruckner/ha-sun2), **taking into account your specific location** parameters.
+
+### Framework check points
 
 |Key|Default|Elevation|Description|
 |:---|:---:|:---:|:---|
@@ -123,7 +125,7 @@ Definition of the **main data** entering [EMHASS Add-on](https://github.com/davi
 * Use `sensor.house_consumption_power` ([Huawei Solar HEMS](https://github.com/heinemannj/huawei_solar_hems)) as the household power consumption sensor **without any substraction of deferrable loads** ([sensor_power_load_no_var_loads](https://emhass.readthedocs.io/en/latest/intro.html#configuration-and-installation)).<br><sub><sup>Note: **7 days of historical data must be available** within HA!
 * Use `sensor.batteries_state_of_capacity` ([Huawei Solar Integration](https://github.com/wlcrs/huawei_solar)) as the sensor for the current Battieries SOC used by the optimization plan.
 * Use `sensor.epex_spot_data_net_price` ([EPEXSpot integration](https://github.com/mampfes/ha_epex_spot)) as the sensor for the current EPEXSpot price used by the optimization plan.
-* Use `sensor.emhass_forecast_data` ([Huawei Solar HEMS](https://github.com/heinemannj/huawei_solar_hems)) as the sensor for attribute='p_pv_forecast' and attribute='epexspot_price_eur_per_kwh' used by the optimization plan.
+* Use `sensor.emhass_forecast_data` ([Huawei Solar HEMS](https://github.com/heinemannj/huawei_solar_hems)) as the sensor for [pv_power_forecast](https://emhass.readthedocs.io/en/latest/forecasts.html#passing-your-own-forecast-data) (attribute='p_pv_forecast') and [load_cost_forecast](https://emhass.readthedocs.io/en/latest/forecasts.html#passing-your-own-forecast-data) (attribute='epexspot_price_eur_per_kwh') used by the optimization plan.
 * Use `sensor.emhass_prediction_horizon` ([Huawei Solar HEMS](https://github.com/heinemannj/huawei_solar_hems)) to calculate all required input for the decreasing prediction horizon used by the optimization plan.
 
 
@@ -159,6 +161,8 @@ pv_excess_start_elevation: 15
 pv_excess_end_time_today: 2024-09-14 18:06:02.939180+02:00
 pv_excess_end_elevation: 15
 ```
+
+### Framework automation for regular Model Predictive Control (MPC) optimization
 
 ```
 automation:
@@ -224,6 +228,14 @@ rest_command:
         "continual_publish":false
       }
 ```
+
+### EMHASS Log
+
+Accessible under:
+
+* Settings -> Add-ons -> EMHASS -> Log
+* Settings -> System -> Logs -> EMHASS
+
 ```
 2024-09-18 11:29:00,087 - web_server - INFO - Passed runtime parameters: {'pv_power_forecast': [1733.0, 1731, 3689, 5519, 5712, 5341, 4897, 4351, 3747, 3057, 2269, 1477, 762, 349, 275, 185, 86, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 297, 1159, 2020, 2741, 3394, 4036, 4662, 5276, 5742, 5905, 5921, 5676, 5321, 4848, 4327, 3678, 2988, 2209, 1451, 778, 396, 295, 186, 76, 0, 0, 0, 0, 0, 0, 0, 0], 'load_cost_forecast': [0.26539999999999997, 0.26544, 0.20614, 0.20614, 0.19961, 0.19961, 0.1995, 0.1995, 0.20085, 0.20085, 0.24727, 0.24727, 0.30376, 0.30376, 0.33516, 0.33516, 0.35422, 0.35422, 0.32837, 0.32837, 0.31058, 0.31058, 0.30662, 0.30662, 0.2942, 0.2942, 0.30095, 0.30095, 0.29593, 0.29593, 0.29923, 0.29923, 0.29918, 0.29918, 0.2978, 0.2978, 0.30662, 0.30662, 0.32467, 0.32467, 0.3685, 0.3685, 0.35796, 0.35796, 0.32151, 0.32151, 0.29362, 0.29362, 0.26544, 0.26544, 0.20614, 0.20614, 0.19961, 0.19961, 0.1995, 0.1995, 0.20085, 0.20085, 0.24727, 0.24727, 0.30376, 0.30376, 0.33516, 0.33516, 0.35422, 0.35422, 0.32837, 0.32837, 0.31058, 0.31058, 0.30662, 0.30662, 0.2942], 'prediction_horizon': 59, 'soc_init': 0.35, 'soc_final': 1.0, 'def_total_hours': [0, 0], 'alpha': 1, 'beta': 0, 'continual_publish': False}
 2024-09-18 11:29:00,087 - web_server - INFO -  >> Setting input data dict
