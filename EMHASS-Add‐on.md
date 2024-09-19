@@ -80,6 +80,25 @@ The **prediction horizon** used by [Huawei Solar HEMS](https://github.com/heinem
 |<sub><sup>Sunset today||<sub><sup>0.833|<sub><sup>The time in the evening when the sun is 0.833 degrees below the horizon.<br>This is to account for refraction.|
 |<sub><sup>Prediction end time tomorrow|<sub><sup>25|<sub><sup>25|<sub><sup>Tomorrows time at elevation in direction setting.**End of actual optimization cycle**.<br>**Batteries SOC target: 100%**|
 
+
+<img alt="huawei_solar_hems_dashboard_2" src="https://github.com/heinemannj/huawei_solar_hems/raw/main/assets/em_optimization_cycle.png">
+
+sensor.emhass_prediction_horizon: [96 - 1]
+```
+state: 69
+sun_rising_time_today: 2024-09-14 07:04:47.755736+02:00
+sun_setting_time_today: 2024-09-14 19:49:57.332780+02:00
+solar_noon_time_today: 2024-09-14 13:28:03+02:00
+prediction_end_time_today: 2024-09-14 16:56:14.501027+02:00
+prediction_end_time_tomorrow: 2024-09-15 16:53:28.169285+02:00
+prediction_time_step: 30
+prediction_elevation: 25
+pv_excess_start_time_today: 2024-09-14 08:48:56.246871+02:00
+pv_excess_start_elevation: 15
+pv_excess_end_time_today: 2024-09-14 18:06:02.939180+02:00
+pv_excess_end_elevation: 15
+```
+
 ```
 # ########## Sun2 Integration ##########
 #
@@ -146,23 +165,6 @@ Definition of the **main data** entering [EMHASS Add-on](https://github.com/davi
   * with **current BAT SOC** as BAT SOC init,
   * with **100% BAT SOC target** at the end of the optimization plan.
 
-<img alt="huawei_solar_hems_dashboard_2" src="https://github.com/heinemannj/huawei_solar_hems/raw/main/assets/em_optimization_cycle.png">
-
-sensor.emhass_prediction_horizon: [96 - 1]
-```
-state: 69
-sun_rising_time_today: 2024-09-14 07:04:47.755736+02:00
-sun_setting_time_today: 2024-09-14 19:49:57.332780+02:00
-solar_noon_time_today: 2024-09-14 13:28:03+02:00
-prediction_end_time_today: 2024-09-14 16:56:14.501027+02:00
-prediction_end_time_tomorrow: 2024-09-15 16:53:28.169285+02:00
-prediction_time_step: 30
-prediction_elevation: 25
-pv_excess_start_time_today: 2024-09-14 08:48:56.246871+02:00
-pv_excess_start_elevation: 15
-pv_excess_end_time_today: 2024-09-14 18:06:02.939180+02:00
-pv_excess_end_elevation: 15
-```
 
 ### Automation
 
