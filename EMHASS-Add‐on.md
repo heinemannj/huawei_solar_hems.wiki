@@ -109,7 +109,7 @@ sun2:
         name: PV excess start
 ```
 
-### Conditions
+### Dependencies
 
 **Hourly** [EPEXSpot electricity price forecasts](https://github.com/mampfes/ha_epex_spot) **for the next day** are normally availiable every day **after ~13:00 CET**.
 
@@ -333,7 +333,7 @@ More info at:
 - [EMHASS PV lib database web app](https://emhass-pvlib-database.streamlit.app/)
 - [EMHASS PV lib database](https://github.com/davidusb-geek/emhass-pvlib-database)
 - [PVLib Python package](https://pvlib-python.readthedocs.io/en/stable/)
-- [Photovoltaic Geographical Information System (PVGIS)](https://re.jrc.ec.europa.eu/pvg_tools/en/tools.html#PVP) by [EU Science Hub](https://joint-research-centre.ec.europa.eu/index_en)
+- [Photovoltaic Geographical Information System (PVGIS)](https://re.jrc.ec.europa.eu/pvg_tools/en/tools.html#PVP) by [EU Science Hub](https://joint-research-centre.ec.europa.eu/index_en)<br>See also: [Short introduction about PVGIS](Photovoltaic-Geographical-Information-System-(PVGIS)
 - [Solcast Hobby PV Forecast API](https://solcast.com/free-rooftop-solar-forecasting)
 
 
