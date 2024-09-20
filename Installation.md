@@ -11,19 +11,32 @@ must be installed following the installation notes.
 
 ## Add-ons
 
-`Add-ons` to be installed via `HA` Add-on store as recommended by the developers.
+`Add-ons` to be installed via `HA` [Add-on store](https://www.home-assistant.io/addons/) as recommended by the developers.
 
 * Support only by Add-on developers.
+
+Accessible under:
+
+* Settings -> Add-ons -> Add-on store -> Repositories -> Manage add-on repositories
+* Settings -> Add-ons -> Add-on store -> Repositories
 
 |Name|Installation|Configuration|Description|
 |:---|:---:|:---|:---|
 |<sup><sub><a name="a1">[EMHASS](https://github.com/davidusb-geek/emhass-add-on)</a>|<sup><sub>HA|<sup><sub>|<sup><sub>HA Add-on for the EMHASS module: Energy Management for Home Assistant.|
 
+1. Install all above Add-ons with `HA` Add-on store.
+2. Start the configuration flows.
+
 ## Integrations
 
-`Integrations` to be installed via `HACS` or `HA` integration store as recommended by the developers.
+`Integrations` to be installed via `HACS` and/or `HA` integration store as recommended by the developers.
 
 * Support only by integration developers.
+
+Accessible under:
+
+* HACS -> Custom repositories
+* Settings -> Devices & services -> Add integration -> Select brand
 
 |Name|Installation|Configuration|Description|
 |:---|:---:|:---|:---|
@@ -36,15 +49,20 @@ must be installed following the installation notes.
 |<sup><sub><a name="i7">[RESTful](https://www.home-assistant.io/integrations/rest/)</a>|<sup><sub>HA|<sup><sub>|<sup><sub>The rest sensor platform is consuming a given endpoint which is exposed by a [RESTful API](https://en.wikipedia.org/wiki/Representational_state_transfer) of a device, an application, or a web service.|
 |<sup><sub><a name="i8">[Season](https://www.home-assistant.io/integrations/season)</a>|<sup><sub>HA|<sup><sub>|<sup><sub>The season integration will provide the current astronomical or meteorological season (Spring, Summer, Autumn, Winter) as a sensor.|
 
-1. Install all above integrations with HACS or `HA` integration store
-2. Restart HA
-3. Start the configuration flows
+1. Download above integrations with `HACS`if required.
+2. Restart HA.
+3. Install all above integrations with `HA` integration store.
+4. Start the configuration flows.
 
 ## Lovelace Cards 
 
 `Custom Cards` to be installed via `HACS` as recommended by the card developers.
 
 * No support by "Huawei Solar HEMS", "Huawei Solar", "Solcast", "EPEXSpot" integrations and EMHASS Add-on.
+
+Accessible under:
+
+* HACS -> Custom repositories
 
 |Name|Installation|Description|
 |:---|:---:|:---|
@@ -61,6 +79,9 @@ must be installed following the installation notes.
 |<sup><sub><a name="c11">[custom:mushroom](https://github.com/piitaya/lovelace-mushroom)</a>|<sup><sub>HACS|<sup><sub>Mushroom is a collection of cards for Home Assistant Dashboard UI.
 |<sup><sub><a name="c12">[picture-elements](https://www.home-assistant.io/dashboards/picture-elements/)</a>|<sup><sub>N/A|<sup><sub>Position icons or text and even services on an image based on coordinates.
 |<sup><sub><a name="c13">[custom:bar-card](https://github.com/custom-cards/bar-card)</a>|<sup><sub>HACS|<sup><sub>Customizable Animated Bar card.
+
+1. Download all above Custom Cards with `HACS`.
+2. Restart HA.
 
 Potentially a couple of Custom Cards are missing in above listing.
 Please crosscheck and report in [Huawei Solar Dashboard Discussion](https://github.com/wlcrs/huawei_solar/discussions/355).
