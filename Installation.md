@@ -15,9 +15,9 @@ must be installed following the installation notes.
 
 * Support only by Add-on developers.
 
-|Name|Installation|Description|
-|----|------------|-----------|
-|<a name="a1">[EMHASS](https://github.com/davidusb-geek/emhass-add-on)</a>|HA|HA Add-on for the EMHASS module: Energy Management for Home Assistant.|
+|Name|Installation|Configuration|Description|
+|:---|:---:|:---|:---|
+|<sup><sub><a name="a1">[EMHASS](https://github.com/davidusb-geek/emhass-add-on)</a>|<sup><sub>HA|<sup><sub>|<sup><sub>HA Add-on for the EMHASS module: Energy Management for Home Assistant.|
 
 ## Integrations
 
@@ -25,16 +25,16 @@ must be installed following the installation notes.
 
 * Support only by integration developers.
 
-|Name|Installation|Description|
-|----|------------|-----------|
-|<a name="i1">[Huawei Solar](https://github.com/wlcrs/huawei_solar)</a>|HACS|HA integration for Huawei Solar inverters via Modbus.|
-|<a name="i2">[Solcast](https://github.com/BJReplay/ha-solcast-solar)</a>|HACS|HA Solcast PV Solar Forecast Integration.|
-|<a name="i3">[EPEXSpot](https://github.com/mampfes/ha_epex_spot)</a>|HACS|Add EPEXSpot data to HA.|
-|<a name="i4">[Sun2](https://github.com/pnbruckner/ha-sun2)</a>|HACS|HA Sun2 sensor.|
-|<a name="i5">[Multiscrape](https://github.com/danieldotnl/ha-multiscrape)</a>|HACS|HA custom component for scraping (html, xml or json) multiple values (from a single HTTP request) with a separate sensor/attribute for each value. Support for (login) form-submit functionality.|
-|<a name="i6">[Electricity Maps](https://www.home-assistant.io/integrations/co2signal/)</a>|HA|Queries the [Electricity Maps](https://www.electricitymaps.com/) API for the CO2 intensity of a specific region.|
-|<a name="i7">[RESTful](https://www.home-assistant.io/integrations/rest/)</a>|HA|The rest sensor platform is consuming a given endpoint which is exposed by a [RESTful API](https://en.wikipedia.org/wiki/Representational_state_transfer) of a device, an application, or a web service.|
-|<a name="i8">[Season](https://www.home-assistant.io/integrations/season)</a>|HA|The season integration will provide the current astronomical or meteorological season (Spring, Summer, Autumn, Winter) as a sensor.|
+|Name|Installation|Configuration|Description|
+|:---|:---:|:---|:---|
+|<sup><sub><a name="i1">[Huawei Solar](https://github.com/wlcrs/huawei_solar)</a>|<sup><sub>HACS|<sup><sub>|<sup><sub>HA integration for Huawei Solar inverters via Modbus.|
+|<sup><sub><a name="i2">[Solcast](https://github.com/BJReplay/ha-solcast-solar)</a>|<sup><sub>HACS|<sup><sub>|<sup><sub>HA Solcast PV Solar Forecast Integration.|
+|<sup><sub><a name="i3">[EPEXSpot](https://github.com/mampfes/ha_epex_spot)</a>|<sup><sub>HACS|<sup><sub>|<sup><sub>Add EPEXSpot data to HA.|
+|<sup><sub><a name="i4">[Sun2](https://github.com/pnbruckner/ha-sun2)</a>|<sup><sub>HACS|<sup><sub>|<sup><sub>HA Sun2 sensor.|
+|<sup><sub><a name="i5">[Multiscrape](https://github.com/danieldotnl/ha-multiscrape)</a>|<sup><sub>HACS|<sup><sub>|<sup><sub>HA custom component for scraping (html, xml or json) multiple values (from a single HTTP request) with a separate sensor/attribute for each value. Support for (login) form-submit functionality.|
+|<sup><sub><a name="i6">[Electricity Maps](https://www.home-assistant.io/integrations/co2signal/)</a>|<sup><sub>HA|<sup><sub>|<sup><sub>Queries the [Electricity Maps](https://www.electricitymaps.com/) API for the CO2 intensity of a specific region.|
+|<sup><sub><a name="i7">[RESTful](https://www.home-assistant.io/integrations/rest/)</a>|<sup><sub>HA|<sup><sub>|<sup><sub>The rest sensor platform is consuming a given endpoint which is exposed by a [RESTful API](https://en.wikipedia.org/wiki/Representational_state_transfer) of a device, an application, or a web service.|
+|<sup><sub><a name="i8">[Season](https://www.home-assistant.io/integrations/season)</a>|<sup><sub>HA|<sup><sub>|<sup><sub>The season integration will provide the current astronomical or meteorological season (Spring, Summer, Autumn, Winter) as a sensor.|
 
 1. Install all above integrations with HACS or `HA` integration store
 2. Restart HA
@@ -47,20 +47,20 @@ must be installed following the installation notes.
 * No support by "Huawei Solar HEMS", "Huawei Solar", "Solcast", "EPEXSpot" integrations and EMHASS Add-on.
 
 |Name|Installation|Description|
-|----|------------|-----------|
-|<a name="c1">[custom:card-mod 3](https://github.com/thomasloven/lovelace-card-mod)</a>|HACS|Allows you to apply CSS styles to various elements of the Home Assistant frontend.|
-|<a name="c2">[custom:layout-card](https://github.com/thomasloven/lovelace-layout-card)</a>|HACS|Get more control over the placement of lovelace cards.
-|<a name="c3">[vertical-stack](https://www.home-assistant.io/dashboards/vertical-stack/)</a>|N/A|Group multiple cards so they always sit in the same column.
-|<a name="c4">[horizontal-stack](https://www.home-assistant.io/dashboards/horizontal-stack/)</a>|N/A|Group multiple cards, so they always sit in the same line.
-|<a name="c5">[custom:vertical-stack-in-card](https://github.com/ofekashery/vertical-stack-in-card)</a>|HACS|Group multiple cards into a single sleek card.
-|<a name="c6">[custom:hourly-weather](https://github.com/decompil3d/lovelace-hourly-weather)</a>|HACS|Hourly weather card for Home Assistant.
-|<a name="c7">[custom:power-flow-card-plus](https://github.com/flixlix/power-flow-card-plus)</a>|HACS|Display current `power`, gas, and water usage in a display that matches the official Energy Distribution card.
-|<a name="c8">[custom:energy-flow-card-plus](https://github.com/flixlix/energy-flow-card-plus)</a>|HACS|Display current `energy`, gas, and water usage in a display that matches the official Energy Distribution card. 
-|<a name="c9">[gauge](https://www.home-assistant.io/dashboards/gauge/)</a>|N/A|The Gauge card is a basic card that allows visually seeing sensor data.
-|<a name="c10">[custom:apexcharts-card](https://github.com/RomRider/apexcharts-card)</a>|HACS|A higly customizable graph card.
-|<a name="c11">[custom:mushroom](https://github.com/piitaya/lovelace-mushroom)</a>|HACS|Mushroom is a collection of cards for Home Assistant Dashboard UI.
-|<a name="c12">[picture-elements](https://www.home-assistant.io/dashboards/picture-elements/)</a>|N/A|Position icons or text and even services on an image based on coordinates.
-|<a name="c13">[custom:bar-card](https://github.com/custom-cards/bar-card)</a>|HACS|Customizable Animated Bar card.
+|:---|:---:|:---|
+|<sup><sub><a name="c1">[custom:card-mod 3](https://github.com/thomasloven/lovelace-card-mod)</a>|<sup><sub>HACS|<sup><sub>Allows you to apply CSS styles to various elements of the Home Assistant frontend.|
+|<sup><sub><a name="c2">[custom:layout-card](https://github.com/thomasloven/lovelace-layout-card)</a>|<sup><sub>HACS|<sup><sub>Get more control over the placement of lovelace cards.
+|<sup><sub><a name="c3">[vertical-stack](https://www.home-assistant.io/dashboards/vertical-stack/)</a>|<sup><sub>N/A|<sup><sub>Group multiple cards so they always sit in the same column.
+|<sup><sub><a name="c4">[horizontal-stack](https://www.home-assistant.io/dashboards/horizontal-stack/)</a>|<sup><sub>N/A|<sup><sub>Group multiple cards, so they always sit in the same line.
+|<sup><sub><a name="c5">[custom:vertical-stack-in-card](https://github.com/ofekashery/vertical-stack-in-card)</a>|<sup><sub>HACS|<sup><sub>Group multiple cards into a single sleek card.
+|<sup><sub><a name="c6">[custom:hourly-weather](https://github.com/decompil3d/lovelace-hourly-weather)</a>|<sup><sub>HACS|<sup><sub>Hourly weather card for Home Assistant.
+|<sup><sub><a name="c7">[custom:power-flow-card-plus](https://github.com/flixlix/power-flow-card-plus)</a>|<sup><sub>HACS|<sup><sub>Display current `power`, gas, and water usage in a display that matches the official Energy Distribution card.
+|<sup><sub><a name="c8">[custom:energy-flow-card-plus](https://github.com/flixlix/energy-flow-card-plus)</a>|<sup><sub>HACS|<sup><sub>Display current `energy`, gas, and water usage in a display that matches the official Energy Distribution card. 
+|<sup><sub><a name="c9">[gauge](https://www.home-assistant.io/dashboards/gauge/)</a>|<sup><sub>N/A|<sup><sub>The Gauge card is a basic card that allows visually seeing sensor data.
+|<sup><sub><a name="c10">[custom:apexcharts-card](https://github.com/RomRider/apexcharts-card)</a>|<sup><sub>HACS|<sup><sub>A higly customizable graph card.
+|<sup><sub><a name="c11">[custom:mushroom](https://github.com/piitaya/lovelace-mushroom)</a>|<sup><sub>HACS|<sup><sub>Mushroom is a collection of cards for Home Assistant Dashboard UI.
+|<sup><sub><a name="c12">[picture-elements](https://www.home-assistant.io/dashboards/picture-elements/)</a>|<sup><sub>N/A|<sup><sub>Position icons or text and even services on an image based on coordinates.
+|<sup><sub><a name="c13">[custom:bar-card](https://github.com/custom-cards/bar-card)</a>|<sup><sub>HACS|<sup><sub>Customizable Animated Bar card.
 
 Potentially a couple of Custom Cards are missing in above listing.
 Please crosscheck and report in [Huawei Solar Dashboard Discussion](https://github.com/wlcrs/huawei_solar/discussions/355).
@@ -73,20 +73,27 @@ But under specific conditions Inverter, Battery and Power Meter figures do not f
 
 A couple of adaptations are required to archieve an reliable reporting and monitoring:
 
-|Integration |Custom sensors                      |Subfolder|Package name                                                        |Description|
-|------------|------------------------------------|---------|--------------------------------------------------------------------|-----------|
-|[Huawei Solar](#Huawei-Solar-integration-Sensors)|<a name="s1">Solar Yield</a>        |packages |[huawei-solar-yield-package.yaml](https://github.com/heinemannj/home-assistant-config/blob/master/packages/huawei-solar-yield-package.yaml)|[Yield of solar panels](https://github.com/wlcrs/huawei_solar/wiki/Daily-Solar-Yield) and required corrections for efficiency losses or overproduction by the inverter.|
-|[Huawei Solar](#Huawei-Solar-integration-Sensors)|<a name="s2">Battery Status</a>     |packages |[huawei-solar-battery-card-package.yaml](https://github.com/heinemannj/home-assistant-config/blob/master/packages/huawei-solar-battery-card-package.yaml)||
-|[Huawei Solar](#Huawei-Solar-integration-Sensors)|<a name="s3">Battery Corrections</a>|packages |[huawei-solar-battery-correction-package.yaml](https://github.com/heinemannj/home-assistant-config/blob/master/packages/huawei-solar-battery-correction-package.yaml)||
-|[Huawei Solar](#Huawei-Solar-integration-Sensors)|<a name="s4">Diagnostics</a>        |packages |[huawei-solar-diagnostic-package.yaml](https://github.com/heinemannj/home-assistant-config/blob/master/packages/huawei-solar-diagnostic-package.yaml)||
-|[Huawei Solar](#Huawei-Solar-integration-Sensors)|<a name="s5">Power Flows</a>        |packages |[huawei-solar-power-flow-card-package.yaml](https://github.com/heinemannj/home-assistant-config/blob/master/packages/huawei-solar-power-flow-card-package.yaml)||
-|[Huawei Solar](#Huawei-Solar-integration-Sensors)|<a name="s6">Energy Flows</a>       |packages |[huawei-solar-energy-flow-card-package.yaml](https://github.com/heinemannj/home-assistant-config/blob/master/packages/huawei-solar-energy-flow-card-package.yaml)||
-|[Solcast Solar](https://github.com/oziee/ha-solcast-solar)|<a name="s7">Remaining Solar Forecast</a>|packages |[solcast-solar-package.yaml](https://github.com/heinemannj/home-assistant-config/blob/master/packages/solcast-solar-package.yaml)|Improvements to archive the most accurate [remaining solar forecast actually (this minute)](https://community.home-assistant.io/t/solcast-global-solar-power-forecast-integration/334681/173)|
+|Integration|Custom sensors|Subfolder|Package name|Configuration|Description|
+|:---|:---|:---:|:---|:---|:---|
+|<sup><sub>[EMHASS](#a1)|<sup><sub><a name="s1">xxx</a>|<sup><sub>packages |<sup><sub>[emhass-package.yaml](xxx)||<sup><sub>xxx|
+|<sup><sub>[EPEXSpot](#i3)|<sup><sub><a name="s1">xxx</a>|<sup><sub>packages |<sup><sub>[epexspot-package.yaml](xxx)||<sup><sub>xxx|
+|<sup><sub>[Huawei Solar](#Huawei-Solar-integration-Sensors)|<sup><sub><a name="s1">Solar Yield</a>|<sup><sub>packages |<sup><sub>[huawei-solar-yield-package.yaml](https://github.com/heinemannj/home-assistant-config/blob/master/packages/huawei-solar-yield-package.yaml)||<sup><sub>[Yield of solar panels](https://github.com/wlcrs/huawei_solar/wiki/Daily-Solar-Yield) and required corrections for efficiency losses or overproduction by the inverter.|
+|<sup><sub>[Huawei Solar](#Huawei-Solar-integration-Sensors)|<sup><sub><a name="s2">Battery Status</a>|<sup><sub>packages |<sup><sub>[huawei-solar-battery-card-package.yaml](https://github.com/heinemannj/home-assistant-config/blob/master/packages/huawei-solar-battery-card-package.yaml)||
+|<sup><sub>[Huawei Solar](#Huawei-Solar-integration-Sensors)|<sup><sub><a name="s3">Battery Corrections</a>|<sup><sub>packages |<sup><sub>[huawei-solar-battery-correction-package.yaml](https://github.com/heinemannj/home-assistant-config/blob/master/packages/huawei-solar-battery-correction-package.yaml)||
+|<sup><sub>[Huawei Solar](#Huawei-Solar-integration-Sensors)|<sup><sub><a name="s4">Diagnostics</a>|<sup><sub>packages |<sup><sub>[huawei-solar-diagnostic-package.yaml](https://github.com/heinemannj/home-assistant-config/blob/master/packages/huawei-solar-diagnostic-package.yaml)||
+|<sup><sub>[Huawei Solar](#Huawei-Solar-integration-Sensors)|<sup><sub><a name="s5">Power Flows</a>|<sup><sub>packages |<sup><sub>[huawei-solar-power-flow-card-package.yaml](https://github.com/heinemannj/home-assistant-config/blob/master/packages/huawei-solar-power-flow-card-package.yaml)||
+|<sup><sub>[Huawei Solar](#Huawei-Solar-integration-Sensors)|<sup><sub><a name="s6">Energy Flows</a>|<sup><sub>packages |<sup><sub>[huawei-solar-energy-flow-card-package.yaml](https://github.com/heinemannj/home-assistant-config/blob/master/packages/huawei-solar-energy-flow-card-package.yaml)||
+|<sup><sub>[Solcast Solar](https://github.com/oziee/ha-solcast-solar)|<sup><sub><a name="s7">Remaining Solar Forecast</a>|<sup><sub>packages |<sup><sub>[solcast-solar-package.yaml](https://github.com/heinemannj/home-assistant-config/blob/master/packages/solcast-solar-package.yaml)||<sup><sub>Improvements to archive the most accurate [remaining solar forecast actually (this minute)](https://community.home-assistant.io/t/solcast-global-solar-power-forecast-integration/334681/173)|
+|<sup><sub>[Solcast](#i2)|<sup><sub><a name="s1">xxx</a>|<sup><sub>packages |<sup><sub>[solcast-solar-package.yaml](xxx)||<sup><sub>xxx|
+|<sup><sub>[Sun2](#i4)|<sup><sub><a name="s1">xxx</a>|<sup><sub>packages |<sup><sub>[sun2-package.yaml](xxx)||<sup><sub>xxx|
+|<sup><sub>N/A|<sup><sub><a name="s1">xxx</a>|<sup><sub>packages |<sup><sub>[tibber-package.yaml](xxx)||<sup><sub>xxx|
 
 Include above [package](https://www.home-assistant.io/docs/configuration/packages/) files into [configuration.yaml](https://www.home-assistant.io/docs/configuration/):
 
     homeassistant:
       packages:
+        emhass: !include packages/emhass-package.yaml
+        epexspot: !include packages/epexspot-package.yaml
         huawei_solar_yield: !include packages/huawei-solar-yield-package.yaml
         huawei_solar_battery_card: !include packages/huawei-solar-battery-card-package.yaml
         huawei_solar_battery_correction: !include packages/huawei-solar-battery-correction-package.yaml
@@ -94,3 +101,5 @@ Include above [package](https://www.home-assistant.io/docs/configuration/package
         huawei_solar_power_flow_card: !include packages/huawei-solar-power-flow-card-package.yaml
         huawei_solar_energy_flow_card: !include packages/huawei-solar-energy-flow-card-package.yaml
         solcast_solar: !include packages/solcast-solar-package.yaml
+        sun2: !include packages/sun2-package.yaml
+        tibber: !include packages/tibber-package.yaml
