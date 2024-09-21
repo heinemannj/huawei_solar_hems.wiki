@@ -1,13 +1,13 @@
 # Requirements
 
-All below listed
+**All** below listed
  
 * [Add-ons](#add-ons),
 * [Integrations](#integrations),
 * [Lovelace Cards](#lovelace-cards) and
 * [Custom Sensors](#custom-sensors)
 
-must be installed following the installation notes.
+**must be installed** following the installation notes.
 
 ## Add-ons
 
@@ -22,7 +22,7 @@ Accessible under:
 
 |Name|Installation|Configuration|Description|
 |:---|:---:|:---|:---|
-|<sup><sub><a name="a1">[EMHASS](https://github.com/davidusb-geek/emhass-add-on)</a>|<sup><sub>HA|<sup><sub>|<sup><sub>HA Add-on for the EMHASS module: Energy Management for Home Assistant.|
+|<sup><sub><a name="a1">[EMHASS](https://github.com/davidusb-geek/emhass-add-on)</a>|<sup><sub>HA|<sup><sub>[Parameters](https://github.com/heinemannj/huawei_solar_hems/blob/main/documentation/emhass/configuration-parameters.yaml)<br>[Detailed overview](emhass-add-on#configuration-parameters)|<sup><sub>HA Add-on for the EMHASS module: Energy Management for Home Assistant.|
 
 1. Install all above Add-ons with `HA` Add-on store.
 2. Start the configuration flows.
