@@ -281,7 +281,7 @@ Below are the needed configuration parameters to correctly use the [EMHASS-Add-o
 
 EMHASS configuration parameters are detailed in the [EMHASS documentation](https://emhass.readthedocs.io/en/latest/index.html).
 
-YAML export of the following [EMHASS-Add-on configuration parameters](https://github.com/heinemannj/huawei_solar_hems/blob/main/documentation/emhass/configuration-parameters.yaml).
+YAML export of [configuration parameters](https://github.com/heinemannj/huawei_solar_hems/blob/main/documentation/emhass/configuration-parameters.yaml).
 
 ### Home Assistant (HA) integration
 
