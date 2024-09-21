@@ -38,6 +38,6 @@ Beelink SER5 MAX Mini PC
 |Model|Processor|DDR4|SSD|Price 09/2024|
 | --- | --- | --- | --- | --- |
 |Beelink Mini S12 Pro|Intel 12th Gen N100 (4C/4T up to 3.4GHz)|16 GB|500 GB|208€|
-|Beelink SEi12 Pro|Intel Core i5-12450H (8C/12T up to 4.40 GHz|16GB|500 GB|380€|
+|Beelink SEi12 Pro|Intel Core i5-12450H (8C/12T up to 4.4 GHz|16GB|500 GB|380€|
 |Beelink SER5 Pro Mini PC|AMD Ryzen 7 5800H (8C/16T up tp 4.4 GHz)|16 GB|500 GB|319€|
 |Beelink SER5 MAX Mini PC|AMD Ryzen 7 5800H (8C/16T up to 4,4 GHz|32 GB|1 TB|430€|
