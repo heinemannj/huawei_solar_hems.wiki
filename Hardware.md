@@ -20,27 +20,32 @@ These [Proxmox VE Helper-Scripts](https://github.com/tteck/Proxmox) empower user
 
 [Derek Seaman's Tech Blog](https://www.derekseaman.com/) provide the most complete and really easy to follow installation procedure for PROXMOX VE and HAOS:<br>[Home Assistant: PROXMOX VE 8.2 Quick Start Guide](https://www.derekseaman.com/2023/10/home-assistant-proxmox-ve-8-0-quick-start-guide-2.html)
 
-https://www.influxdata.com/blog/home-assistant-hardware-requirements-and-recommendations/
-
 [PROXMOX VE System Requirements](https://www.proxmox.com/en/proxmox-virtual-environment/requirements):
 * CPU: **Intel EMT64 or AMD64**.
 * **Intel VT/AMD-V capable CPU/Mainboard flag** (for KVM full virtualization support).
-* Memory, minimum 2 GB for OS and Proxmox VE services. Plus designated memory for guests.
-* Fast and redundant storage, best results with **SSD disks**.
+* Memory, minimum 2 GB RAM for OS and Proxmox VE services. Plus designated memory for guests.<br>With only 16 GB RAM you will reach your limits quickly - By thinking long term **at least 32 GB RAM**, better 64 GB RAM will protect your invest.
+* Fast and redundant storage, best results with **NVMe SSD disks**.
 * OS storage: Hardware RAID with batteries protected write cache (“BBU”) or **non-RAID with ZFS and SSD cache**.
 * VM storage: For local storage use a hardware RAID with battery backed write cache (BBU) or **non-RAID for ZFS**.<br>Shared and distributed storage is also possible.
 * Redundant **Gbit NIC**s, additional NICs depending on the preferred storage technology and cluster setup – 10 Gbit and higher is also supported.
 * For **PCI(e) passthrough** a **CPU with VT-d/AMD-d CPU flag** is needed.
+
+
+Note:<br>**After setting up** PROXMOX VE and deploying your HA VM, **you'll never want to open your Mini PC case again**. **Do the needful** before starting your PROXMOX VE journey!
 <br>
 
-|Model|Specification|DDR4|SSD|Price<br><sup>09/2024|
-| --- | --- | --- | --- | --- |
-|**Beelink SER5 MAX Mini PC**|AMD Ryzen 7 5800H<br><sup>8C/16T up to 4.4GHz|16GB|1TB|380€|
-|Crucial RAM CT2K32G4SFD832A (2x32GB)<br><sup>Laptop RAM Kit|DDR4 3200MHz CL22<br><sup>2933MHz or 2666MHz|64GB||122€|
-|Crucial P3 Plus 2TB<br><sup>CT2000P3PSSD801|M.2 PCIe Gen4 NVMe<br><sup>Up to 5000MB/s||2TB<br><sup>internal NVMe|120€|
-|Crucial BX500 SATA SSD 2TB<br><sup>CT2000BX500SSD101|2.5 Inch SATA SSD<br><sup>Up to 540MB/s||2TB<br><sup>internal SATA|125€|
-|ORICO M.2 NVMe SSD Enclosure<br><sup>for NVMe M-Key/M+B Key SSD 2230/2242/2260/2280</sup><br><sup>Upgraded M2 SSD Enclosure Made of Aluminium</sup>|USB-C PCIe Adapter<br><sup>10 Gbps USB3.2 Gen2|||24€|
-|**Total**||**64GB**|**2TB**<br><sup>internal NVMe</sup><br>**2TB**<br><sup>internal SATA</sup><br>**1TB**<br><sup>external SSD</sup>|**771€**|
+|Model|Specification|DDR4|SSD|Use|Price<br><sup>09/2024|
+| --- | --- | --- | --- | --- | --- |
+|**Beelink SER5 MAX Mini PC**|AMD Ryzen 7 5800H<br><sup>8C/16T up to 4.4GHz|16GB|1TB|21%<br><sup>&nbsp;</sup>|380€|
+|Crucial RAM CT2K32G4SFD832A (2x32GB)<br><sup>Laptop RAM Kit|DDR4 3200MHz CL22<br><sup>2933MHz or 2666MHz|64GB|||122€|
+|Crucial P3 Plus 2TB<br><sup>CT2000P3PSSD801|M.2 PCIe Gen4 NVMe<br><sup>Up to 5000MB/s||2TB<br><sup>internal NVMe||120€|
+|Crucial BX500 SATA SSD 2TB<br><sup>CT2000BX500SSD101|2.5 Inch SATA SSD<br><sup>Up to 540MB/s||2TB<br><sup>internal SATA||125€|
+|ORICO M.2 NVMe SSD Enclosure<br><sup>for NVMe M-Key/M+B Key SSD 2230/2242/2260/2280</sup><br><sup>Upgraded M2 SSD Enclosure Made of Aluminium</sup>|USB-C PCIe Adapter<br><sup>10 Gbps USB3.2 Gen2||||24€|
+|**Total**|RAM<br>local-lvm<br><sup>/dev/nvme0n1</sup><br>/backup<br><sup>/dev/sda</sup><br>???<br><sup>/dev/sdb</sup>|**64GB**<br>&nbsp;<br><sup>&nbsp;</sup><br>&nbsp;<br><sup>&nbsp;</sup><br>&nbsp;<br><sup>&nbsp;</sup>|&nbsp;<br>**2TB**<br><sup>internal NVMe</sup><br>**2TB**<br><sup>internal SATA</sup><br>**1TB**<br><sup>external SSD</sup>|52%<br>11%<br><sup>&nbsp;</sup><br>44%<br><sup>&nbsp;</sup><br>???<br><sup>&nbsp;</sup>|**771€**|
+
+![image](https://github.com/user-attachments/assets/2033bca0-604a-47aa-a37f-3b81bf143451)
+
+![image](https://github.com/user-attachments/assets/24d90680-ed5f-4c09-9f84-d83420cf193f)
 
 ### Cheaper Mini PC alternatives
 
