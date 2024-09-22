@@ -36,7 +36,7 @@ Note:<br>**After setting up** PROXMOX VE and deploying your HA VM, **you'll neve
 
 |Model|Specification|DDR4|SSD|Use|Price<br><sup>09/2024|
 | --- | --- | --- | --- | --- | --- |
-|**Beelink SER5 MAX Mini PC**|AMD Ryzen 7 5800H<br><sup>8C/16T up to 4.4GHz|16GB|1TB|21%<br><sup>&nbsp;</sup>|380€|
+|**Beelink SER5 MAX Mini PC**|**AMD Ryzen 7 5800H**<br><sup>8C/16T up to 4.4GHz|16GB|1TB|21%<br><sup>&nbsp;</sup>|380€|
 |Crucial RAM CT2K32G4SFD832A (2x32GB)<br><sup>Laptop RAM Kit|DDR4 3200MHz CL22<br><sup>2933MHz or 2666MHz|64GB|||122€|
 |Crucial P3 Plus 2TB<br><sup>CT2000P3PSSD801|M.2 PCIe Gen4 NVMe<br><sup>Up to 5000MB/s||2TB<br><sup>internal NVMe||120€|
 |Crucial BX500 SATA SSD 2TB<br><sup>CT2000BX500SSD101|2.5 Inch SATA SSD<br><sup>Up to 540MB/s||2TB<br><sup>internal SATA||125€|
