@@ -34,11 +34,18 @@ These [Proxmox VE Helper-Scripts](https://github.com/tteck/Proxmox) empower user
 * Memory, minimum 2 GB RAM for OS and Proxmox VE services. Plus designated memory for guests.
   * With only 16 GB RAM you will reach your limits quickly.
   * By thinking long term **at least 32 GB RAM**, better **64 GB RAM will protect your invest**.
-* Fast and redundant storage, best results with **NVMe SSD disks**.
-  * OS storage: Hardware RAID with batteries protected write cache (“BBU”) or **non-RAID with ZFS and SSD cache**.
-  * VM storage: For local storage use a hardware RAID with battery backed write cache (BBU) or **non-RAID for ZFS**.<br>Shared and distributed storage is also possible.
-  * Backup storage: For local storage use a dedicated SSD disk.<br>Network Attached Storage (NAS) is also possible.
-* (Redundant) **Gbit NIC**(s), additional NICs depending on the preferred storage technology and cluster setup – 10 Gbit and higher is also supported.
+* Fast and redundant storage, best results with NVMe **SSD disks**.
+  * **OS** storage:
+    * Hardware RAID with batteries protected write cache (BBU) or **non-RAID with ZFS and SSD cache**.
+  * **VM** storage:
+    * Hardware RAID with batteries protected write cache (BBU) or **non-RAID with ZFS and SSD cache**.
+    * Shared and distributed storage is also possible.
+  * **Backup** storage:
+    * **Dedicated** SSD disk with at least 1 TB, **2 TB will protect your invest**.
+    * Network Attached Storage (NAS) is also possible.
+* (Redundant) **Gbit NIC**(s)
+  * Additional NICs depending on the preferred storage technology and cluster setup.
+  * 10 Gbit and higher is also supported.
 * For **PCI(e) passthrough** a **CPU with VT-d/AMD-d CPU flag** is needed.
 
 Notes:
