@@ -1,43 +1,54 @@
-# Server Hardware
+# HomeLab Server Hardware
 
 Depending on your budget and performance requirements, you have a variety of choices.
 
-If you are new to Home Assistant, not super nerdy, and just want a super reliable and easy to use “appliance”, then don’t go the Proxmox VE route. Just grab a cheap used mini/ultra-mini PC and run Home Assistant OS on it “bare metal” and be done with it.
+## Cheap Mini PC (bare metal)
 
-But if you know you want HAOS as a VM, potentially do LXC containers down the road, Proxmox VE is a great (and free) option. Even though Home Assistant can do backups, being able to do a whole HAOS VM snapshot at the hypervisor level can be great for roll-back from failed upgrades or “oh crap” mistakes.
+If you are new to Home Assistant (HA), not super nerdy, and just want a super reliable and easy to use “appliance”, then don’t go the PROXMOX VE route. Just grab a cheap (used) [mini/ultra-mini PC](https://www.derekseaman.com/2023/04/hands-on-beelink-mini-pcs-for-proxmox-home-assistant-and-plex.html) and run Home Assistant OS (HAOS) on it [bare metal](https://www.home-assistant.io/installation) and be done with it.
 
-[Home Assistant: Proxmox VE 8.2 Quick Start Guide](https://www.derekseaman.com/2023/10/home-assistant-proxmox-ve-8-0-quick-start-guide-2.html)
+|Model|Specification|DDR4|SSD|Price<br><sup>09/2024|
+| --- | --- | --- | --- | --- |
+|**Beelink Mini S12 Pro**|Intel 12th Gen N100<br><sup>4C/4T up to 3.4GHz|16GB|500GB|208€|
 
-https://tteck.github.io/Proxmox/
+## Powerhouse Mini PC for PROXMOX VE
 
-https://github.com/tteck/Proxmox/blob/main/USER_SUBMITTED_GUIDES.md
+But if you know you want [HAOS as a Virtual Machine (VM)](https://www.home-assistant.io/installation/alternative), potentially do Linux containers (LXC) down the road, [PROXMOX VE](https://www.proxmox.com/en/) is a great (and free) option. Even though HA can do backups, being able to do a whole HAOS VM snapshot at the hypervisor level can be great for roll-back from failed upgrades or “oh crap” mistakes.
 
-https://www.home-assistant.io/installation
+The HAOS installation under Proxmox VE is properly [documented](https://github.com/tteck/Proxmox/blob/main/USER_SUBMITTED_GUIDES.md) and fully automated by the usage of the awesome [tteck Proxmox VE Helper-Scripts](https://tteck.github.io/Proxmox/).
+
+These [Proxmox VE Helper-Scripts](https://github.com/tteck/Proxmox) empower users to create a Linux container or virtual machine interactively, providing choices for both simple and advanced configurations. The basic setup adheres to default settings, while the advanced setup gives users the ability to customize these defaults.
+
+[Derek Seaman's Tech Blog](https://www.derekseaman.com/) provide the most complete and really easy to follow installation procedure for PROXMOX VE and HAOS:<br>[Home Assistant: PROXMOX VE 8.2 Quick Start Guide](https://www.derekseaman.com/2023/10/home-assistant-proxmox-ve-8-0-quick-start-guide-2.html)
 
 https://www.influxdata.com/blog/home-assistant-hardware-requirements-and-recommendations/
 
-## Powerhouse mini-PC for Proxmox
+[PROXMOX VE System Requirements](https://www.proxmox.com/en/proxmox-virtual-environment/requirements):
+* CPU: **Intel EMT64 or AMD64**.
+* **Intel VT/AMD-V capable CPU/Mainboard flag** (for KVM full virtualization support).
+* Memory, minimum 2 GB for OS and Proxmox VE services. Plus designated memory for guests.
+* Fast and redundant storage, best results with **SSD disks**.
+* OS storage: Hardware RAID with batteries protected write cache (“BBU”) or **non-RAID with ZFS and SSD cache**.
+* VM storage: For local storage use a hardware RAID with battery backed write cache (BBU) or **non-RAID for ZFS**.<br>Shared and distributed storage is also possible.
+* Redundant **Gbit NIC**s, additional NICs depending on the preferred storage technology and cluster setup – 10 Gbit and higher is also supported.
+* For **PCI(e) passthrough** a **CPU with VT-d/AMD-d CPU flag** is needed.
+<br>
 
-Beelink SER5 MAX Mini PC
-
-- AMD Ryzen 7 5800H, 8 Cores, 16 Threads up to 4,4 GHz
-- 64 GB RAM, Crucial RAM CT2K32G4SFD832A (2x32GB), DDR4 3200MHz CL22 (2933MHz oder 2666MHz), Laptop Arbeitsspeicher Kit
-- 2TB SSD (internal), Crucial P3 Plus 2TB M.2 PCIe Gen4 NVMe Interne SSD - Bis zu 5000MB/s, CT2000P3PSSD801
-- 2TB SSD (internal), Crucial BX500 3D NAND SATA 2,5 Zoll, Bis zu 540MB/s, CT2000BX500SSD1
-- 1TB SSD (external), ORICO M.2 NVMe SSD Gehäuse auf USB-C PCIe Adapter 10 Gbps USB3.2 Gen2 für NVMe M-Key/M+B Key SSD 2230/2242/2260/2280, Upgraded M2 SSD Gehäuse aus Aluminium (Kühlweste, UASP, Trim, SMART, 4TB)-M232SV
-- 4K@60Hz bis zu 3 Bildschirme (HDMI/DP/Type-C)
-- BT5.2
-- LAN 1000M
-- Wi-Fi6
-
-## Cheaper alternatives
-
-* [Mini-PCs that support Proxmox](https://www.derekseaman.com/2023/04/hands-on-beelink-mini-pcs-for-proxmox-home-assistant-and-plex.html) and can run a variety of workloads without breaking a sweat.
-* All are highly power efficient.
-
-|Model|Processor|DDR4|SSD|Price 09/2024|
+|Model|Specification|DDR4|SSD|Price<br><sup>09/2024|
 | --- | --- | --- | --- | --- |
-|Beelink Mini S12 Pro|Intel 12th Gen N100 (4C/4T up to 3.4GHz)|16 GB|500 GB|208€|
-|Beelink SEi12 Pro|Intel Core i5-12450H (8C/12T up to 4.4 GHz)|16GB|500 GB|380€|
-|Beelink SER5 Pro Mini PC|AMD Ryzen 7 5800H (8C/16T up tp 4.4 GHz)|16 GB|500 GB|319€|
-|Beelink SER5 MAX Mini PC|AMD Ryzen 7 5800H (8C/16T up to 4,4 GHz|32 GB|1 TB|430€|
+|**Beelink SER5 MAX Mini PC**|AMD Ryzen 7 5800H<br><sup>8C/16T up to 4.4GHz|16GB|1TB|380€|
+|Crucial RAM CT2K32G4SFD832A (2x32GB)<br><sup>Laptop RAM Kit|DDR4 3200MHz CL22<br><sup>2933MHz or 2666MHz|64GB||122€|
+|Crucial P3 Plus 2TB<br><sup>CT2000P3PSSD801|M.2 PCIe Gen4 NVMe<br><sup>Up to 5000MB/s||2TB<br><sup>internal NVMe|120€|
+|Crucial BX500 SATA SSD 2TB<br><sup>CT2000BX500SSD101|2.5 Inch SATA SSD<br><sup>Up to 540MB/s||2TB<br><sup>internal SATA|125€|
+|ORICO M.2 NVMe SSD Enclosure<br><sup>for NVMe M-Key/M+B Key SSD 2230/2242/2260/2280</sup><br><sup>Upgraded M2 SSD Enclosure Made of Aluminium</sup>|USB-C PCIe Adapter<br><sup>10 Gbps USB3.2 Gen2|||24€|
+|**Total**||**64GB**|**2TB**<br><sup>internal NVMe</sup><br>**2TB**<br><sup>internal SATA</sup><br>**1TB**<br><sup>external SSD</sup>|**771€**|
+
+### Cheaper Mini PC alternatives
+
+[Mini-PCs that support PROXMOX](https://www.derekseaman.com/2023/04/hands-on-beelink-mini-pcs-for-proxmox-home-assistant-and-plex.html) and can run a variety of workloads without breaking a sweat.<br>All are highly power efficient.
+
+|Model|Specification|DDR4|SSD|Price<br><sup>09/2024|
+| --- | --- | --- | --- | --- |
+|**Beelink Mini S12 Pro**|Intel 12th Gen N100<br><sup>4C/4T up to 3.4GHz|16GB|500GB|208€|
+|**Beelink SEi12 Pro**|Intel Core i5-12450H<br><sup>8C/12T up to 4.4 GHz|16GB|500GB|380€|
+|**Beelink SER5 Pro Mini PC**|AMD Ryzen 7 5800H<br><sup>8C/16T up tp 4.4 GHz|16GB|500GB|319€|
+|**Beelink SER5 MAX Mini PC**|AMD Ryzen 7 5800H<br><sup>8C/16T up to 4,4 GHz|32GB|1TB|430€|
