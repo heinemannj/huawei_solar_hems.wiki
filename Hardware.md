@@ -1,41 +1,51 @@
-# HomeLab Server Hardware
+# HomeLab Server
 
 Depending on your budget and performance requirements, you have a variety of choices.
 
 ## Cheap Mini PC (bare metal)
 
-If you are new to Home Assistant (HA), not super nerdy, and just want a super reliable and easy to use “appliance”, then don’t go the PROXMOX VE route. Just grab a cheap (used) [mini/ultra-mini PC](https://www.derekseaman.com/2023/04/hands-on-beelink-mini-pcs-for-proxmox-home-assistant-and-plex.html) and run Home Assistant OS (HAOS) on it [bare metal](https://www.home-assistant.io/installation) and be done with it.
+If you are new to Home Assistant (HA), not super nerdy, and just want a super reliable and easy to use appliance, then don’t go the PROXMOX VE route.
+<br>Just grab a cheap [mini/ultra-mini PC](https://www.derekseaman.com/2023/04/hands-on-beelink-mini-pcs-for-proxmox-home-assistant-and-plex.html) and run Home Assistant OS (HAOS) on it [bare metal](https://www.home-assistant.io/installation) and be done with it.
 
 |Model|Specification|DDR4|SSD|Price<br><sup>09/2024|
 | --- | --- | --- | --- | --- |
 |**Beelink Mini S12 Pro**|Intel 12th Gen N100<br><sup>4C/4T up to 3.4GHz|16GB<br><sup>Single Channel|500GB|190€|
-|Upgradeable to||1 x 32GB-DDR4-3200|<sub>1 x 2TB M.2 2280 PCIe x1 SSD</sub><br><sup>1 x 2TB 2.5-inch SATA III HDD/SSD||
+||Upgradeable to|1 x 32GB-DDR4-3200|<sub>1 x 2TB M.2 2280 PCIe x1 SSD</sub><br><sup>1 x 2TB 2.5-inch SATA III HDD/SSD||
 
-Note:
-<br>A **Raspberry Pi 5** with only 8GB RAM, case, power supply and external SSD storage is **more expensive but less performant**.
+Notes:
 
-## Powerhouse Mini PC for PROXMOX VE
+* A **Raspberry Pi 5** with a maximum of **8GB RAM**, case, power supply and external SSD storage is **more expensive, but much less performant**.
+* I've **moved from a Raspberry Pi 4** with 8 GB RAM and external SSD storage **for good reasons**.
 
-But if you know you want [HAOS as a Virtual Machine (VM)](https://www.home-assistant.io/installation/alternative), potentially do Linux containers (LXC) down the road, [PROXMOX VE](https://www.proxmox.com/en/) is a great (and free) option. Even though HA can do backups, being able to do a whole HAOS VM snapshot at the hypervisor level can be great for roll-back from failed upgrades or “oh crap” mistakes.
+
+## Powerhouse Mini PC (by PROXMOX VE)
+
+But if you know you want [HAOS as a Virtual Machine (VM)](https://www.home-assistant.io/installation/alternative), potentially do Linux containers (LXC) down the road, [PROXMOX VE](https://www.proxmox.com/en/) is a great (and free) option. Even though HA can do backups, being able to do a whole **HAOS VM snapshot at the hypervisor level** can be great **for roll-back** from failed upgrades or “oh crap” mistakes.
 
 The HAOS installation under Proxmox VE is properly [documented](https://github.com/tteck/Proxmox/blob/main/USER_SUBMITTED_GUIDES.md) and fully automated by the usage of the awesome [tteck Proxmox VE Helper-Scripts](https://tteck.github.io/Proxmox/).
 
 These [Proxmox VE Helper-Scripts](https://github.com/tteck/Proxmox) empower users to create a Linux container or virtual machine interactively, providing choices for both simple and advanced configurations. The basic setup adheres to default settings, while the advanced setup gives users the ability to customize these defaults.
 
-[Derek Seaman's Tech Blog](https://www.derekseaman.com/) provide the most complete and really easy to follow installation procedure for PROXMOX VE and HAOS:<br>[Home Assistant: PROXMOX VE 8.2 Quick Start Guide](https://www.derekseaman.com/2023/10/home-assistant-proxmox-ve-8-0-quick-start-guide-2.html)
+[Derek Seaman's Tech Blog](https://www.derekseaman.com/) provide the most complete and **easy installation procedure for** both: [PROXMOX VE and HAOS](https://www.derekseaman.com/2023/10/home-assistant-proxmox-ve-8-0-quick-start-guide-2.html)
 
 [PROXMOX VE System Requirements](https://www.proxmox.com/en/proxmox-virtual-environment/requirements):
 * CPU: **Intel EMT64 or AMD64**.
 * **Intel VT/AMD-V capable CPU/Mainboard flag** (for KVM full virtualization support).
-* Memory, minimum 2 GB RAM for OS and Proxmox VE services. Plus designated memory for guests.<br>With only 16 GB RAM you will reach your limits quickly - By thinking long term **at least 32 GB RAM**, better 64 GB RAM will protect your invest.
+* Memory, minimum 2 GB RAM for OS and Proxmox VE services. Plus designated memory for guests.
+  * With only 16 GB RAM you will reach your limits quickly.
+  * By thinking long term **at least 32 GB RAM**, better **64 GB RAM will protect your invest**.
 * Fast and redundant storage, best results with **NVMe SSD disks**.
-* OS storage: Hardware RAID with batteries protected write cache (“BBU”) or **non-RAID with ZFS and SSD cache**.
-* VM storage: For local storage use a hardware RAID with battery backed write cache (BBU) or **non-RAID for ZFS**.<br>Shared and distributed storage is also possible.
-* Redundant **Gbit NIC**s, additional NICs depending on the preferred storage technology and cluster setup – 10 Gbit and higher is also supported.
+  * OS storage: Hardware RAID with batteries protected write cache (“BBU”) or **non-RAID with ZFS and SSD cache**.
+  * VM storage: For local storage use a hardware RAID with battery backed write cache (BBU) or **non-RAID for ZFS**.<br>Shared and distributed storage is also possible.
+  * Backup storage: For local storage use a dedicated SSD disk.<br>Network Attached Storage (NAS) is also possible.
+* (Redundant) **Gbit NIC**(s), additional NICs depending on the preferred storage technology and cluster setup – 10 Gbit and higher is also supported.
 * For **PCI(e) passthrough** a **CPU with VT-d/AMD-d CPU flag** is needed.
 
+Notes:
 
-Note:<br>**After setting up** PROXMOX VE and deploying your HA VM, **you'll never want to open your Mini PC case again**. **Do the needful** before starting your PROXMOX VE journey!
+* **After setting up** PROXMOX VE and deploying your HA VM, **you'll never want to open your Mini PC case again**.
+* Especially **not touching the internal NVMe SSD** where all VM disks and Container volumes are stored.
+* **Do the needful before starting** your PROXMOX VE journey!
 <br>
 
 |Model|Specification|DDR4|SSD|Use|Price<br><sup>09/2024|
