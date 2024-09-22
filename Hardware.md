@@ -8,7 +8,11 @@ If you are new to Home Assistant (HA), not super nerdy, and just want a super re
 
 |Model|Specification|DDR4|SSD|Price<br><sup>09/2024|
 | --- | --- | --- | --- | --- |
-|**Beelink Mini S12 Pro**|Intel 12th Gen N100<br><sup>4C/4T up to 3.4GHz|16GB|500GB|208€|
+|**Beelink Mini S12 Pro**|Intel 12th Gen N100<br><sup>4C/4T up to 3.4GHz|16GB<br><sup>Single Channel|500GB|190€|
+|Upgradeable to||1 x 32GB-DDR4-3200|<sub>1 x 2TB M.2 2280 PCIe x1 SSD</sub><br><sup>1 x 2TB 2.5-inch SATA III HDD/SSD||
+
+Note:
+<br>A **Raspberry Pi 5** with only 8GB RAM, case, power supply and external SSD storage is **more expensive but less performant**.
 
 ## Powerhouse Mini PC for PROXMOX VE
 
@@ -53,7 +57,6 @@ Note:<br>**After setting up** PROXMOX VE and deploying your HA VM, **you'll neve
 
 |Model|Specification|DDR4|SSD|Price<br><sup>09/2024|
 | --- | --- | --- | --- | --- |
-|**Beelink Mini S12 Pro**|Intel 12th Gen N100<br><sup>4C/4T up to 3.4GHz|16GB|500GB|208€|
-|**Beelink SEi12 Pro**|Intel Core i5-12450H<br><sup>8C/12T up to 4.4 GHz|16GB|500GB|380€|
-|**Beelink SER5 Pro Mini PC**|AMD Ryzen 7 5800H<br><sup>8C/16T up tp 4.4 GHz|16GB|500GB|319€|
-|**Beelink SER5 MAX Mini PC**|AMD Ryzen 7 5800H<br><sup>8C/16T up to 4,4 GHz|32GB|1TB|430€|
+|**Beelink Mini S12 Pro**|Intel 12th Gen N100<br><sup>4C/4T up to 3.4GHz|16GB|500GB|190€|
+|**Beelink SER5 MAX Mini PC**|AMD Ryzen 7 5800H<br><sup>8C/16T up tp 4.4 GHz|16GB|500GB|320€|
+|**Beelink SER5 MAX Mini PC**|AMD Ryzen 7 5800H<br><sup>8C/16T up to 4,4 GHz|32GB|1TB|400€|
