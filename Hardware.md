@@ -10,7 +10,7 @@ If you are new to Home Assistant (HA), not super nerdy, and just want a super re
 |Model|Specification|DDR4|SSD|Price<br><sup>09/2024|
 | --- | --- | --- | --- | --- |
 |**Beelink Mini S12 Pro**|Intel 12th Gen N100<br><sup>4C/4T up to 3.4GHz|16GB<br><sup>Single Channel|500GB|190€|
-||Upgradeable to|<sub>1 x 32GB-DDR4-3200</sub><br><sub>&nbsp;</sub><br><sup>&nbsp;|<sup>&nbsp;</sup><br><sub>1 x 2TB M.2 2280 PCIe x1 SSD</sub><br><sup>1 x 2TB 2.5-inch SATA III HDD/SSD||
+||Upgradeable to|<sub>32GB-DDR4-3200</sub><br><sub>&nbsp;</sub><br><sup>&nbsp;|<sup>&nbsp;</sup><br><sub>1 x 2TB M.2 2280 PCIe x1 SSD</sub><br><sup>1 x 2TB 2.5-inch SATA III HDD/SSD||
 
 Notes:
 
@@ -75,12 +75,11 @@ Notes:
 |Model|Specification|DDR4|SSD|Price<br><sup>09/2024|
 | --- | --- | --- | --- | --- |
 |**Beelink Mini S12 Pro**|Intel 12th Gen N100<br><sup>4C/4T up to 3.4GHz|16GB<br><sup>Single Channel|500GB|190€|
-||Upgradeable to|<sub>1 x 32GB-DDR4-3200</sub><br><sub>&nbsp;</sub><br><sup>&nbsp;|<sup>&nbsp;</sup><br><sub>1 x 1TB M.2 2280 PCIe x1 SSD</sub><br><sup>1 x 2TB 2.5-inch SATA III HDD/SSD|<sub>55€</sub><br><sub>70€</sub><br><sup>125€|
-|ORICO M.2 NVMe SSD Enclosure<br><sup>for NVMe M-Key/M+B Key SSD 2230/2242/2260/2280</sup><br><sup>Upgraded M2 SSD Enclosure Made of Aluminium</sup>|USB-C PCIe Adapter<br><sup>10 Gbps USB3.2 Gen2|||25€|
-|**Total**|RAM<br>local-lvm<br><sup>/dev/nvme0n1</sup><br>/backup<br><sup>/dev/sda</sup><br>???<br><sup>/dev/sdb</sup>|**32GB**<br>&nbsp;<br><sup>&nbsp;</sup><br>&nbsp;<br><sup>&nbsp;</sup><br>&nbsp;<br><sup>&nbsp;</sup>|&nbsp;<br>**2TB**<br><sup>internal NVMe</sup><br>**2TB**<br><sup>internal SATA</sup><br>**500GB**<br><sup>external SSD</sup>|**515€**|
+||Upgradeable to|<sub>32GB-DDR4-3200</sub><br><sub>&nbsp;</sub>|<sup>&nbsp;</sup><br><sub>1 x 1TB M.2 2280 PCIe x1 SSD</sub>|<sub>55€</sub><br><sub>70€</sub>|
+|**Total**|RAM<br>local-lvm<br><sup>/dev/nvme0n1</sup>|**32GB**<br>&nbsp;<br><sup>&nbsp;</sup>|&nbsp;<br>**1TB**<br><sup>internal NVMe</sup>|**315€**|
 ||||
 |**Beelink Mini S12 Pro**|Intel 12th Gen N100<br><sup>4C/4T up to 3.4GHz|16GB<br><sup>Single Channel|500GB|190€|
-||Upgradeable to|<sub>1 x 32GB-DDR4-3200</sub><br><sub>&nbsp;</sub><br><sup>&nbsp;|<sup>&nbsp;</sup><br><sub>1 x 2TB M.2 2280 PCIe x1 SSD</sub><br><sup>1 x 2TB 2.5-inch SATA III HDD/SSD|<sub>55€</sub><br><sub>120€</sub><br><sup>125€|
+||Upgradeable to|<sub>32GB-DDR4-3200</sub><br><sub>&nbsp;</sub><br><sup>&nbsp;|<sup>&nbsp;</sup><br><sub>1 x 2TB M.2 2280 PCIe x1 SSD</sub><br><sup>1 x 2TB 2.5-inch SATA III HDD/SSD|<sub>55€</sub><br><sub>120€</sub><br><sup>125€|
 |ORICO M.2 NVMe SSD Enclosure<br><sup>for NVMe M-Key/M+B Key SSD 2230/2242/2260/2280</sup><br><sup>Upgraded M2 SSD Enclosure Made of Aluminium</sup>|USB-C PCIe Adapter<br><sup>10 Gbps USB3.2 Gen2|||25€|
 |**Total**|RAM<br>local-lvm<br><sup>/dev/nvme0n1</sup><br>/backup<br><sup>/dev/sda</sup><br>???<br><sup>/dev/sdb</sup>|**32GB**<br>&nbsp;<br><sup>&nbsp;</sup><br>&nbsp;<br><sup>&nbsp;</sup><br>&nbsp;<br><sup>&nbsp;</sup>|&nbsp;<br>**2TB**<br><sup>internal NVMe</sup><br>**2TB**<br><sup>internal SATA</sup><br>**500GB**<br><sup>external SSD</sup>|**515€**|
 ||||
