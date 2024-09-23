@@ -40,7 +40,7 @@ These [Proxmox VE Helper-Scripts](https://github.com/tteck/Proxmox) empower user
     * **Dedicated NVMe SSD disk** (M.2 PCIe Gen4, up to 5000MB/s, non-RAID with ZFS and SSD cache) with at least 1 TB, **2 TB will protect your invest**.
     * Shared and distributed storage for VM storage is also possible.
   * **Backup** storage:
-    * **Dedicated** SSD disk with at least 1 TB, **2 TB will protect your invest**.
+    * **Dedicated** SATA SSD disk with at least 1 TB, **2 TB will protect your invest**.
     * Network Attached Storage (NAS) is also possible.
 * (Redundant) **Gbit NIC**(s)
   * Additional NICs depending on the preferred storage technology and cluster setup.
@@ -72,6 +72,12 @@ Notes:
 ### Cheaper Mini PC alternatives
 
 [Mini-PCs that support PROXMOX VE](https://www.derekseaman.com/2023/04/hands-on-beelink-mini-pcs-for-proxmox-home-assistant-and-plex.html) and can run a variety of workloads without breaking a sweat.<br>All are highly power efficient.
+
+Notes:
+* Beelink's entry level model with the 12th Gen N100 CPU is fine for Proxmox, Home Assistant VM, Plex Server and potentially more. 
+* If you really want a solid home lab that can be pushed even harder, the SER5 MAX models with the AMD Ryzen 7 5800H CPU offers a substantial upgrade in all areas.
+* Consider to upgrade at least with an internal 2.5 Inch SATA SSD as dedicated backup storage and much RAM as possible.
+<br>
 
 |Model|Specification|DDR4|SSD|Price<br><sup>09/2024|
 | --- | --- | --- | --- | --- |
