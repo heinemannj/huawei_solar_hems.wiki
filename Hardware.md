@@ -10,11 +10,11 @@ If you are new to Home Assistant (HA), not super nerdy, and just want a super re
 |Model|Specification|DDR4|SSD|Price<br><sup>09/2024|
 | --- | --- | --- | --- | --- |
 |**Beelink Mini S12 Pro**|Intel 12th Gen N100<br><sup>4C/4T up to 3.4GHz|16GB<br><sup>Single Channel|500GB|190€|
-||Upgradeable to|<sub>32GB-DDR4-3200</sub><br><sub>&nbsp;</sub><br><sup>&nbsp;|<sup>&nbsp;</sup><br><sub>1 x 2TB M.2 2280 PCIe x1 SSD</sub><br><sup>1 x 2TB 2.5-inch SATA III HDD/SSD||
+||[Upgradeable to](https://xdaforums.com/t/beelink-mini-s12-and-mini-s12-pro-review-budget-mini-pcs-that-checked-all-the-boxes.4562923/)|<sub>32GB-DDR4-3200</sub><br><sub>&nbsp;</sub><br><sup>&nbsp;|<sup>&nbsp;</sup><br><sub>1 x 2TB M.2 2280 PCIe x1 SSD</sub><br><sup>1 x 2TB 2.5-inch SATA III HDD/SSD||
 
 Notes:
 
-* A **Raspberry Pi 5** with a maximum of **8GB RAM**, case, power supply and external SSD storage is **more expensive, but much less performant**.
+* A **Raspberry Pi 5** with a maximum of 8GB RAM, case, power supply and external SSD storage is **more expensive, but much less performant**.
 * I've **moved from a Raspberry Pi 4** with 8 GB RAM and external SSD storage **for good reasons**.
 
 
@@ -34,12 +34,11 @@ These [Proxmox VE Helper-Scripts](https://github.com/tteck/Proxmox) empower user
 * Memory, minimum 2 GB RAM for OS and Proxmox VE services. Plus designated memory for guests.
   * With only 16 GB RAM you will reach your limits quickly.
   * By thinking long term **at least 32 GB RAM**, better **64 GB RAM will protect your invest**.
-* Fast and redundant storage, best results with NVMe **SSD disks**.
-  * **OS** storage:
-    * Hardware RAID with batteries protected write cache (BBU) or **non-RAID with ZFS and SSD cache**.
-  * **VM** storage:
-    * Hardware RAID with batteries protected write cache (BBU) or **non-RAID with ZFS and SSD cache**.
-    * Shared and distributed storage is also possible.
+* Fast and redundant storage, best results with M.2 PCIe Gen4 NVMe (up to 5000MB/s) **SSD disks**.
+  * **OS** and **VM** storage:
+    * Hardware RAID with batteries protected write cache (BBU) or
+    * **Dedicated NVMe SSD disk** (M.2 PCIe Gen4, up to 5000MB/s, non-RAID with ZFS and SSD cache) with at least 1 TB, **2 TB will protect your invest**.
+    * Shared and distributed storage for VM storage is also possible.
   * **Backup** storage:
     * **Dedicated** SSD disk with at least 1 TB, **2 TB will protect your invest**.
     * Network Attached Storage (NAS) is also possible.
@@ -47,6 +46,8 @@ These [Proxmox VE Helper-Scripts](https://github.com/tteck/Proxmox) empower user
   * Additional NICs depending on the preferred storage technology and cluster setup.
   * 10 Gbit and higher is also supported.
 * For **PCI(e) passthrough** a **CPU with VT-d/AMD-d CPU flag** is needed.
+  * **WiFi** passthrough **to HAOS VM** is supported.
+  * **Homematic IP RF-USB-Stick** passthrough **to RaspberryMatic VM** is supported.
 
 Notes:
 
@@ -70,16 +71,20 @@ Notes:
 
 ### Cheaper Mini PC alternatives
 
-[Mini-PCs that support PROXMOX](https://www.derekseaman.com/2023/04/hands-on-beelink-mini-pcs-for-proxmox-home-assistant-and-plex.html) and can run a variety of workloads without breaking a sweat.<br>All are highly power efficient.
+[Mini-PCs that support PROXMOX VE](https://www.derekseaman.com/2023/04/hands-on-beelink-mini-pcs-for-proxmox-home-assistant-and-plex.html) and can run a variety of workloads without breaking a sweat.<br>All are highly power efficient.
 
 |Model|Specification|DDR4|SSD|Price<br><sup>09/2024|
 | --- | --- | --- | --- | --- |
 |**Beelink Mini S12 Pro**|Intel 12th Gen N100<br><sup>4C/4T up to 3.4GHz|16GB<br><sup>Single Channel|500GB|190€|
-||Upgradeable to|<sub>32GB-DDR4-3200</sub><br><sub>&nbsp;</sub>|<sup>&nbsp;</sup><br><sub>1 x 1TB M.2 2280 PCIe x1 SSD</sub>|<sub>55€</sub><br><sub>70€</sub>|
+||[Upgradeable to](https://xdaforums.com/t/beelink-mini-s12-and-mini-s12-pro-review-budget-mini-pcs-that-checked-all-the-boxes.4562923/)|<sub>32GB-DDR4-3200</sub>|<sup>&nbsp;</sup>|<sub>55€</sub>|
+|**Total**|RAM<br>local-lvm<br><sup>/dev/nvme0n1</sup>|**32GB**<br>&nbsp;<br><sup>&nbsp;</sup>|&nbsp;<br>**500GB**<br><sup>internal NVMe</sup>|**245€**|
+||||
+|**Beelink Mini S12 Pro**|Intel 12th Gen N100<br><sup>4C/4T up to 3.4GHz|16GB<br><sup>Single Channel|500GB|190€|
+||[Upgradeable to](https://xdaforums.com/t/beelink-mini-s12-and-mini-s12-pro-review-budget-mini-pcs-that-checked-all-the-boxes.4562923/)|<sub>32GB-DDR4-3200</sub><br><sub>&nbsp;</sub>|<sup>&nbsp;</sup><br><sub>1 x 1TB M.2 2280 PCIe x1 SSD</sub>|<sub>55€</sub><br><sub>70€</sub>|
 |**Total**|RAM<br>local-lvm<br><sup>/dev/nvme0n1</sup>|**32GB**<br>&nbsp;<br><sup>&nbsp;</sup>|&nbsp;<br>**1TB**<br><sup>internal NVMe</sup>|**315€**|
 ||||
 |**Beelink Mini S12 Pro**|Intel 12th Gen N100<br><sup>4C/4T up to 3.4GHz|16GB<br><sup>Single Channel|500GB|190€|
-||Upgradeable to|<sub>32GB-DDR4-3200</sub><br><sub>&nbsp;</sub><br><sup>&nbsp;|<sup>&nbsp;</sup><br><sub>1 x 2TB M.2 2280 PCIe x1 SSD</sub><br><sup>1 x 2TB 2.5-inch SATA III HDD/SSD|<sub>55€</sub><br><sub>120€</sub><br><sup>125€|
+||[Upgradeable to](https://xdaforums.com/t/beelink-mini-s12-and-mini-s12-pro-review-budget-mini-pcs-that-checked-all-the-boxes.4562923/)|<sub>32GB-DDR4-3200</sub><br><sub>&nbsp;</sub><br><sup>&nbsp;|<sup>&nbsp;</sup><br><sub>1 x 2TB M.2 2280 PCIe x1 SSD</sub><br><sup>1 x 2TB 2.5-inch SATA III HDD/SSD|<sub>55€</sub><br><sub>120€</sub><br><sup>125€|
 |ORICO M.2 NVMe SSD Enclosure<br><sup>for NVMe M-Key/M+B Key SSD 2230/2242/2260/2280</sup><br><sup>Upgraded M2 SSD Enclosure Made of Aluminium</sup>|USB-C PCIe Adapter<br><sup>10 Gbps USB3.2 Gen2|||25€|
 |**Total**|RAM<br>local-lvm<br><sup>/dev/nvme0n1</sup><br>/backup<br><sup>/dev/sda</sup><br>???<br><sup>/dev/sdb</sup>|**32GB**<br>&nbsp;<br><sup>&nbsp;</sup><br>&nbsp;<br><sup>&nbsp;</sup><br>&nbsp;<br><sup>&nbsp;</sup>|&nbsp;<br>**2TB**<br><sup>internal NVMe</sup><br>**2TB**<br><sup>internal SATA</sup><br>**500GB**<br><sup>external SSD</sup>|**515€**|
 ||||
