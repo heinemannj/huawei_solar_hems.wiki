@@ -12,7 +12,7 @@ Here’s a quick rundown:
 * **Expandability**: Unlike the Raspberry Pi and Odroid-N2, Mini PCs allows for upgrades. Whether it’s RAM or storage, you can expand as your Home Assistant (HA) setup grows.
   * More RAM means your system can handle more tasks simultaneously. This is particularly useful if you’re planning to run data-intensive add-ons like databases or media servers.
 
-* **Connectivity**: With multiple USB ports, HDMI outputs, and even Ethernet, Mini PCs ensures you’re always connected.
+* **Connectivity**: With multiple USB ports, HDMI outputs and GigaBit Ethernet, WiFi, Bluetooth, Mini PCs ensures you’re always connected.
 
 ## Cheap Mini PC (bare metal)
 
@@ -21,8 +21,10 @@ If you are new to Home Assistant (HA), not super nerdy, and just want a super re
 
 |Model|Specification|DDR4|SSD|Price<br><sup>09/2024|
 | --- | --- | --- | --- | --- |
-|**Beelink Mini S12 Pro**|Intel 12th Gen N100<br><sup>4C/4T up to 3.4GHz|16GB<br><sup>Single Channel|500GB|190€|
+|[Beelink Mini S12 Pro](https://www.bee-link.com/en-de/products/beelink-mini-s12-pro-n100)|Intel 12th Gen N100<br><sup>4C/4T up to 3.4GHz|16GB<br><sup>Single Channel|500GB|190€|
 ||[Upgradeable to](https://xdaforums.com/t/beelink-mini-s12-and-mini-s12-pro-review-budget-mini-pcs-that-checked-all-the-boxes.4562923/)|<sub>32GB-DDR4-3200</sub><br><sub>&nbsp;</sub><br><sup>&nbsp;|<sup>&nbsp;</sup><br><sub>1 x 2TB M.2 2280 PCIe x1 SSD</sub><br><sup>1 x 2TB 2.5-inch SATA III HDD/SSD||
+
+![image](https://github.com/user-attachments/assets/6d398478-ee76-40b4-bd65-afd1d1543e97)
 
 Notes:
 
@@ -70,12 +72,14 @@ Notes:
 
 |Model|Specification|DDR4|SSD|Use|Price<br><sup>09/2024|
 | --- | --- | --- | --- | --- | --- |
-|**Beelink SER5 MAX Mini PC**|**AMD Ryzen 7 5800H**<br><sup>8C/16T up to 4.4GHz|16GB|1TB|21%<br><sup>&nbsp;</sup>|380€|
+|[Beelink SER5 MAX Mini PC](https://www.bee-link.com/en-de/collections/mini-pc/products/beelink-ser5-max-5800h)|**AMD Ryzen 7 5800H**<br><sup>8C/16T up to 4.4GHz|16GB|1TB|21%<br><sup>&nbsp;</sup>|380€|
 |Crucial RAM CT2K32G4SFD832A (2x32GB)<br><sup>Laptop RAM Kit|DDR4 3200MHz CL22<br><sup>2933MHz or 2666MHz|64GB|||120€|
 |Crucial P3 Plus 2TB<br><sup>CT2000P3PSSD801|M.2 PCIe Gen4 NVMe<br><sup>Up to 5000MB/s||2TB<br><sup>internal NVMe||120€|
 |Crucial BX500 SATA SSD 2TB<br><sup>CT2000BX500SSD101|2.5 Inch SATA SSD<br><sup>Up to 540MB/s||2TB<br><sup>internal SATA||125€|
 |ORICO M.2 NVMe SSD Enclosure<br><sup>for NVMe M-Key/M+B Key SSD 2230/2242/2260/2280</sup><br><sup>Upgraded M2 SSD Enclosure Made of Aluminium</sup>|USB-C PCIe Adapter<br><sup>10 Gbps USB3.2 Gen2||||25€|
 |**Total**|RAM<br>local-lvm<br><sup>/dev/nvme0n1</sup><br>/backup<br><sup>/dev/sda</sup><br>???<br><sup>/dev/sdb</sup>|**64GB**<br>&nbsp;<br><sup>&nbsp;</sup><br>&nbsp;<br><sup>&nbsp;</sup><br>&nbsp;<br><sup>&nbsp;</sup>|&nbsp;<br>**2TB**<br><sup>internal NVMe</sup><br>**2TB**<br><sup>internal SATA</sup><br>**1TB**<br><sup>external SSD</sup>|52%<br>11%<br><sup>&nbsp;</sup><br>44%<br><sup>&nbsp;</sup><br>???<br><sup>&nbsp;</sup>|**770€**|
+
+![image](https://github.com/user-attachments/assets/788f64e0-8f23-4936-b78b-2465ab9443a5)
 
 ![image](https://github.com/user-attachments/assets/2033bca0-604a-47aa-a37f-3b81bf143451)
 
