@@ -115,7 +115,7 @@ Notes:
 
 ### Cheaper alternatives
 
-[Mini-PCs that support PROXMOX VE](https://www.derekseaman.com/2023/04/hands-on-beelink-mini-pcs-for-proxmox-home-assistant-and-plex.html) and can run a variety of workloads without breaking a sweat.<br>All are highly power efficient.
+[Mini-PCs that support PROXMOX VE](https://www.derekseaman.com/2023/04/hands-on-beelink-mini-pcs-for-proxmox-home-assistant-and-plex.html) and can run a variety of workloads without breaking a sweat.<br>All are power efficient.
 
 Notes:
 * Beelink's entry level model with the `Intel 12th Gen N100 CPU` is fine for Proxmox, HAOS VM, Plex Server LXC and a couple of more LXCs. 
