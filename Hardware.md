@@ -1,6 +1,18 @@
 # HomeLab Server
 
-Depending on your budget and performance requirements, you have a variety of choices.
+If you’re **thinking long-term** and want a device that’s both **compact** and **powerful**, a **Mini PC** might be your pick.
+
+Here’s a quick rundown:
+
+* **Versatility**: Mini PCs offers a range of configurations, from energy-efficient quad-core models to 8C/16T powerhouses. This means you can pick one that fits your needs and budget.
+  * More powerful hardware will result in faster performance. If you plan on running several smart home integrations and add-ons, you’ll benefit from a machine that can handle the load without lagging.
+  * Your smart home will likely grow, so choose hardware that can accommodate future expansions.
+  * Tech evolves rapidly. Investing in hardware that exceeds the minimum requirements ensures your system can handle future updates and new features.
+
+* **Expandability**: Unlike the Raspberry Pi and Odroid-N2, Mini PCs allows for upgrades. Whether it’s RAM or storage, you can expand as your Home Assistant (HA) setup grows.
+  * More RAM means your system can handle more tasks simultaneously. This is particularly useful if you’re planning to run data-intensive add-ons like databases or media servers.
+
+* **Connectivity**: With multiple USB ports, HDMI outputs, and even Ethernet, Mini PCs ensures you’re always connected.
 
 ## Cheap Mini PC (bare metal)
 
@@ -15,7 +27,7 @@ If you are new to Home Assistant (HA), not super nerdy, and just want a super re
 Notes:
 
 * A **Raspberry Pi 5** with a maximum of 8GB RAM, case, power supply and external SSD storage is **more expensive, but much less performant**.
-* I've **moved from a Raspberry Pi 4** with 8 GB RAM and external SSD storage **for good reasons**.
+* I've **moved from a Raspberry Pi 4b** with 8 GB RAM and [external SSD boot](https://community.home-assistant.io/t/installing-home-assistant-on-a-rpi-4b-with-ssd-boot/230948) **for good reasons**.
 
 
 ## Powerhouse Mini PC (by PROXMOX VE)
@@ -74,8 +86,8 @@ Notes:
 [Mini-PCs that support PROXMOX VE](https://www.derekseaman.com/2023/04/hands-on-beelink-mini-pcs-for-proxmox-home-assistant-and-plex.html) and can run a variety of workloads without breaking a sweat.<br>All are highly power efficient.
 
 Notes:
-* Beelink's entry level model with the 12th Gen N100 CPU is fine for Proxmox, Home Assistant VM, Plex Server and potentially more. 
-* If you really want a solid home lab that can be pushed even harder, the SER5 MAX models with the AMD Ryzen 7 5800H CPU offers a substantial upgrade in all areas.
+* Beelink's entry level model with the `Intel 12th Gen N100 CPU` is fine for Proxmox, HAOS VM, Plex Server LXC and a couple of more LXCs. 
+* If you really want a solid HomeLab that can be pushed even harder, the `SER5 MAX` models with the `AMD Ryzen 7 5800H CPU` offers a substantial upgrade in all areas.
 * Consider to upgrade at least with an internal 2.5 Inch SATA SSD as dedicated backup storage and much RAM as possible.
 <br>
 
