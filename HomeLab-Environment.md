@@ -1,10 +1,14 @@
+
+For a home environment my strong proposal is **KISS** (**keep it simple stupid**), unless you REALLY know what you are doing.
+<br>Why overly complicate your configuration for a home server?
+
 # Network
 
 Topology
 DHCP
 DNS
 
-# Server
+# Mini PC server
 
 If you’re **thinking long-term** and want a device that’s both **compact** and **powerful**, a **Mini PC** might be your pick.
 
@@ -20,7 +24,7 @@ Here’s a quick rundown:
 
 * **Connectivity**: With multiple USB ports, HDMI outputs and GigaBit Ethernet, WiFi and Bluetooth, Mini PCs ensures you’re always connected.
 
-## Bare metal Mini PC
+## Bare metal
 
 If you are new to Home Assistant (HA), not super nerdy, and just want a super reliable and easy to use appliance, then don’t go the PROXMOX VE route.
 <br>Just grab a cheap [mini/ultra-mini PC](https://www.derekseaman.com/2023/04/hands-on-beelink-mini-pcs-for-proxmox-home-assistant-and-plex.html) and run Home Assistant OS (HAOS) on it [bare metal](https://www.home-assistant.io/installation) and be done with it.
@@ -42,7 +46,7 @@ Notes:
 * I've **moved from a Raspberry Pi 4b** with 8 GB RAM and [external SSD boot](https://community.home-assistant.io/t/installing-home-assistant-on-a-rpi-4b-with-ssd-boot/230948) **for good reasons**.
 
 
-## PROXMOX VE Powerhouse Mini PC
+## PROXMOX VE powerhouse
 
 But if you know you want [HAOS as a Virtual Machine (VM)](https://www.home-assistant.io/installation/alternative), potentially do Linux containers (LXC) down the road, [PROXMOX VE](https://www.proxmox.com/en/) is a great (and free) option. Even though HA can do backups, being able to do a whole **HAOS VM snapshot at the hypervisor level** can be great **for roll-back** from failed upgrades or “oh crap” mistakes.
 
@@ -52,20 +56,21 @@ These [Proxmox VE Helper-Scripts](https://github.com/tteck/Proxmox) empower user
 
 [Derek Seaman's Tech Blog](https://www.derekseaman.com/) provide the most complete and **easy installation procedure for** both: [PROXMOX VE and HAOS](https://www.derekseaman.com/2023/10/home-assistant-proxmox-ve-8-0-quick-start-guide-2.html)
 
-[PROXMOX VE System Requirements](https://www.proxmox.com/en/proxmox-virtual-environment/requirements):
+[PROXMOX VE System Requirements](https://www.proxmox.com/en/proxmox-virtual-environment/requirements) and **Storage Recommendations**:
 * CPU: **Intel EMT64 or AMD64**.
 * **Intel VT/AMD-V capable CPU/Mainboard flag** (for KVM full virtualization support).
 * Memory, minimum 2 GB RAM for OS and Proxmox VE services. Plus designated memory for guests.
   * With only 16 GB RAM you will reach your limits quickly.
   * By thinking long term **at least 32 GB RAM**, better **64 GB RAM will protect your invest**.
-* Fast and redundant storage, best results with M.2 PCIe Gen4 NVMe (up to 5000MB/s) **SSD disks**.
+* **Fast internal storage**, best results with M.2 PCIe Gen4 NVMe and SATA SSD disks.
   * **OS** and **VM** storage:
-    * Hardware RAID with batteries protected write cache (BBU) or
-    * **Dedicated NVMe SSD disk** (M.2 PCIe Gen4, up to 5000MB/s, non-RAID with ZFS and SSD cache) with at least 1 TB, **2 TB will protect your invest**.
+    * **Dedicated NVMe SSD disk** (M.2 PCIe Gen4, up to 5000MB/s) with at least 1 TB, **2 TB will protect your invest**.
+    * Use the EXT4 (default) filesystem with LVM-thin (also default).
     * Shared and distributed storage for VM storage is also possible.
   * **Backup** storage:
-    * **Dedicated** SATA SSD disk with at least 1 TB, **2 TB will protect your invest**.
+    * **Dedicated SATA SSD** disk with at least 1 TB, **2 TB will protect your invest**.
     * Network Attached Storage (NAS) is also possible.
+    * Use PROXMOXs built-in backup to do nightly backups of all VMs and LXCs.
 * (Redundant) **Gbit NIC**(s)
   * Additional NICs depending on the preferred storage technology and cluster setup.
   * 10 Gbit and higher is also supported.
@@ -99,7 +104,7 @@ Notes:
 
 ![image](https://github.com/user-attachments/assets/24d90680-ed5f-4c09-9f84-d83420cf193f)
 
-### Cheaper Mini PC alternatives
+### Cheaper alternatives
 
 [Mini-PCs that support PROXMOX VE](https://www.derekseaman.com/2023/04/hands-on-beelink-mini-pcs-for-proxmox-home-assistant-and-plex.html) and can run a variety of workloads without breaking a sweat.<br>All are highly power efficient.
 
