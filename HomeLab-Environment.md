@@ -1,6 +1,6 @@
 
 For a home environment my strong proposal is **KISS** (**keep it simple stupid**), unless you REALLY know what you are doing.
-<br>Why overly complicate your configuration for a home server?
+<br>Why overly complicate your configuration for a HomeLab?
 
 # Network
 
@@ -131,3 +131,10 @@ Notes:
 ||||
 |[Beelink SER5 MAX Mini PC](https://www.bee-link.com/en-de/collections/mini-pc/products/beelink-ser5-max-5800h)|AMD Ryzen 7 5800H<br><sup>8C/16T up tp 4.4 GHz|16GB|500GB|320€|
 |[Beelink SER5 MAX Mini PC](https://www.bee-link.com/en-de/collections/mini-pc/products/beelink-ser5-max-5800h)|AMD Ryzen 7 5800H<br><sup>8C/16T up to 4,4 GHz|32GB|1TB|400€|
+
+# Home Assistant
+
+For more information about Home Assistant Backups and Restores, check out:
+
+[Derek Seaman's Ultimate Backup Guide](https://www.derekseaman.com/2023/06/home-assistant-the-ultimate-backup-guide.html)
+[Derek Seaman's Ultimate Restore Guide](https://www.derekseaman.com/2023/04/home-assistant-pt-3-restoring-your-configuration.html)
