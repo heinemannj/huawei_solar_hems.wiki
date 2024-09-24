@@ -4,6 +4,16 @@ For a home environment my strong proposal is **KISS** (**keep it simple stupid**
 
 # Network
 
+If your server is plugged into the network it should grab a DHCP address and populate the other information. I strongly recommend either using a static IP, or create a DHCP reservation for this server. You don’t want the IP to change on you. 
+
+
+Setting Static IP Address (Recommended)
+I would strongly recommend that HAOS be configured to use a static IPv4 address. You can do this by either a DHCP reservation in your router, or set a static IP in the Home Assistant user interface. I would leave IPv6 set to Automatic.
+
+In the left pane click on Settings -> System -> Network. Click on IPv4. 
+Change to Static and enter the details. Click Save.
+Change the address you are connecting to in your bowser and verify HA is using the new IP.
+
 Topology
 DHCP
 DNS
@@ -64,9 +74,8 @@ These [Proxmox VE Helper-Scripts](https://github.com/tteck/Proxmox) empower user
   * By thinking long term **at least 32 GB RAM**, better **64 GB RAM will protect your invest**.
 * **Fast internal storage**, best results with M.2 PCIe Gen4 NVMe and SATA SSD disks.
   * **OS** and **VM** storage:
-    * **Dedicated NVMe SSD disk** (M.2 PCIe Gen4, up to 5000MB/s) with at least 1 TB, **2 TB will protect your invest**.
+    * **Dedicated and single NVMe SSD disk** (M.2 PCIe Gen4, up to 5000MB/s) with at least 1 TB, **2 TB will protect your invest**.
     * Use the EXT4 (default) filesystem with LVM-thin (also default).
-    * Shared and distributed storage for VM storage is also possible.
   * **Backup** storage:
     * **Dedicated SATA SSD** disk with at least 1 TB, **2 TB will protect your invest**.
     * Network Attached Storage (NAS) is also possible.
@@ -74,7 +83,7 @@ These [Proxmox VE Helper-Scripts](https://github.com/tteck/Proxmox) empower user
 * (Redundant) **Gbit NIC**(s)
   * Additional NICs depending on the preferred storage technology and cluster setup.
   * 10 Gbit and higher is also supported.
-* For **PCI(e) passthrough** a **CPU with VT-d/AMD-d CPU flag** is needed.
+* For **PCI(e) and USB passthrough** a **CPU with VT-d/AMD-d CPU flag** is needed.
   * **WiFi** passthrough **to HAOS VM** is supported.
   * **Homematic IP RF-USB-Stick** passthrough **to RaspberryMatic VM** is supported.
 
@@ -138,3 +147,10 @@ For more information about Home Assistant Backups and Restores, check out:
 
 [Derek Seaman's Ultimate Backup Guide](https://www.derekseaman.com/2023/06/home-assistant-the-ultimate-backup-guide.html)
 [Derek Seaman's Ultimate Restore Guide](https://www.derekseaman.com/2023/04/home-assistant-pt-3-restoring-your-configuration.html)
+
+Setting Static IP Address (Recommended)
+I would strongly recommend that HAOS be configured to use a static IPv4 address. You can do this by either a DHCP reservation in your router, or set a static IP in the Home Assistant user interface. I would leave IPv6 set to Automatic.
+
+In the left pane click on Settings -> System -> Network. Click on IPv4. 
+Change to Static and enter the details. Click Save.
+Change the address you are connecting to in your bowser and verify HA is using the new IP.
