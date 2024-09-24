@@ -80,7 +80,7 @@ These [Proxmox VE Helper-Scripts](https://github.com/tteck/Proxmox) empower user
     * **Dedicated SATA SSD** disk with at least 1 TB, **2 TB will protect your invest**.
     * Network Attached Storage (NAS) is also possible.
     * Use PROXMOXs built-in backup to do nightly backups of all VMs and LXCs.
-* (Redundant) **Gbit NIC**(s)
+* **Gbit NIC**
   * Additional NICs depending on the preferred storage technology and cluster setup.
   * 10 Gbit and higher is also supported.
 * For **PCI(e) and USB passthrough** a **CPU with VT-d/AMD-d CPU flag** is needed.
