@@ -1,20 +1,26 @@
-# HomeLab Server
+# Network
+
+Topology
+DHCP
+DNS
+
+# Server
 
 If you’re **thinking long-term** and want a device that’s both **compact** and **powerful**, a **Mini PC** might be your pick.
 
 Here’s a quick rundown:
 
 * **Versatility**: Mini PCs offers a range of configurations, from energy-efficient quad-core models to 8C/16T powerhouses. This means you can pick one that fits your needs and budget.
-  * More powerful hardware will result in faster performance. If you plan on running several smart home integrations and add-ons, you’ll benefit from a machine that can handle the load without lagging.
-  * Your smart home will likely grow, so choose hardware that can accommodate future expansions.
+  * More powerful hardware will result in faster performance. If you plan on running several Home Assistant (HA) integrations and add-ons (e.g. EMHASS, ...) , you’ll benefit from a machine that can handle the load without lagging.
+  * Your HA will likely grow, so choose hardware that can accommodate future expansions.
   * Tech evolves rapidly. Investing in hardware that exceeds the minimum requirements ensures your system can handle future updates and new features.
 
-* **Expandability**: Unlike the Raspberry Pi and Odroid-N2, Mini PCs allows for upgrades. Whether it’s RAM or storage, you can expand as your Home Assistant (HA) setup grows.
-  * More RAM means your system can handle more tasks simultaneously. This is particularly useful if you’re planning to run data-intensive add-ons like databases or media servers.
+* **Expandability**: Unlike the Raspberry Pi and Odroid-N2, Mini PCs allows for upgrades. Whether it’s RAM or storage, you can expand as your HA setup grows.
+  * More RAM means your system can handle more tasks simultaneously. This is particularly useful if you’re planning to run data-intensive HA add-ons (e.g. databases, media servers, EMHASS, ...).
 
-* **Connectivity**: With multiple USB ports, HDMI outputs and GigaBit Ethernet, WiFi, Bluetooth, Mini PCs ensures you’re always connected.
+* **Connectivity**: With multiple USB ports, HDMI outputs and GigaBit Ethernet, WiFi and Bluetooth, Mini PCs ensures you’re always connected.
 
-## Cheap Mini PC (bare metal)
+## Bare metal Mini PC
 
 If you are new to Home Assistant (HA), not super nerdy, and just want a super reliable and easy to use appliance, then don’t go the PROXMOX VE route.
 <br>Just grab a cheap [mini/ultra-mini PC](https://www.derekseaman.com/2023/04/hands-on-beelink-mini-pcs-for-proxmox-home-assistant-and-plex.html) and run Home Assistant OS (HAOS) on it [bare metal](https://www.home-assistant.io/installation) and be done with it.
@@ -26,13 +32,17 @@ If you are new to Home Assistant (HA), not super nerdy, and just want a super re
 
 ![image](https://github.com/user-attachments/assets/6d398478-ee76-40b4-bd65-afd1d1543e97)
 
+![image](https://github.com/user-attachments/assets/2c417a4e-228b-4fa1-9294-eaf50644f3ad)
+
+![image](https://github.com/user-attachments/assets/39f59f45-423a-4e30-a88b-178bf21c4002)
+
 Notes:
 
 * A **Raspberry Pi 5** with a maximum of 8GB RAM, case, power supply and external SSD storage is **more expensive, but much less performant**.
 * I've **moved from a Raspberry Pi 4b** with 8 GB RAM and [external SSD boot](https://community.home-assistant.io/t/installing-home-assistant-on-a-rpi-4b-with-ssd-boot/230948) **for good reasons**.
 
 
-## Powerhouse Mini PC (by PROXMOX VE)
+## PROXMOX VE Powerhouse Mini PC
 
 But if you know you want [HAOS as a Virtual Machine (VM)](https://www.home-assistant.io/installation/alternative), potentially do Linux containers (LXC) down the road, [PROXMOX VE](https://www.proxmox.com/en/) is a great (and free) option. Even though HA can do backups, being able to do a whole **HAOS VM snapshot at the hypervisor level** can be great **for roll-back** from failed upgrades or “oh crap” mistakes.
 
@@ -81,6 +91,10 @@ Notes:
 
 ![image](https://github.com/user-attachments/assets/788f64e0-8f23-4936-b78b-2465ab9443a5)
 
+![image](https://github.com/user-attachments/assets/9dfb51af-c983-4714-bbf0-1f751ceb5920)
+
+![image](https://github.com/user-attachments/assets/a7a796e1-8b0f-492b-9c35-d1307d453617)
+
 ![image](https://github.com/user-attachments/assets/2033bca0-604a-47aa-a37f-3b81bf143451)
 
 ![image](https://github.com/user-attachments/assets/24d90680-ed5f-4c09-9f84-d83420cf193f)
@@ -97,18 +111,18 @@ Notes:
 
 |Model|Specification|DDR4|SSD|Price<br><sup>09/2024|
 | --- | --- | --- | --- | --- |
-|**Beelink Mini S12 Pro**|Intel 12th Gen N100<br><sup>4C/4T up to 3.4GHz|16GB<br><sup>Single Channel|500GB|190€|
+|[Beelink Mini S12 Pro](https://www.bee-link.com/en-de/products/beelink-mini-s12-pro-n100)|Intel 12th Gen N100<br><sup>4C/4T up to 3.4GHz|16GB<br><sup>Single Channel|500GB|190€|
 ||[Upgradeable to](https://xdaforums.com/t/beelink-mini-s12-and-mini-s12-pro-review-budget-mini-pcs-that-checked-all-the-boxes.4562923/)|<sub>32GB-DDR4-3200</sub>|<sup>&nbsp;</sup>|<sub>55€</sub>|
 |**Total**|RAM<br>local-lvm<br><sup>/dev/nvme0n1</sup>|**32GB**<br>&nbsp;<br><sup>&nbsp;</sup>|&nbsp;<br>**500GB**<br><sup>internal NVMe</sup>|**245€**|
 ||||
-|**Beelink Mini S12 Pro**|Intel 12th Gen N100<br><sup>4C/4T up to 3.4GHz|16GB<br><sup>Single Channel|500GB|190€|
+|[Beelink Mini S12 Pro](https://www.bee-link.com/en-de/products/beelink-mini-s12-pro-n100)|Intel 12th Gen N100<br><sup>4C/4T up to 3.4GHz|16GB<br><sup>Single Channel|500GB|190€|
 ||[Upgradeable to](https://xdaforums.com/t/beelink-mini-s12-and-mini-s12-pro-review-budget-mini-pcs-that-checked-all-the-boxes.4562923/)|<sub>32GB-DDR4-3200</sub><br><sub>&nbsp;</sub>|<sup>&nbsp;</sup><br><sub>1 x 1TB M.2 2280 PCIe x1 SSD</sub>|<sub>55€</sub><br><sub>70€</sub>|
 |**Total**|RAM<br>local-lvm<br><sup>/dev/nvme0n1</sup>|**32GB**<br>&nbsp;<br><sup>&nbsp;</sup>|&nbsp;<br>**1TB**<br><sup>internal NVMe</sup>|**315€**|
 ||||
-|**Beelink Mini S12 Pro**|Intel 12th Gen N100<br><sup>4C/4T up to 3.4GHz|16GB<br><sup>Single Channel|500GB|190€|
+|[Beelink Mini S12 Pro](https://www.bee-link.com/en-de/products/beelink-mini-s12-pro-n100)|Intel 12th Gen N100<br><sup>4C/4T up to 3.4GHz|16GB<br><sup>Single Channel|500GB|190€|
 ||[Upgradeable to](https://xdaforums.com/t/beelink-mini-s12-and-mini-s12-pro-review-budget-mini-pcs-that-checked-all-the-boxes.4562923/)|<sub>32GB-DDR4-3200</sub><br><sub>&nbsp;</sub><br><sup>&nbsp;|<sup>&nbsp;</sup><br><sub>1 x 2TB M.2 2280 PCIe x1 SSD</sub><br><sup>1 x 2TB 2.5-inch SATA III HDD/SSD|<sub>55€</sub><br><sub>120€</sub><br><sup>125€|
 |ORICO M.2 NVMe SSD Enclosure<br><sup>for NVMe M-Key/M+B Key SSD 2230/2242/2260/2280</sup><br><sup>Upgraded M2 SSD Enclosure Made of Aluminium</sup>|USB-C PCIe Adapter<br><sup>10 Gbps USB3.2 Gen2|||25€|
 |**Total**|RAM<br>local-lvm<br><sup>/dev/nvme0n1</sup><br>/backup<br><sup>/dev/sda</sup><br>???<br><sup>/dev/sdb</sup>|**32GB**<br>&nbsp;<br><sup>&nbsp;</sup><br>&nbsp;<br><sup>&nbsp;</sup><br>&nbsp;<br><sup>&nbsp;</sup>|&nbsp;<br>**2TB**<br><sup>internal NVMe</sup><br>**2TB**<br><sup>internal SATA</sup><br>**500GB**<br><sup>external SSD</sup>|**515€**|
 ||||
-|**Beelink SER5 MAX Mini PC**|AMD Ryzen 7 5800H<br><sup>8C/16T up tp 4.4 GHz|16GB|500GB|320€|
-|**Beelink SER5 MAX Mini PC**|AMD Ryzen 7 5800H<br><sup>8C/16T up to 4,4 GHz|32GB|1TB|400€|
+|[Beelink SER5 MAX Mini PC](https://www.bee-link.com/en-de/collections/mini-pc/products/beelink-ser5-max-5800h)|AMD Ryzen 7 5800H<br><sup>8C/16T up tp 4.4 GHz|16GB|500GB|320€|
+|[Beelink SER5 MAX Mini PC](https://www.bee-link.com/en-de/collections/mini-pc/products/beelink-ser5-max-5800h)|AMD Ryzen 7 5800H<br><sup>8C/16T up to 4,4 GHz|32GB|1TB|400€|
