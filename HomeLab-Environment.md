@@ -54,7 +54,7 @@ Note:
 * Ensure all of your **IoT devices** and all **smart hubs/controllers**, like Home Assistant (HA), are on the **same VLAN** (broadcast domain).
   * Matter relies on IPv6 multicast DNS (mDNS) to advertise services.<br>If multicast is somehow broken on your network, you will likely have BIG random Matter headaches. 
     * Ensure your network gear doesn’t have broken IPv6 multicast, IGMP and MLD support.
-  * Do **not isolate** with firewalls (**Keep it simple, stupid!**). 
+* Do **not isolate** with firewalls (**Keep it simple, stupid!**). 
 
 ## Matter and Thread
 
