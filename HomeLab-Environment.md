@@ -14,6 +14,19 @@ Ethernet switch(es)
 Thread Border Routers (e.g., Apple TVs, HomePods)
 Smart Home Controllers (e.g., Home Assistant, Hubitat, SmartThings, etc.)
 
+
+## DHCP and DNS
+
+Setting Static IP Address (Recommended)
+I would strongly recommend that HAOS be configured to use a static IPv4 address. You can do this by either a DHCP reservation in your router, or set a static IP in the Home Assistant user interface. I would leave IPv6 set to Automatic.
+
+ I suggest using DHCP for your APs, but recommending setting a DHCP reservation. This way you will always know the IP address of your APs. Click Next.
+
+In the left pane click on Settings -> System -> Network. Click on IPv4. 
+Change to Static and enter the details. Click Save.
+Change the address you are connecting to in your bowser and verify HA is using the new IP.
+
+
 ## LAN
 
 * A **cable** based network (with at least **CAT5e**) and with at least **1 Gbps ethernet switches**,
@@ -35,17 +48,6 @@ Note:
 * Use a **Gigabit Ethernet wired-back haul** between APs. 
 * [Mastering Home WiFi: A Guide to Predictive RF Planning](https://www.derekseaman.com/2024/03/mastering-home-wi-fi-a-guide-to-predictive-rf-planning.html)
 
-
-## DHCP and DNS
-
-Setting Static IP Address (Recommended)
-I would strongly recommend that HAOS be configured to use a static IPv4 address. You can do this by either a DHCP reservation in your router, or set a static IP in the Home Assistant user interface. I would leave IPv6 set to Automatic.
-
- I suggest using DHCP for your APs, but recommending setting a DHCP reservation. This way you will always know the IP address of your APs. Click Next.
-
-In the left pane click on Settings -> System -> Network. Click on IPv4. 
-Change to Static and enter the details. Click Save.
-Change the address you are connecting to in your bowser and verify HA is using the new IP.
 
 ## Topology - IPv6 mDNS
 
