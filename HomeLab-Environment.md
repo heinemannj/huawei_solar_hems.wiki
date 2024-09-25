@@ -29,10 +29,10 @@ Note:
 ## WiFi 5 / WiFi 6 / WiFi 7
 
 * A stable **WLAN mesh with at least WiFi 5** for IoT devices which can't connect via LAN ports.
-  * Use multiple Access Points (APs) **from the same vendor** that are designed to work together as a mesh. 
+  * Use **multiple Access Points** (APs) **from the same vendor** that are designed to work together as a mesh. 
 * Use **one SSID for both 2.4 GHz and 5 GHz** bands.
 * Use at least **WPA2 authentication**.
-* Use a Gigabit Ethernet **wired-back haul** between APs. 
+* Use a **Gigabit Ethernet wired-back haul** between APs. 
 * [Mastering Home WiFi: A Guide to Predictive RF Planning](https://www.derekseaman.com/2024/03/mastering-home-wi-fi-a-guide-to-predictive-rf-planning.html)
 
 
@@ -50,7 +50,7 @@ Change the address you are connecting to in your bowser and verify HA is using t
 ## Topology - IPv6 mDNS
 
 * Ensure all of your **IoT devices** and all **smart hubs/controllers**, like Home Assistant (HA), are on the **same VLAN** (broadcast domain).
-  * Matter relies on IPv6 mDNS (multicast DNS) to advertise services.<br>If multicast is somehow broken on your network, you will likely have BIG random Matter headaches. 
+  * Matter relies on IPv6 multicast DNS (mDNS) to advertise services.<br>If multicast is somehow broken on your network, you will likely have BIG random Matter headaches. 
     * Ensure your network gear doesn’t have broken IPv6 multicast, IGMP and MLD support.
   * Do **not isolate** with firewalls (**Keep it simple, stupid!**). 
 
@@ -191,14 +191,14 @@ Notes:
 
 # Home Assistant
 
-For the most turnkey solution you want Home Assistant OS (HAOS) on [bare metal](#bare-metal) or as a [VM on PROXMOX VE](#proxmox-ve-powerhouse):
+For the most turnkey solution you want Home Assistant OS (**HAOS**) on [bare metal](#bare-metal) **or** as a [VM on PROXMOX VE](#proxmox-ve-powerhouse):
 
-* Easiest method
-* Full HA experience
-* OS is fully managed
-* Many pre-built install images
+* **Easiest** method
+* Full HA **experience**
+* OS is **fully managed**
+* Many **pre-built** install images
 
-For much more detailed guidance about Home Assistant (HA) Setup, Backups and Restores, check out [Derek Seaman's Tech Blog](https://www.derekseaman.com/):
+For much more detailed guidance about **Setup, Backups and Restores**, check out [Derek Seaman's Tech Blog](https://www.derekseaman.com/):
 
 * [Getting Started Guide](https://www.derekseaman.com/2023/03/home-assistant-pt-1-getting-started-guide.html)
 * [Ultimate Backup Guide](https://www.derekseaman.com/2023/06/home-assistant-the-ultimate-backup-guide.html)
