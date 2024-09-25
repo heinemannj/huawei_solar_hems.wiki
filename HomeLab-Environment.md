@@ -1,22 +1,67 @@
 
-For a home environment my strong proposal is **KISS** (**keep it simple stupid**), unless you REALLY know what you are doing.
-<br>Why overly complicate your configuration for a HomeLab?
+For a home environment a strong proposal is **KISS** (**Keep it simple, stupid!**), unless you REALLY know what you are doing.
+<br>Why overly complicated configuration for a **HomeLab**?
 
 # Network
 
 If your server is plugged into the network it should grab a DHCP address and populate the other information. I strongly recommend either using a static IP, or create a DHCP reservation for this server. You don’t want the IP to change on you. 
 
+Consider rebooting the following devices in order:
+
+ISP router/firewall
+Wi-Fi access point(s) or router
+Ethernet switch(es)
+Thread Border Routers (e.g., Apple TVs, HomePods)
+Smart Home Controllers (e.g., Home Assistant, Hubitat, SmartThings, etc.)
+
+## LAN
+
+* A **cable** based network (with at least **CAT5e**) and with at least **1 Gbps ethernet switches**,
+* for all devices on which LAN ports are reachable.
+
+Note:
+
+* The **most limiting factors** in your home may be the cables running through your walls (especially their **cable length**).
+  * Maximum transmission distance for CAT5e at 1 Gbps: **100m**
+  * [Cat5 vs. Cat5e vs. Cat6 vs. Cat6a vs. Cat7 vs. Cat8 Ethernet Cables, What Are They?](https://community.fs.com/article/quick-view-ethernet-cables-cat5-cat5e-and-cat6.html)
+* Unless you have unusually high bandwidth requirements do not invest in retrofitting your home with CAT6 cabling and >1 Gbps speeds.
+
+## WiFi 5 / WiFi 6 / WiFi 7
+
+* A stable **WLAN mesh with at least WiFi 5** for IoT devices which can't connect via LAN ports.
+  * Use multiple Access Points (APs) **from the same vendor** that are designed to work together as a mesh. 
+* Use **one SSID for both 2.4 GHz and 5 GHz** bands.
+* Use at least **WPA2 authentication**.
+* Use a Gigabit Ethernet **wired-back haul** between APs. 
+* [Mastering Home WiFi: A Guide to Predictive RF Planning](https://www.derekseaman.com/2024/03/mastering-home-wi-fi-a-guide-to-predictive-rf-planning.html)
+
+
+## DHCP and DNS
 
 Setting Static IP Address (Recommended)
 I would strongly recommend that HAOS be configured to use a static IPv4 address. You can do this by either a DHCP reservation in your router, or set a static IP in the Home Assistant user interface. I would leave IPv6 set to Automatic.
+
+ I suggest using DHCP for your APs, but recommending setting a DHCP reservation. This way you will always know the IP address of your APs. Click Next.
 
 In the left pane click on Settings -> System -> Network. Click on IPv4. 
 Change to Static and enter the details. Click Save.
 Change the address you are connecting to in your bowser and verify HA is using the new IP.
 
-Topology
-DHCP
-DNS
+## Topology - IPv6 mDNS
+
+* Ensure all of your **IoT devices** and all **smart hubs/controllers**, like Home Assistant (HA), are on the **same VLAN** (broadcast domain).
+  * Matter relies on IPv6 mDNS (multicast DNS) to advertise services.<br>If multicast is somehow broken on your network, you will likely have BIG random Matter headaches. 
+    * Ensure your network gear doesn’t have broken IPv6 multicast, IGMP and MLD support.
+  * Do **not isolate** with firewalls (**Keep it simple, stupid!**). 
+
+## Matter and Thread
+
+For a detailed guidances about Matter and Thread, check out [Derek Seaman's Tech Blog](https://www.derekseaman.com/):
+
+* [Part 1: Smart Home Matter and Thread Deep Dive](https://www.derekseaman.com/2023/10/part-1-smart-home-matter-and-thread-deep-dive.html)
+* [Part 2: Smart Home Matter and Thread Deep Dive](https://www.derekseaman.com/2023/10/part-2-smart-home-matter-and-thread-deep-dive.html)
+* [Part 3: Smart Home Matter and Thread Deep Dive](https://www.derekseaman.com/2023/10/part-3-smart-home-matter-and-thread-deep-dive.html)
+
 
 # Mini PC server
 
@@ -34,6 +79,14 @@ Here’s a quick rundown:
 
 * **Connectivity**: With multiple USB ports, HDMI outputs and GigaBit Ethernet, WiFi and Bluetooth, Mini PCs ensures you’re always connected.
 
+
+Notes:
+
+* A **Raspberry Pi 5** with a maximum of 8GB RAM, case, power supply and external SSD storage is **more expensive, but much less performant**.
+* I've **moved from a Raspberry Pi 4b** with 8 GB RAM and [external SSD boot](https://community.home-assistant.io/t/installing-home-assistant-on-a-rpi-4b-with-ssd-boot/230948) **for good reasons**.
+* **SD cards** in general are not reliable and they are just asking for trouble.<br>Use a SSD or NVMe drive! Your poor SD card WILL **die at some point**. 
+
+
 ## Bare metal
 
 If you are new to Home Assistant (HA), not super nerdy, and just want a super reliable and easy to use appliance, then don’t go the PROXMOX VE route.
@@ -49,11 +102,6 @@ If you are new to Home Assistant (HA), not super nerdy, and just want a super re
 ![image](https://github.com/user-attachments/assets/2c417a4e-228b-4fa1-9294-eaf50644f3ad)
 
 ![image](https://github.com/user-attachments/assets/39f59f45-423a-4e30-a88b-178bf21c4002)
-
-Notes:
-
-* A **Raspberry Pi 5** with a maximum of 8GB RAM, case, power supply and external SSD storage is **more expensive, but much less performant**.
-* I've **moved from a Raspberry Pi 4b** with 8 GB RAM and [external SSD boot](https://community.home-assistant.io/t/installing-home-assistant-on-a-rpi-4b-with-ssd-boot/230948) **for good reasons**.
 
 
 ## PROXMOX VE powerhouse
@@ -143,7 +191,7 @@ Notes:
 
 # Home Assistant
 
-For the most turnkey solution you want HAOS (Home Assistant OS) on [bare metal][#bare-metal] or as a [VM on PROXMOX VE](#proxmox-ve-powerhouse):
+For the most turnkey solution you want Home Assistant OS (HAOS) on [bare metal](#bare-metal) or as a [VM on PROXMOX VE](#proxmox-ve-powerhouse):
 
 * Easiest method
 * Full HA experience
