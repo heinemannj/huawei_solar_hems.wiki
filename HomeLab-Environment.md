@@ -143,10 +143,18 @@ Notes:
 
 # Home Assistant
 
-For more information about Home Assistant Backups and Restores, check out:
+For the most turnkey solution you want HAOS (Home Assistant OS) on [bare metal][#bare-metal] or as a [VM on PROXMOX VE](#proxmox-ve-powerhouse):
 
-[Derek Seaman's Ultimate Backup Guide](https://www.derekseaman.com/2023/06/home-assistant-the-ultimate-backup-guide.html)
-[Derek Seaman's Ultimate Restore Guide](https://www.derekseaman.com/2023/04/home-assistant-pt-3-restoring-your-configuration.html)
+* Easiest method
+* Full HA experience
+* OS is fully managed
+* Many pre-built install images
+
+For much more detailed guidance about Home Assistant (HA) Setup, Backups and Restores, check out [Derek Seaman's Tech Blog](https://www.derekseaman.com/):
+
+* [Getting Started Guide](https://www.derekseaman.com/2023/03/home-assistant-pt-1-getting-started-guide.html)
+* [Ultimate Backup Guide](https://www.derekseaman.com/2023/06/home-assistant-the-ultimate-backup-guide.html)
+* [Ultimate Restore Guide](https://www.derekseaman.com/2023/04/home-assistant-pt-3-restoring-your-configuration.html)
 
 Setting Static IP Address (Recommended)
 I would strongly recommend that HAOS be configured to use a static IPv4 address. You can do this by either a DHCP reservation in your router, or set a static IP in the Home Assistant user interface. I would leave IPv6 set to Automatic.
