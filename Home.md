@@ -5,8 +5,8 @@ Please note that the provided custom template sensors are based on a setup with 
 # Table of Contents
 
 - [Installation](Installation)
-  - [HomeLab Environment](HomeLab-Environment)
   - [Prerequisites](Installation#prerequisites)
+    - [Environment](Environment)
     - [Add-ons](Installation#add-ons)
       - [EMHASS](EMHASS-Add‐on)
     - [Integrations](Installation#integrations)
