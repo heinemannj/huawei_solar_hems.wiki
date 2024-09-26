@@ -17,8 +17,7 @@ Please note that the provided custom template sensors are based on a setup with 
       - Multiscrape
       - [Electricity Maps](Electricity-Maps-Integration)
       - RESTful
-      - [Electricity Maps](Electricity-Maps-Integration)
-    - [Season](Season-Integration)
+      - [Season](Season-Integration)
     - [Lovelace Cards](Installation#lovelace-cards)
     - [Custom Sensors](Installation#custom-sensors)
 
