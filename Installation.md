@@ -1,14 +1,8 @@
-# Environment
-
-* [Recommendations for a reliable HomeLab](HomeLab-Environment) including
-  * Network,
-  * Home Assistant (HA) hardware and
-  * HA setup.
-
 # Prerequisites
 
 **All** below listed
- 
+
+* [Environment](Environment),
 * [Add-ons](#add-ons),
 * [Integrations](#integrations),
 * [Lovelace Cards](#lovelace-cards) and
