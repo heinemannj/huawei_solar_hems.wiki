@@ -58,7 +58,7 @@ Note:
     * Ensure your network gear doesn’t have broken IPv6 multicast, IGMP and MLD support.
 * Do **not isolate** with firewalls (**Keep it simple, stupid!**). 
 
-## Matter and Thread
+### Matter and Thread
 
 For a detailed guidances about Matter and Thread, check out [Derek Seaman's Tech Blog](https://www.derekseaman.com/):
 
