@@ -11,13 +11,6 @@
 
 **must be installed** following the installation notes.
 
-## HACS
-
-[Home Assistant’s Community Store](https://hacs.xyz/) to be installed as recommended by the developers.
-
-* Follow [installation guide](https://www.home-assistant.io/blog/2024/08/21/hacs-the-best-way-to-share-community-made-projects/#how-to-install).
-* Support only by HACS developers.
-
 ## Environment
 
 [Recommendations for a reliable HomeLab](Environment) including
@@ -25,6 +18,13 @@
 * Network,
 * Home Assistant (HA) hardware and
 * HA setup.
+
+## HACS
+
+[Home Assistant’s Community Store](https://hacs.xyz/) to be installed as recommended by the developers.
+
+* Follow [installation guide](https://www.home-assistant.io/blog/2024/08/21/hacs-the-best-way-to-share-community-made-projects/#how-to-install).
+* Support only by HACS developers.
 
 ## Add-ons
 
