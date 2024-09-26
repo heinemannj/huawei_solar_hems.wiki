@@ -11,6 +11,14 @@ Please note that the provided custom template sensors are based on a setup with 
       - [EMHASS](EMHASS-Add‐on)
     - [Integrations](Installation#integrations)
       - [Huawei Solar](Huawei-Solar-Integration)
+      - [Solcast](Solcast-Integration)
+      - [EPEXSpot](EPEXSpot-Integration)
+      - [Sun2](Sun2-Integration)
+      - Multiscrape
+      - [Electricity Maps](Electricity-Maps-Integration)
+      - RESTful
+      - [Electricity Maps](Electricity-Maps-Integration)
+    - [Season](Season-Integration)
     - [Lovelace Cards](Installation#lovelace-cards)
     - [Custom Sensors](Installation#custom-sensors)
 
