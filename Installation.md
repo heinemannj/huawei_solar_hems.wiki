@@ -1,6 +1,6 @@
 # Environment
 
-* [Recommendations for setup a reliable HomeLab](#homelab-environment) including
+* [Recommendations for setup a reliable HomeLab](#HomeLab-Environment) including
   * Network,
   * Home Assistant (HA) hardware and
   * HA installation.
