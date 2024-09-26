@@ -2,6 +2,17 @@
 
 Please note that the provided custom template sensors are based on a setup with one inverter and two batteries. This is reflected throughout the [README](https://github.com/heinemannj/huawei_solar_hems/blob/main/README.md) and these Wiki Pages.
 
+# Table of Contents
+
+- [Installation](Installation)
+  - [Environment](HomeLab-Environment)
+  - [Prerequisites](Installation#prerequisites)
+    - [Add-ons](Installation#add-ons)
+      - [EMHASS](EMHASS-Add‐on)
+- [Installation](#installation)
+- [Inverter polling frequency](#inverter-polling-frequency)
+- [FAQ - Troubleshooting](#faq---troubleshooting)
+
 # Overview
 
 ![image](https://github.com/wlcrs/huawei_solar/assets/3251642/227ac480-57c8-4ce5-8438-0b672f43bffa)
