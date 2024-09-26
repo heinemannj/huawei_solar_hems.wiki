@@ -49,7 +49,7 @@ Accessible under:
 
 |Name|Installation|Configuration|Description|
 |:---|:---:|:---|:---|
-|<sup><sub><a name="i1">[Huawei Solar](https://github.com/wlcrs/huawei_solar)</a>|<sup>[Detailed overview](Huawei-Solar-Integration)<sub>HACS|<sup><sub>|<sup><sub>HA integration for Huawei Solar inverters via Modbus.|
+|<sup><sub><a name="i1">[Huawei Solar](https://github.com/wlcrs/huawei_solar)</a>|<sup><sub>HACS|<sup><sub>[Detailed overview](Huawei-Solar-Integration)|<sup><sub>HA integration for Huawei Solar inverters via Modbus.|
 |<sup><sub><a name="i2">[Solcast](https://github.com/BJReplay/ha-solcast-solar)</a>|<sup><sub>HACS|<sup><sub>|<sup><sub>HA Solcast PV Solar Forecast Integration.|
 |<sup><sub><a name="i3">[EPEXSpot](https://github.com/mampfes/ha_epex_spot)</a>|<sup><sub>HACS|<sup><sub>|<sup><sub>Add EPEXSpot data to HA.|
 |<sup><sub><a name="i4">[Sun2](https://github.com/pnbruckner/ha-sun2)</a>|<sup><sub>HACS|<sup><sub>|<sup><sub>HA Sun2 sensor.|
