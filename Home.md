@@ -20,6 +20,8 @@ Please note that the provided custom template sensors are based on a setup with 
       - [Season](Season-Integration)
     - [Lovelace Cards](Installation#lovelace-cards)
     - [Custom Sensors](Installation#custom-sensors)
+- [Overview](#overview)
+- [Flows, Definitions and Calculations](#flows-definitions-and-calculations)
 
 # Overview
 
