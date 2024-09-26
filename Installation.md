@@ -10,6 +10,14 @@
 
 **must be installed** following the installation notes.
 
+## Environment
+
+[Recommendations for a reliable HomeLab](Environment) including
+
+* Network,
+* Home Assistant (HA) hardware and
+* HA setup.
+
 ## Add-ons
 
 `Add-ons` to be installed via `HA` [Add-on store](https://www.home-assistant.io/addons/) as recommended by the developers.
@@ -124,3 +132,4 @@ Include above [package](https://www.home-assistant.io/docs/configuration/package
         solcast_solar: !include packages/solcast-solar-package.yaml
         sun2: !include packages/sun2-package.yaml
         tibber: !include packages/tibber-package.yaml
+
