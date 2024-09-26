@@ -5,16 +5,14 @@ Please note that the provided custom template sensors are based on a setup with 
 # Table of Contents
 
 - [Installation](Installation)
-  - [Environment](HomeLab-Environment)
+  - [HomeLab Environment](HomeLab-Environment)
   - [Prerequisites](Installation#prerequisites)
     - [Add-ons](Installation#add-ons)
       - [EMHASS](EMHASS-Add‐on)
     - [Integrations](Installation#integrations)
+      - [Huawei Solar](Huawei-Solar-Integration)
     - [Lovelace Cards](Installation#lovelace-cards)
     - [Custom Sensors](Installation#custom-sensors)
-- [Installation](#installation)
-- [Inverter polling frequency](#inverter-polling-frequency)
-- [FAQ - Troubleshooting](#faq---troubleshooting)
 
 # Overview
 
