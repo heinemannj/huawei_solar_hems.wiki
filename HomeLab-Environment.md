@@ -208,6 +208,10 @@ For the most turnkey solution you want Home Assistant OS (**HAOS**) on [bare met
   * **IPv4** (auto)
   * **IPv6** (auto)
 
+Note:
+
+The HA [network configuration](https://www.home-assistant.io/integrations/network/) integration provides network configuration for integrations such as [Zeroconf](https://www.home-assistant.io/integrations/zeroconf/).
+
 For much more detailed guidance about **Setup, Backups and Restores**, check out [Derek Seaman's Tech Blog](https://www.derekseaman.com/):
 
 * [Getting Started Guide](https://www.derekseaman.com/2023/03/home-assistant-pt-1-getting-started-guide.html)
