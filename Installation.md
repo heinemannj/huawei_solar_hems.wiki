@@ -3,12 +3,20 @@
 **All** below listed
 
 * [Environment](Environment),
+* [HACS](#hacs),
 * [Add-ons](#add-ons),
 * [Integrations](#integrations),
 * [Lovelace Cards](#lovelace-cards) and
 * [Custom Sensors](#custom-sensors)
 
 **must be installed** following the installation notes.
+
+## HACS
+
+[Home Assistant’s Community Store](https://hacs.xyz/) to be installed as recommended by the developers.
+
+* [How to install](https://www.home-assistant.io/blog/2024/08/21/hacs-the-best-way-to-share-community-made-projects/#how-to-install)
+* Support only by HACS developers.
 
 ## Environment
 
