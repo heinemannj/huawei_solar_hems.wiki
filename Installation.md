@@ -3,7 +3,7 @@
 * [Recommendations for setup a reliable HomeLab](HomeLab-Environment) including
   * Network,
   * Home Assistant (HA) hardware and
-  * HA installation.
+  * HA setup.
 
 # Prerequisites
 
