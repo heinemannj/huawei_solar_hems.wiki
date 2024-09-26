@@ -4,33 +4,35 @@ For a home environment a strong proposal is **KISS** (**Keep it simple, stupid!*
 
 # Network
 
-If your server is plugged into the network it should grab a DHCP address and populate the other information. I strongly recommend either using a static IP, or create a DHCP reservation for this server. You don’t want the IP to change on you. 
+**Any device** connected to the network shall receive a **static DHCP address** and **inherit all other network and DNS settings** from the DHCP server fully **automatically**.
 
-Consider rebooting the following devices in order:
+Consider **rebooting** the following devices **in order**:
 
-ISP router/firewall
-Wi-Fi access point(s) or router
-Ethernet switch(es)
-Thread Border Routers (e.g., Apple TVs, HomePods)
-Smart Home Controllers (e.g., Home Assistant, Hubitat, SmartThings, etc.)
+* ISP router/firewall
+* Ethernet switch(es)
+* WiFi access point(s) or router
+* Thread Border Routers (e.g., Apple TVs, HomePods)
+* Smart Home Controllers (e.g., Home Assistant, Hubitat, SmartThings, etc.)
 
 
 ## DHCP and DNS
 
-Setting Static IP Address (Recommended)
-I would strongly recommend that HAOS be configured to use a static IPv4 address. You can do this by either a DHCP reservation in your router, or set a static IP in the Home Assistant user interface. I would leave IPv6 set to Automatic.
+* Use static IP addresses by the usage of **static DHCP** for both:
+  * **IPv4** (auto)
+  * **IPv6** (auto)
+* Use **DNS names** (**FQDNs**) instead of IP addresses in any config element if possible.
 
- I suggest using DHCP for your APs, but recommending setting a DHCP reservation. This way you will always know the IP address of your APs. Click Next.
+**Highly recommended**:
 
-In the left pane click on Settings -> System -> Network. Click on IPv4. 
-Change to Static and enter the details. Click Save.
-Change the address you are connecting to in your bowser and verify HA is using the new IP.
+* **Static DHCP (DHCP Reservation)** is where you can specify the MAC address of any system in DHCP server so that the device (e.g. APs, Swiches, Servers, Printers, Clients, IoT, ...) with stated MAC address will always get the same configured IP address from DHCP server because MAC address is bound with IP Address in DHCP server.
+* The usage of **DNS names maintained by** the **DHCP server** will also simplify your life.
+<br>This way you will always know any used IP address including their host names with **no need for manual documentation**.
 
 
 ## LAN
 
 * A **cable** based network (with at least **CAT5e**) and with at least **1 Gbps ethernet switches**,
-* for all devices on which LAN ports are reachable.
+* **for all devices** on which LAN ports are **reachable**.
 
 Note:
 
@@ -200,15 +202,16 @@ For the most turnkey solution you want Home Assistant OS (**HAOS**) on [bare met
 * OS is **fully managed**
 * Many **pre-built** install images
 
+**Highly recommended**:
+
+* Use static IP addresses by the usage of **static DHCP** for both:
+  * **IPv4** (auto)
+  * **IPv6** (auto)
+
 For much more detailed guidance about **Setup, Backups and Restores**, check out [Derek Seaman's Tech Blog](https://www.derekseaman.com/):
 
 * [Getting Started Guide](https://www.derekseaman.com/2023/03/home-assistant-pt-1-getting-started-guide.html)
 * [Ultimate Backup Guide](https://www.derekseaman.com/2023/06/home-assistant-the-ultimate-backup-guide.html)
 * [Ultimate Restore Guide](https://www.derekseaman.com/2023/04/home-assistant-pt-3-restoring-your-configuration.html)
 
-Setting Static IP Address (Recommended)
-I would strongly recommend that HAOS be configured to use a static IPv4 address. You can do this by either a DHCP reservation in your router, or set a static IP in the Home Assistant user interface. I would leave IPv6 set to Automatic.
 
-In the left pane click on Settings -> System -> Network. Click on IPv4. 
-Change to Static and enter the details. Click Save.
-Change the address you are connecting to in your bowser and verify HA is using the new IP.
