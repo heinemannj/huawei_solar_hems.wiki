@@ -7,6 +7,7 @@ Please note that the provided custom template sensors are based on a setup with 
 - [Installation](Installation)
   - [Prerequisites](Installation#prerequisites)
     - [Environment](Environment)
+    - [HACS](Installation#hacs)
     - [Add-ons](Installation#add-ons)
       - [EMHASS](EMHASS-Add‐on)
     - [Integrations](Installation#integrations)
