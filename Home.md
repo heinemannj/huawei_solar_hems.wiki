@@ -12,6 +12,7 @@ The provided custom template sensors are based on a **Huawei Solar setup with on
 
 - [Home](Home)
   - [Welcome](#welcome-to-the-huawei-solar-hems-wiki)
+  - [Table of Contents](#table-of-contents)
   - [Overview of used Sensors](#overview-of-used-sensors)
   - [Flows, Definitions and Calculations](#flows-definitions-and-calculations)
 - [Installation](Installation)
