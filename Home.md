@@ -2,7 +2,7 @@
 
 For installation follow all [prerequisites and installation guides](Installation) stricly!
 
-* Step by step.
+* **Step by step**.
 
 Notes:
 
@@ -19,6 +19,7 @@ The provided custom template sensors are based on a **Huawei Solar setup with on
   - [General](Installation)
   - [Prerequisites](Installation#prerequisites)
     - [Environment](Environment)
+    - [Advanced configuration](Installation#advanced-configuration)
     - [HACS](Installation#hacs)
     - [Add-ons](Installation#add-ons)
       - [EMHASS](EMHASS-Add‐on)
@@ -115,3 +116,7 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>32087|<sub>Inverter_Internal_Temperature|<sub>°C||
 ||<sub>Inverter_Efficiency_Daily|<sub>%||
 ||<sub>Inverter_Efficiency_Average|<sub>%||
+
+# Supporting staff
+
+* [PVGIS](PVGIS)
