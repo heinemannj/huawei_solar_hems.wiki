@@ -1,10 +1,17 @@
 # Welcome to the "Huawei Solar HEMS" Wiki!
 
-Please note that the provided custom template sensors are based on a setup with one inverter and two batteries. This is reflected throughout the [README](https://github.com/heinemannj/huawei_solar_hems/blob/main/README.md) and these Wiki Pages.
+For installation follow all [prerequisites and installation guides](Installation) stricly!
+
+* Step by step.
+
+Notes:
+
+The provided custom template sensors are based on a **Huawei Solar setup with one inverter and two batteries**. This is reflected throughout the [README](https://github.com/heinemannj/huawei_solar_hems/blob/main/README.md) and these Wiki Pages.
 
 # Table of Contents
 
 - [Installation](Installation)
+  - [General](Installation)
   - [Prerequisites](Installation#prerequisites)
     - [Environment](Environment)
     - [HACS](Installation#hacs)
@@ -21,10 +28,10 @@ Please note that the provided custom template sensors are based on a setup with 
       - [Season](Season-Integration)
     - [Lovelace Cards](Installation#lovelace-cards)
     - [Custom Sensors](Installation#custom-sensors)
-- [Overview](#overview)
+- [Overview of used Sensors](#overview)
 - [Flows, Definitions and Calculations](#flows-definitions-and-calculations)
 
-# Overview
+# Overview of used Sensors
 
 ![image](https://github.com/wlcrs/huawei_solar/assets/3251642/227ac480-57c8-4ce5-8438-0b672f43bffa)
 
