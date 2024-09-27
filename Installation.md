@@ -3,8 +3,8 @@
 Follow below **prerequisites** and **installation** guides stricly!
 
 * **Step by step**.
-  * There are several dependencies between EMHASS and deployed sensors.
-  * Control Home Assistant (HA) System and Integrations Logs regulary.
+  * There are several **dependencies between EMHASS and deployed sensors**.
+  * **Control** Home Assistant (HA) System and Integrations **Logs regulary**.
 
 # Prerequisites
 
