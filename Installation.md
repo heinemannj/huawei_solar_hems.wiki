@@ -1,3 +1,11 @@
+# General
+
+Follow below **prerequisites** and **installation** guides stricly!
+
+* **Step by step**.
+  * There are several dependencies between EMHASS and deployed sensors.
+  * Control HA system and Integrations log regulary.
+
 # Prerequisites
 
 **All** below listed
