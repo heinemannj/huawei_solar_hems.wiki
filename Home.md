@@ -10,6 +10,10 @@ The provided custom template sensors are based on a **Huawei Solar setup with on
 
 # Table of Contents
 
+- [Home](Home)
+  - [Welcome](#welcome-to-the-huawei-solar-hems-wiki)
+  - [Overview of used Sensors](#overview)
+  - [Flows, Definitions and Calculations](#flows-definitions-and-calculations)
 - [Installation](Installation)
   - [General](Installation)
   - [Prerequisites](Installation#prerequisites)
@@ -28,8 +32,6 @@ The provided custom template sensors are based on a **Huawei Solar setup with on
       - [Season](Season-Integration)
     - [Lovelace Cards](Installation#lovelace-cards)
     - [Custom Sensors](Installation#custom-sensors)
-- [Overview of used Sensors](#overview)
-- [Flows, Definitions and Calculations](#flows-definitions-and-calculations)
 
 # Overview of used Sensors
 
