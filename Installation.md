@@ -11,6 +11,7 @@ Follow below **prerequisites** and **installation** guides stricly!
 **All** below listed
 
 * [Environment](Environment),
+* [Advanced configuration](#advanced-configuration),
 * [HACS](#hacs),
 * [Add-ons](#add-ons),
 * [Integrations](#integrations),
@@ -26,6 +27,19 @@ Follow below **prerequisites** and **installation** guides stricly!
 * Network,
 * Home Assistant (HA) hardware and
 * HA setup.
+
+## Advanced configuration
+
+While you can configure most of HA from the HA user interface, for [Huawei Solar HEMS](https://github.com/heinemannj/huawei_solar_hems) you **need to edit HA** [configuration.yaml](https://www.home-assistant.io/docs/configuration/) **file** and potentially provided templates.
+
+Follow HA [documentation](https://www.home-assistant.io/docs/) strictly, especially:
+
+* [Editing configuration.yaml](https://www.home-assistant.io/docs/configuration/#editing-configurationyaml)
+* [To set up access to the files and prepare an editor](https://www.home-assistant.io/docs/configuration/#to-set-up-access-to-the-files-and-prepare-an-editor)
+* [To find the configuration directory](https://www.home-assistant.io/docs/configuration/#to-find-the-configuration-directory)
+* [Validating the configuration](https://www.home-assistant.io/docs/configuration/#validating-the-configuration)
+* [Reloading the configuration to apply changes](https://www.home-assistant.io/docs/configuration/#reloading-the-configuration-to-apply-changes)
+* [Troubleshooting the configuration](https://www.home-assistant.io/docs/configuration/#troubleshooting-the-configuration)
 
 ## HACS
 
