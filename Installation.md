@@ -132,7 +132,7 @@ At the moment there is no possibility to publish
 * YAML [dashboards](https://www.home-assistant.io/dashboards/dashboards/#using-yaml-for-the-overview-dashboard) and
 * the contents of the WWW folder.
 
-You have to deploy manually until all types of required code can be published via [HACS](https://www.hacs.xyz/docs/publish/) or [Blueprint](https://www.home-assistant.io/docs/blueprint):
+You have to deploy manually until all types of required code can be published via [HACS](https://www.hacs.xyz/docs/publish/) or [Blueprint](https://www.home-assistant.io/docs/blueprint) ([Vision](https://github.com/home-assistant/architecture/discussions/1027#discussioncomment-10693934)):
 
 1. Ensure that a fresh HA backup is available.
 2. Download project [code](https://github.com/heinemannj/huawei_solar_hems/archive/refs/heads/main.zip) or [release](https://github.com/heinemannj/huawei_solar_hems/archive/refs/heads/main.zip).
