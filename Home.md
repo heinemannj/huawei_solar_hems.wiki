@@ -31,6 +31,7 @@ The provided custom template sensors are based on a **Huawei Solar setup with on
         - [PROXMOX VE powerhouse](Environment#proxmox-ve-powerhouse)
       - [Home Assistant OS](Environment#home-assistant-os)
     - [Advanced configuration](Installation#advanced-configuration)
+      - [Access to files](https://www.home-assistant.io/common-tasks/os/#configuring-access-to-files)
       - [Editing configuration.yaml](https://www.home-assistant.io/docs/configuration/#editing-configurationyaml)
       - [Validating the configuration](https://www.home-assistant.io/docs/configuration/#validating-the-configuration)
       - [Reloading the configuration to apply changes](https://www.home-assistant.io/docs/configuration/#reloading-the-configuration-to-apply-changes)
