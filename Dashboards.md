@@ -36,3 +36,26 @@ Upload [picture-elements](https://www.home-assistant.io/dashboards/picture-eleme
 [HA www image folder](https://www.home-assistant.io/integrations/http#hosting-files) `/config/www/images/huawei-solar` and ensure that the image size will not change.
 
 ![image](https://github.com/wlcrs/huawei_solar/assets/3251642/dd4f6e5a-c29e-4c1d-9d86-381c06865553)
+
+# Colors for Entities within Dashboard Cards ##########
+
+    Solar Forecast        :  Grey
+
+    Batteries             : '#f06292'
+    Batteries Capacity    : '#f06292'
+
+    Batteries-In          : '#f06292'
+    Batteries-Out         : '#4db6ac'
+
+    Solar                 : '#ff9800'
+
+    Inverter Active Power : Yellow
+
+    Grid                  : '#488fc2'
+    Grid In               : '#488fc2'
+    Grid Out              : '#a280db'
+
+    House / Load          :  MediumAquaMarine
+    Non Fossil            : '#0f9d58'
+    Individual One        : '#d0cc5b'
+    Individual Two        : '#964cb5'
