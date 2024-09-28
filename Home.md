@@ -1,6 +1,6 @@
 # Welcome to the "Huawei Solar HEMS" Wiki!
 
-For installation follow all [prerequisites and installation guides](Installation) stricly!
+For installation follow all [prerequisites and installation guides](Installation) strictly!
 
 * **Step by step**.
 
