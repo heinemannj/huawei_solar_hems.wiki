@@ -26,7 +26,7 @@ Follow below **prerequisites** and **installation** guides stricly!
 
 * Network,
 * Home Assistant (HA) hardware and
-* HA setup.
+* HAOS setup.
 
 ## Advanced configuration
 
