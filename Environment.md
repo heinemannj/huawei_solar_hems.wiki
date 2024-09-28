@@ -94,7 +94,7 @@ Notes:
 ## Bare metal
 
 If you are new to Home Assistant (HA), not super nerdy, and just want a super reliable and easy to use appliance, then don’t go the PROXMOX VE route.
-<br>Just grab a cheap [mini/ultra-mini PC](https://www.derekseaman.com/2023/04/hands-on-beelink-mini-pcs-for-proxmox-home-assistant-and-plex.html) and run Home Assistant OS (HAOS) on it [bare metal](https://www.home-assistant.io/installation) and be done with it.
+<br>Just grab a cheap [mini/ultra-mini PC](https://www.derekseaman.com/2023/04/hands-on-beelink-mini-pcs-for-proxmox-home-assistant-and-plex.html) and run Home Assistant OS (HAOS) on it [bare metal](https://www.home-assistant.io/installation/generic-x86-64) and be done with it.
 
 |Model|Specification|DDR4|SSD|Price<br><sup>09/2024|
 | --- | --- | --- | --- | --- |
@@ -193,7 +193,7 @@ Notes:
 |[Beelink SER5 MAX Mini PC](https://www.bee-link.com/en-de/collections/mini-pc/products/beelink-ser5-max-5800h)|AMD Ryzen 7 5800H<br><sup>8C/16T up tp 4.4 GHz|16GB|500GB|320€|
 |[Beelink SER5 MAX Mini PC](https://www.bee-link.com/en-de/collections/mini-pc/products/beelink-ser5-max-5800h)|AMD Ryzen 7 5800H<br><sup>8C/16T up to 4,4 GHz|32GB|1TB|400€|
 
-# Home Assistant
+# Home Assistant OS
 
 For the most turnkey solution you want Home Assistant OS (**HAOS**) on [bare metal](#bare-metal) **or** as a [VM on PROXMOX VE](#proxmox-ve-powerhouse):
 
