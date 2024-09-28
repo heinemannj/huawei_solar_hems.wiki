@@ -17,6 +17,7 @@ Follow below **prerequisites** and **installation** guides strictly!
 * [Integrations](#integrations),
 * [Lovelace Cards](#lovelace-cards) and
 * [Custom Sensors](#custom-sensors)
+* [Dashboards](#dashboards)
 
 **must be installed** following the installation notes.
 
@@ -185,3 +186,84 @@ A couple of adaptations are required to archieve an reliable reporting and monit
 ```
 
 2. Restart HA.
+
+
+### Dashboards
+
+Copy the following folder
+
+- **YAML packages** `<config>/packages`
+
+to your HA `<config>` folder and modify your `<config>/configuration.yaml`:
+
+```
+homeassistant:
+  customize_glob: !include customize_glob.yaml
+  customize: !include customize.yaml
+  packages:
+    huawei_solar_yield: !include packages/huawei-solar-yield-package.yaml
+    huawei_solar_battery_card: !include packages/huawei-solar-battery-card-package.yaml
+    huawei_solar_battery_correction: !include packages/huawei-solar-battery-correction-package.yaml
+    huawei_solar_diagnostic: !include packages/huawei-solar-diagnostic-package.yaml
+    huawei_solar_power_flow_card: !include packages/huawei-solar-power-flow-card-package.yaml
+    huawei_solar_energy_flow_card: !include packages/huawei-solar-energy-flow-card-package.yaml
+    solcast_solar: !include packages/solcast-solar-package.yaml
+```
+
+Copy the following folders
+
+- **YAML dashboards** `<config>/dashboards`<br>
+- **Jinja templates used in cards and template sensors** `<config>/custom_templates`<br>
+- **Card-Mod theme** (css styles) `<config>/themes/dashboards.yaml`<br>
+- **Card background images** `<config>/www/images`<br>
+
+to your HA `<config>` folder and modify your `<config>/configuration.yaml` and `<config>/ui-lovelace.yaml`.
+
+`<config>/configuration.yaml`
+
+```
+automation: !include automations.yaml
+group: !include groups.yaml
+lovelace: !include ui-lovelace.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+frontend:
+  themes: !include_dir_merge_named themes
+```
+
+`<config>/ui-lovelace.yaml`
+
+```
+# UI managed dashboards
+#
+mode: storage
+```
+
+```
+# Additional YAML dashboards
+#
+dashboards:
+  100-rooms-yaml:
+    mode: yaml
+    title: 100_Rooms
+    icon: mdi:home
+    show_in_sidebar: true
+    filename: dashboards/100-rooms/index.yaml
+```
+
+![image](https://github.com/heinemannj/home-assistant-config/blob/master/assets/100-tablet-home.png)
+
+```
+  420-pv-yaml:
+    mode: yaml
+    title: 420_PV
+    icon: mdi:solar-power-variant
+    show_in_sidebar: true
+    filename: dashboards/420-pv/index.yaml
+```
+
+![image](https://github.com/heinemannj/home-assistant-config/blob/master/assets/421-pv.png)
+
+![image](https://github.com/heinemannj/home-assistant-config/blob/master/assets/422-pv.png)
+
+![image](https://github.com/heinemannj/home-assistant-config/blob/master/assets/423-pv.png)
