@@ -124,7 +124,27 @@ Accessible under:
 Potentially a couple of Custom Cards are missing in above listing.
 Please crosscheck and report in [Huawei Solar Dashboard Discussion](https://github.com/wlcrs/huawei_solar/discussions/355).
 
-## Custom Sensors
+## Huawei Solar HEMS
+
+At the moment there is no possibility to publish
+
+* YAML [packages](https://www.home-assistant.io/docs/configuration/packages/),
+* YAML [dashboards](https://www.home-assistant.io/dashboards/dashboards/#using-yaml-for-the-overview-dashboard) and
+* the contents of the WWW folder.
+
+You have to deploy manually until all types of required code can be published via [HACS](https://www.hacs.xyz/docs/publish/) or [Blueprint](https://www.home-assistant.io/docs/blueprint):
+
+1. Ensure that a fresh HA backup is available.
+2. Download project [code](https://github.com/heinemannj/huawei_solar_hems/archive/refs/heads/main.zip) or [release](https://github.com/heinemannj/huawei_solar_hems/archive/refs/heads/main.zip).
+3. Unzip the downloaded archive.
+4. Upload `<config>/ui-lovelace.yaml` to your HA `<config>` folder.
+5. Upload `<config>/custom_templates` to your HA `<config>` folder.
+6. Upload `<config>/dashboards` to your HA `<config>` folder.
+7. Upload `<config>/packages` to your HA `<config>` folder.
+8. Upload `<config>/themes` to your HA `<config>` folder.
+9. Upload `<config>/www` to your HA `<config>` folder.
+
+### Custom Sensors
 
 `Huawei Solar` integration only exposes the information and functions made available by Huawei Solar inverters firmware, directly via one of its Modbus interfaces in Home Assistant.
 
@@ -146,8 +166,9 @@ A couple of adaptations are required to archieve an reliable reporting and monit
 |<sup><sub>[Sun2](#i4)|<sup><sub><a name="s1">xxx</a>|<sup><sub>packages |<sup><sub>[sun2-package.yaml](xxx)||<sup><sub>xxx|
 |<sup><sub>N/A|<sup><sub><a name="s1">xxx</a>|<sup><sub>packages |<sup><sub>[tibber-package.yaml](xxx)||<sup><sub>xxx|
 
-Include above [package](https://www.home-assistant.io/docs/configuration/packages/) files into [configuration.yaml](https://www.home-assistant.io/docs/configuration/):
+1. Modify your [configuration.yaml](https://www.home-assistant.io/docs/configuration/) by including above [package](https://www.home-assistant.io/docs/configuration/packages/) files:
 
+```
     homeassistant:
       packages:
         emhass: !include packages/emhass-package.yaml
@@ -161,4 +182,6 @@ Include above [package](https://www.home-assistant.io/docs/configuration/package
         solcast_solar: !include packages/solcast-solar-package.yaml
         sun2: !include packages/sun2-package.yaml
         tibber: !include packages/tibber-package.yaml
+```
 
+2. Restart HA.
