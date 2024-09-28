@@ -79,7 +79,8 @@ The provided custom template sensors are based on a **Huawei Solar setup with on
         - [Prerequisites](Season-Integration#prerequisites)
         - [Installation](Season-Integration#installation)
     - [Lovelace Cards](Installation#lovelace-cards)
-    - [Custom Sensors](Installation#custom-sensors)
+    - [Huawei Solar HEMS](Installation#huawei-solar-hems)
+      - [Custom Sensors](Installation#custom-sensors)
 
 # Overview of used Sensors
 
