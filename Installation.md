@@ -1,6 +1,6 @@
 # General
 
-Follow below **prerequisites** and **installation** guides stricly!
+Follow below **prerequisites** and **installation** guides strictly!
 
 * **Step by step**.
   * There are several **dependencies between EMHASS and deployed sensors**.
