@@ -192,25 +192,22 @@ A couple of adaptations are required to archieve an reliable reporting and monit
 
 ### Dashboards
 
-Copy the following folder
+1. Modify your [configuration.yaml](https://www.home-assistant.io/docs/configuration/) by including:
 
-- **YAML packages** `<config>/packages`
-
-to your HA `<config>` folder and modify your `<config>/configuration.yaml`:
+* [customize](https://www.home-assistant.io/integrations/homeassistant/#manual-customization)
+* [customize_glob](https://www.home-assistant.io/integrations/homeassistant/#manual-customization)
 
 ```
 homeassistant:
-  customize_glob: !include customize_glob.yaml
   customize: !include customize.yaml
+  customize_glob: !include customize_glob.yaml
   packages:
-    huawei_solar_yield: !include packages/huawei-solar-yield-package.yaml
-    huawei_solar_battery_card: !include packages/huawei-solar-battery-card-package.yaml
-    huawei_solar_battery_correction: !include packages/huawei-solar-battery-correction-package.yaml
-    huawei_solar_diagnostic: !include packages/huawei-solar-diagnostic-package.yaml
-    huawei_solar_power_flow_card: !include packages/huawei-solar-power-flow-card-package.yaml
-    huawei_solar_energy_flow_card: !include packages/huawei-solar-energy-flow-card-package.yaml
-    solcast_solar: !include packages/solcast-solar-package.yaml
+    ...
 ```
+
+2. Modify your [configuration.yaml](https://www.home-assistant.io/docs/configuration/) by including:
+
+* [lovelace](https://www.home-assistant.io/dashboards/dashboards/#using-yaml-for-the-overview-dashboard)
 
 Copy the following folders
 
