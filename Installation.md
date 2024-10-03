@@ -199,6 +199,7 @@ A couple of adaptations are required to archieve an reliable reporting and monit
 6. Modify your [configuration.yaml](https://www.home-assistant.io/docs/configuration/) by including:
 
 * [lovelace](https://www.home-assistant.io/dashboards/dashboards/#using-yaml-for-the-overview-dashboard)
+* [frontend](https://www.home-assistant.io/integrations/frontend/)
 * [customize](https://www.home-assistant.io/integrations/homeassistant/#manual-customization)
 * [customize_glob](https://www.home-assistant.io/integrations/homeassistant/#manual-customization)
 
@@ -209,48 +210,6 @@ frontend:
 homeassistant:
   customize: !include customize.yaml
   customize_glob: !include customize_glob.yaml
-  packages:
-    ...
 ```
 
 7. Restart HA.
-
-
-
-`<config>/ui-lovelace.yaml`
-
-```
-
-# UI managed dashboards
-#
-mode: storage
-```
-
-```
-# Additional YAML dashboards
-#
-dashboards:
-  100-rooms-yaml:
-    mode: yaml
-    title: 100_Rooms
-    icon: mdi:home
-    show_in_sidebar: true
-    filename: dashboards/100-rooms/index.yaml
-```
-
-![image](https://github.com/heinemannj/home-assistant-config/blob/master/assets/100-tablet-home.png)
-
-```
-  420-pv-yaml:
-    mode: yaml
-    title: 420_PV
-    icon: mdi:solar-power-variant
-    show_in_sidebar: true
-    filename: dashboards/420-pv/index.yaml
-```
-
-![image](https://github.com/heinemannj/home-assistant-config/blob/master/assets/421-pv.png)
-
-![image](https://github.com/heinemannj/home-assistant-config/blob/master/assets/422-pv.png)
-
-![image](https://github.com/heinemannj/home-assistant-config/blob/master/assets/423-pv.png)
