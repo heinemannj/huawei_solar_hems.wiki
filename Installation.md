@@ -139,11 +139,13 @@ You have to deploy manually until all types of required code can be published vi
 2. Download project [code](https://github.com/heinemannj/huawei_solar_hems/archive/refs/heads/main.zip) or [release](https://github.com/heinemannj/huawei_solar_hems/archive/refs/heads/main.zip).
 3. Unzip the downloaded archive.
 4. Upload `<config>/ui-lovelace.yaml` to your HA `<config>` folder.
-5. Upload `<config>/custom_templates` to your HA `<config>` folder.
-6. Upload `<config>/dashboards` to your HA `<config>` folder.
-7. Upload `<config>/packages` to your HA `<config>` folder.
-8. Upload `<config>/themes` to your HA `<config>` folder.
-9. Upload `<config>/www` to your HA `<config>` folder.
+5. Upload `<config>/customize_glob.yaml` to your HA `<config>` folder.
+6. Upload `<config>/customize.yaml` to your HA `<config>` folder.
+7. Upload `<config>/custom_templates` to your HA `<config>` folder.
+8. Upload `<config>/dashboards` to your HA `<config>` folder.
+9. Upload `<config>/packages` to your HA `<config>` folder.
+10. Upload `<config>/themes` to your HA `<config>` folder.
+11. Upload `<config>/www` to your HA `<config>` folder.
 
 ### Custom Sensors
 
@@ -155,17 +157,17 @@ A couple of adaptations are required to archieve an reliable reporting and monit
 
 |Integration|Custom sensors|Subfolder|Package name|Configuration|Description|
 |:---|:---|:---:|:---|:---|:---|
-|<sup><sub>[EMHASS](#a1)|<sup><sub><a name="s1">xxx</a>|<sup><sub>packages |<sup><sub>[emhass-package.yaml](xxx)||<sup><sub>xxx|
-|<sup><sub>[EPEXSpot](#i3)|<sup><sub><a name="s1">xxx</a>|<sup><sub>packages |<sup><sub>[epexspot-package.yaml](xxx)||<sup><sub>xxx|
-|<sup><sub>[Huawei Solar](#i1)|<sup><sub><a name="s1">Solar Yield</a>|<sup><sub>packages |<sup><sub>[huawei-solar-yield-package.yaml](https://github.com/heinemannj/home-assistant-config/blob/master/packages/huawei-solar-yield-package.yaml)||<sup><sub>[Yield of solar panels](https://github.com/wlcrs/huawei_solar/wiki/Daily-Solar-Yield) and required corrections for efficiency losses or overproduction by the inverter.|
-|<sup><sub>[Huawei Solar](#i1)|<sup><sub><a name="s2">Battery Status</a>|<sup><sub>packages |<sup><sub>[huawei-solar-battery-card-package.yaml](https://github.com/heinemannj/home-assistant-config/blob/master/packages/huawei-solar-battery-card-package.yaml)||
-|<sup><sub>[Huawei Solar](#i1)|<sup><sub><a name="s3">Battery Corrections</a>|<sup><sub>packages |<sup><sub>[huawei-solar-battery-correction-package.yaml](https://github.com/heinemannj/home-assistant-config/blob/master/packages/huawei-solar-battery-correction-package.yaml)||
-|<sup><sub>[Huawei Solar](#i1)|<sup><sub><a name="s4">Diagnostics</a>|<sup><sub>packages |<sup><sub>[huawei-solar-diagnostic-package.yaml](https://github.com/heinemannj/home-assistant-config/blob/master/packages/huawei-solar-diagnostic-package.yaml)||
-|<sup><sub>[Huawei Solar](#i1)|<sup><sub><a name="s5">Power Flows</a>|<sup><sub>packages |<sup><sub>[huawei-solar-power-flow-card-package.yaml](https://github.com/heinemannj/home-assistant-config/blob/master/packages/huawei-solar-power-flow-card-package.yaml)||
-|<sup><sub>[Huawei Solar](#i1)|<sup><sub><a name="s6">Energy Flows</a>|<sup><sub>packages |<sup><sub>[huawei-solar-energy-flow-card-package.yaml](https://github.com/heinemannj/home-assistant-config/blob/master/packages/huawei-solar-energy-flow-card-package.yaml)||
-|<sup><sub>[Solcast Solar](#i2)|<sup><sub><a name="s7">Remaining Solar Forecast</a>|<sup><sub>packages |<sup><sub>[solcast-solar-package.yaml](https://github.com/heinemannj/home-assistant-config/blob/master/packages/solcast-solar-package.yaml)||<sup><sub>Improvements to archive the most accurate [remaining solar forecast actually (this minute)](https://community.home-assistant.io/t/solcast-global-solar-power-forecast-integration/334681/173)|
-|<sup><sub>[Sun2](#i4)|<sup><sub><a name="s1">xxx</a>|<sup><sub>packages |<sup><sub>[sun2-package.yaml](xxx)||<sup><sub>xxx|
-|<sup><sub>N/A|<sup><sub><a name="s1">xxx</a>|<sup><sub>packages |<sup><sub>[tibber-package.yaml](xxx)||<sup><sub>xxx|
+|<sup><sub>[EMHASS](#a1)|<sup><sub><a name="s1">xxx</a>|<sup><sub>packages |<sup><sub>[emhass-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/emhass-package.yaml)||<sup><sub>xxx|
+|<sup><sub>[EPEXSpot](#i3)|<sup><sub><a name="s1">xxx</a>|<sup><sub>packages |<sup><sub>[epexspot-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/epexspot-package.yaml)||<sup><sub>xxx|
+|<sup><sub>[Huawei Solar](#i1)|<sup><sub><a name="s1">Solar Yield</a>|<sup><sub>packages |<sup><sub>[huawei-solar-yield-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/huawei-solar-yield-package.yaml)||<sup><sub>[Yield of solar panels](https://github.com/wlcrs/huawei_solar/wiki/Daily-Solar-Yield) and required corrections for efficiency losses or overproduction by the inverter.|
+|<sup><sub>[Huawei Solar](#i1)|<sup><sub><a name="s2">Battery Status</a>|<sup><sub>packages |<sup><sub>[huawei-solar-battery-card-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/huawei-solar-battery-card-package.yaml)||
+|<sup><sub>[Huawei Solar](#i1)|<sup><sub><a name="s3">Battery Corrections</a>|<sup><sub>packages |<sup><sub>[huawei-solar-battery-correction-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/huawei-solar-battery-correction-package.yaml)||
+|<sup><sub>[Huawei Solar](#i1)|<sup><sub><a name="s4">Diagnostics</a>|<sup><sub>packages |<sup><sub>[huawei-solar-diagnostic-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/huawei-solar-diagnostic-package.yaml)||
+|<sup><sub>[Huawei Solar](#i1)|<sup><sub><a name="s5">Power Flows</a>|<sup><sub>packages |<sup><sub>[huawei-solar-power-flow-card-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/huawei-solar-power-flow-card-package.yaml)||
+|<sup><sub>[Huawei Solar](#i1)|<sup><sub><a name="s6">Energy Flows</a>|<sup><sub>packages |<sup><sub>[huawei-solar-energy-flow-card-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/huawei-solar-energy-flow-card-package.yaml)||
+|<sup><sub>[Solcast Solar](#i2)|<sup><sub><a name="s7">Remaining Solar Forecast</a>|<sup><sub>packages |<sup><sub>[solcast-solar-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/solcast-solar-package.yaml)||<sup><sub>Improvements to archive the most accurate [remaining solar forecast actually (this minute)](https://community.home-assistant.io/t/solcast-global-solar-power-forecast-integration/334681/173)|
+|<sup><sub>[Sun2](#i4)|<sup><sub><a name="s1">xxx</a>|<sup><sub>packages |<sup><sub>[sun2-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/sun2-package.yaml)||<sup><sub>xxx|
+|<sup><sub>N/A|<sup><sub><a name="s1">xxx</a>|<sup><sub>packages |<sup><sub>[tibber-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/tibber-package.yaml)||<sup><sub>xxx|
 
 1. Modify your [configuration.yaml](https://www.home-assistant.io/docs/configuration/) by including above [package](https://www.home-assistant.io/docs/configuration/packages/) files:
 
