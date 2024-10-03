@@ -138,14 +138,19 @@ You have to deploy manually until all types of required code can be published vi
 1. Ensure that a fresh HA backup is available.
 2. Download project [code](https://github.com/heinemannj/huawei_solar_hems/archive/refs/heads/main.zip) or [release](https://github.com/heinemannj/huawei_solar_hems/archive/refs/heads/main.zip).
 3. Unzip the downloaded archive.
-4. Upload `<config>/ui-lovelace.yaml` to your HA `<config>` folder.
-5. Upload `<config>/customize_glob.yaml` to your HA `<config>` folder.
-6. Upload `<config>/customize.yaml` to your HA `<config>` folder.
-7. Upload `<config>/custom_templates` to your HA `<config>` folder.
-8. Upload `<config>/dashboards` to your HA `<config>` folder.
-9. Upload `<config>/packages` to your HA `<config>` folder.
-10. Upload `<config>/themes` to your HA `<config>` folder.
-11. Upload `<config>/www` to your HA `<config>` folder.
+
+|Source|Destination|Description|
+|:---|:---|:---|
+|`<config>/ui-lovelace.yaml`|`<config>`||
+|`<config>/customize_glob.yaml`|`<config>`||
+|`<config>/customize.yaml`|`<config>`||
+|`<config>/custom_templates`|`<config>`|**Jinja templates used in cards and template sensors**|
+|`<config>/dashboards`|`<config>`|**YAML dashboards**|
+|`<config>/packages`|`<config>`|Template sensor and integration [packages](https://www.home-assistant.io/docs/configuration/packages/)|
+|`<config>/themes/dashboards.yaml`|`<config>`|Ha [frontend](https://www.home-assistant.io/integrations/frontend/) **Card-Mod theme** (css styles)|
+|`<config>/www/images`|`<config>`|**Card background images**|
+
+4. Upload all above to your HA `<config>` folder.
 
 ### Custom Sensors
 
@@ -169,7 +174,9 @@ A couple of adaptations are required to archieve an reliable reporting and monit
 |<sup><sub>[Sun2](#i4)|<sup><sub><a name="s1">xxx</a>|<sup><sub>packages |<sup><sub>[sun2-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/sun2-package.yaml)||<sup><sub>xxx|
 |<sup><sub>N/A|<sup><sub><a name="s1">xxx</a>|<sup><sub>packages |<sup><sub>[tibber-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/tibber-package.yaml)||<sup><sub>xxx|
 
-1. Modify your [configuration.yaml](https://www.home-assistant.io/docs/configuration/) by including above [package](https://www.home-assistant.io/docs/configuration/packages/) files:
+5. Modify your [configuration.yaml](https://www.home-assistant.io/docs/configuration/) by including:
+
+* [packages](https://www.home-assistant.io/docs/configuration/packages/)
 
 ```
     homeassistant:
@@ -187,17 +194,18 @@ A couple of adaptations are required to archieve an reliable reporting and monit
         tibber: !include packages/tibber-package.yaml
 ```
 
-2. Restart HA.
-
-
 ### Dashboards
 
-1. Modify your [configuration.yaml](https://www.home-assistant.io/docs/configuration/) by including:
+6. Modify your [configuration.yaml](https://www.home-assistant.io/docs/configuration/) by including:
 
+* [lovelace](https://www.home-assistant.io/dashboards/dashboards/#using-yaml-for-the-overview-dashboard)
 * [customize](https://www.home-assistant.io/integrations/homeassistant/#manual-customization)
 * [customize_glob](https://www.home-assistant.io/integrations/homeassistant/#manual-customization)
 
 ```
+lovelace: !include ui-lovelace.yaml
+frontend:
+  themes: !include_dir_merge_named themes
 homeassistant:
   customize: !include customize.yaml
   customize_glob: !include customize_glob.yaml
@@ -205,34 +213,14 @@ homeassistant:
     ...
 ```
 
-2. Modify your [configuration.yaml](https://www.home-assistant.io/docs/configuration/) by including:
+7. Restart HA.
 
-* [lovelace](https://www.home-assistant.io/dashboards/dashboards/#using-yaml-for-the-overview-dashboard)
 
-Copy the following folders
-
-- **YAML dashboards** `<config>/dashboards`<br>
-- **Jinja templates used in cards and template sensors** `<config>/custom_templates`<br>
-- **Card-Mod theme** (css styles) `<config>/themes/dashboards.yaml`<br>
-- **Card background images** `<config>/www/images`<br>
-
-to your HA `<config>` folder and modify your `<config>/configuration.yaml` and `<config>/ui-lovelace.yaml`.
-
-`<config>/configuration.yaml`
-
-```
-automation: !include automations.yaml
-group: !include groups.yaml
-lovelace: !include ui-lovelace.yaml
-script: !include scripts.yaml
-scene: !include scenes.yaml
-frontend:
-  themes: !include_dir_merge_named themes
-```
 
 `<config>/ui-lovelace.yaml`
 
 ```
+
 # UI managed dashboards
 #
 mode: storage
