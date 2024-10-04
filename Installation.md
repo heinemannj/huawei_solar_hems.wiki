@@ -135,20 +135,20 @@ At the moment there is no possibility to publish
 
 You have to deploy manually until all types of required code can be published via [HACS](https://www.hacs.xyz/docs/publish/) or [Blueprint](https://www.home-assistant.io/docs/blueprint) ([Vision](https://github.com/home-assistant/architecture/discussions/1027#discussioncomment-10693934)):
 
-1. Ensure that a fresh HA backup is available.
+1. Ensure that a fresh **HA backup** is available.
 2. Download project [code](https://github.com/heinemannj/huawei_solar_hems/archive/refs/heads/main.zip) or [release](https://github.com/heinemannj/huawei_solar_hems/archive/refs/heads/main.zip).
 3. Unzip the downloaded archive.
 
 |Source|Destination|Description|
 |:---|:---|:---|
-|`<config>/ui-lovelace.yaml`|`<config>`||
-|`<config>/customize_glob.yaml`|`<config>`||
-|`<config>/customize.yaml`|`<config>`||
-|`<config>/custom_templates`|`<config>`|**Jinja templates used in cards and template sensors**|
-|`<config>/dashboards`|`<config>`|**YAML dashboards**|
-|`<config>/packages`|`<config>`|Template sensor and integration [packages](https://www.home-assistant.io/docs/configuration/packages/)|
-|`<config>/themes/dashboards.yaml`|`<config>`|Ha [frontend](https://www.home-assistant.io/integrations/frontend/) **Card-Mod theme** (css styles)|
-|`<config>/www/images`|`<config>`|**Card background images**|
+|`<config>/ui-lovelace.yaml`|`<config>`|[Using YAML for dashboards.](https://www.home-assistant.io/dashboards/dashboards/#using-yaml-for-the-overview-dashboard)|
+|`<config>/customize.yaml`|`<config>`|[Customize entities.](https://www.home-assistant.io/integrations/homeassistant/#manual-customization)|
+|`<config>/customize_glob.yaml`|`<config>`|[Customize entities matching a pattern.](https://www.home-assistant.io/integrations/homeassistant/#manual-customization)|
+|`<config>/custom_templates`|`<config>`|[Reusable Jinja templates](https://www.home-assistant.io/docs/configuration/templating/#reusing-templates) used in cards and [template sensors](https://www.home-assistant.io/integrations/template/).|
+|`<config>/dashboards`|`<config>`|**YAML dashboards** as defined in `ui-lovelace.yaml`.|
+|`<config>/packages`|`<config>`|**Custom sensors** and integration [packages](https://www.home-assistant.io/docs/configuration/packages/).|
+|`<config>/themes/dashboards.yaml`|`<config>`|Ha [frontend](https://www.home-assistant.io/integrations/frontend/#defining-themes) **Card-Mod theme** (css styles).|
+|`<config>/www/images`|`<config>`|Background **images** for dashboards.|
 
 4. Upload all above to your HA `<config>` folder.
 
@@ -199,7 +199,7 @@ A couple of adaptations are required to archieve an reliable reporting and monit
 6. Modify your [configuration.yaml](https://www.home-assistant.io/docs/configuration/) by including:
 
 * [lovelace](https://www.home-assistant.io/dashboards/dashboards/#using-yaml-for-the-overview-dashboard)
-* [frontend](https://www.home-assistant.io/integrations/frontend/)
+* [frontend](https://www.home-assistant.io/integrations/frontend/#defining-themes)
 * [customize](https://www.home-assistant.io/integrations/homeassistant/#manual-customization)
 * [customize_glob](https://www.home-assistant.io/integrations/homeassistant/#manual-customization)
 
