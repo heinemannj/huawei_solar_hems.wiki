@@ -17,6 +17,7 @@ Follow below **prerequisites** and **installation** guides strictly!
 * [Integrations](#integrations),
 * [Lovelace Cards](#lovelace-cards) and
 * [Custom Sensors](#custom-sensors)
+* [Automations](#automations)
 * [Dashboards](#dashboards)
 
 **must be installed** following the installation notes.
@@ -193,6 +194,22 @@ A couple of adaptations are required to archieve an reliable reporting and monit
         sun2: !include packages/sun2-package.yaml
         tibber: !include packages/tibber-package.yaml
 ```
+
+### Automations
+
+Energy management, control and monitoring requires some automation to synchronize all EMS components:
+
+|Automation|Subfolder|Package name|Configuration|Description|
+|:---|:---:|:---|:---|:---|
+|<sup><sub>automation.emhass_naive_mpc_optim_forecast|<sup><sub>packages |<sup><sub>[emhass-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/emhass-package.yaml)||<sup><sub>xxx|
+|<sup><sub>automation.huawei_solar_batteries_charge_discharge_control|<sup><sub>packages |<sup><sub>[emhass-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/emhass-package.yaml)||<sup><sub>xxx|
+|<sup><sub>automation.huawei_solar_inverter_ventilation_control|<sup><sub>packages |<sup><sub>[emhass-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/emhass-package.yaml)||<sup><sub>xxx|
+|<sup><sub>automation.huawei_solar_room_venting_control|<sup><sub>packages |<sup><sub>[emhass-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/emhass-package.yaml)||<sup><sub>xxx|
+|<sup><sub>automation.heating_pump_sg_ready_controller|<sup><sub>packages |<sup><sub>[emhass-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/emhass-package.yaml)||<sup><sub>xxx|
+|<sup><sub>automation.epex_spot_fetch_data|<sup><sub>packages |<sup><sub>[epexspot-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/emhass-package.yaml)||<sup><sub>xxx|
+|<sup><sub>automation.solcast_pv_forecast_api_update|<sup><sub>packages |<sup><sub>[solcast-solar-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/emhass-package.yaml)||<sup><sub>xxx|
+
+* No additional installation steps, because required [automations](https://www.home-assistant.io/docs/automation/yaml/) are included in above package files.
 
 ### Dashboards
 
