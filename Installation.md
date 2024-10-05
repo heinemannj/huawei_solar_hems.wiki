@@ -197,7 +197,7 @@ A couple of adaptations are required to archieve an reliable reporting and monit
 
 ### Automations
 
-Energy management, control and monitoring requires some automation to synchronize all EMS components:
+Energy management, control and monitoring requires automation to **synchronize all EMS components**:
 
 |Automation|Subfolder|Package name|Configuration|Description|
 |:---|:---:|:---|:---|:---|
