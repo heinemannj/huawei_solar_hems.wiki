@@ -145,9 +145,10 @@ You have to deploy manually until all types of required code can be published vi
 |`<config>/ui-lovelace.yaml`|`<config>`|[Using YAML for dashboards.](https://www.home-assistant.io/dashboards/dashboards/#using-yaml-for-the-overview-dashboard)|
 |`<config>/customize.yaml`|`<config>`|[Customize entities.](https://www.home-assistant.io/integrations/homeassistant/#manual-customization)|
 |`<config>/customize_glob.yaml`|`<config>`|[Customize entities matching a pattern.](https://www.home-assistant.io/integrations/homeassistant/#manual-customization)|
+|`<config>/blueprints`|`<config>`|**Automation** [blueprints](https://www.home-assistant.io/docs/automation/using_blueprints/).|
 |`<config>/custom_templates`|`<config>`|[Reusable Jinja templates](https://www.home-assistant.io/docs/configuration/templating/#reusing-templates) used in cards and [template sensors](https://www.home-assistant.io/integrations/template/).|
 |`<config>/dashboards`|`<config>`|**YAML dashboards** as defined in `ui-lovelace.yaml`.|
-|`<config>/packages`|`<config>`|**Custom sensors** and integration [packages](https://www.home-assistant.io/docs/configuration/packages/).|
+|`<config>/packages`|`<config>`|**Automations**, **custom sensors** and integration [packages](https://www.home-assistant.io/docs/configuration/packages/).|
 |`<config>/themes/dashboards.yaml`|`<config>`|Ha [frontend](https://www.home-assistant.io/integrations/frontend/#defining-themes) **Card-Mod theme** (css styles).|
 |`<config>/www/images`|`<config>`|Background **images** for dashboards.|
 
@@ -184,6 +185,7 @@ A couple of adaptations are required to archieve an reliable reporting and monit
       packages:
         emhass: !include packages/emhass-package.yaml
         epexspot: !include packages/epexspot-package.yaml
+        heating_pump_sg_ready_control: !include packages/heating-pump-sg-ready-control-package.yaml
         huawei_solar_yield: !include packages/huawei-solar-yield-package.yaml
         huawei_solar_battery_card: !include packages/huawei-solar-battery-card-package.yaml
         huawei_solar_battery_correction: !include packages/huawei-solar-battery-correction-package.yaml
@@ -201,13 +203,13 @@ Energy management, control and monitoring requires automation to **synchronize a
 
 |Automation|Subfolder|Package name|Configuration|Description|
 |:---|:---:|:---|:---|:---|
-|<sup><sub>automation.emhass_naive_mpc_optim_forecast|<sup><sub>packages |<sup><sub>[emhass-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/emhass-package.yaml)||<sup><sub>xxx|
-|<sup><sub>automation.huawei_solar_batteries_charge_discharge_control|<sup><sub>packages |<sup><sub>[emhass-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/emhass-package.yaml)||<sup><sub>xxx|
-|<sup><sub>automation.huawei_solar_inverter_ventilation_control|<sup><sub>packages |<sup><sub>[emhass-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/emhass-package.yaml)||<sup><sub>xxx|
-|<sup><sub>automation.huawei_solar_room_venting_control|<sup><sub>packages |<sup><sub>[emhass-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/emhass-package.yaml)||<sup><sub>xxx|
-|<sup><sub>automation.heating_pump_sg_ready_controller|<sup><sub>packages |<sup><sub>[emhass-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/emhass-package.yaml)||<sup><sub>xxx|
-|<sup><sub>automation.epex_spot_fetch_data|<sup><sub>packages |<sup><sub>[epexspot-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/emhass-package.yaml)||<sup><sub>xxx|
-|<sup><sub>automation.solcast_pv_forecast_api_update|<sup><sub>packages |<sup><sub>[solcast-solar-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/emhass-package.yaml)||<sup><sub>xxx|
+|<sup><sub>automation.emhass_naive_mpc_optim_forecast|<sup><sub>packages|<sup><sub>[emhass-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/emhass-package.yaml)||<sup><sub>xxx|
+|<sup><sub>automation.huawei_solar_batteries_charge_discharge_control|<sup><sub>blueprints/automation|<sup><sub>[huawei-solar-batteries-charge-discharge-control.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/huawei-solar-batteries-charge-discharge-control.yaml)|<sup><sub>Blueprint|<sup><sub>xxx|
+|<sup><sub>automation.huawei_solar_inverter_ventilation_control|<sup><sub>blueprints/automation|<sup><sub>[huawei-solar-inverter-ventilation-control.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/huawei-solar-inverter-ventilation-control.yaml)|<sup><sub>Blueprint|<sup><sub>xxx|
+|<sup><sub>automation.huawei_solar_room_venting_control|<sup><sub>blueprints/automation|<sup><sub>[huawei-solar-room-venting-control.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/huawei-solar-room-venting-control.yaml)|<sup><sub>Blueprint|<sup><sub>xxx|
+|<sup><sub>automation.heating_pump_sg_ready_control|<sup><sub>blueprints/automation|<sup><sub>[heating-pump-sg-ready-control.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/heating-pump-sg-ready-control.yaml)|<sup><sub>Blueprint|<sup><sub>xxx|
+|<sup><sub>automation.epex_spot_fetch_data|<sup><sub>packages|<sup><sub>[epexspot-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/emhass-package.yaml)||<sup><sub>xxx|
+|<sup><sub>automation.solcast_pv_forecast_api_update|<sup><sub>packages|<sup><sub>[solcast-solar-package.yaml](https://github.com/heinemannj/huawei_solar_hems/blob/main/config/packages/emhass-package.yaml)||<sup><sub>xxx|
 
 * No additional installation steps, because required [automations](https://www.home-assistant.io/docs/automation/yaml/) are included in above package files.
 
