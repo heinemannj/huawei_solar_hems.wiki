@@ -153,8 +153,8 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>Solar_Yield_Self_Use_Total<br>Inverter_Yield_Self_Use_Total|<sub>kWh|<sub>= inv_out - gid_out - inv_in_grid<br>= **[32106]** - **[37119]** - inv_in_grid|
 ||<sub>Inverter_Yield_Self_Use_Daily|<sub>kWh|<sub>= **[32114]** - UM(**[37119]**) - UM(inv_in_grid)|
 |||||
-|<sub>**xxx**|<sub>Batteries Maximum charge power<br>bat_rated_discharge_power|<sub>W||
-|<sub>**xxx**|<sub>Batteries Maximum discharge power<br>bat_rated_discharge_power|<sub>W||
+|<sub>**37046**|<sub>Batteries Maximum charge power<br>bat_rated_discharge_power|<sub>W||
+|<sub>**37048**|<sub>Batteries Maximum discharge power<br>bat_rated_discharge_power|<sub>W||
 |<sub>**37760**|<sub>Batteries State of capacity<br>bat_soc|<sub>%||
 |<sub>**37758**|<sub>Batteries_Rated_Capacity|<sub>Wh||
 ||<sub>Batteries_Rated_Charge_Energy|<sub>kWh|<sub>= **[37758]** * 1.15|
