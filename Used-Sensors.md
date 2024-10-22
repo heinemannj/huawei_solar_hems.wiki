@@ -104,9 +104,9 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>pv_1_voltage|<sub>sensor.inverter_pv_1_voltage|||
 |<sub>pv_2_current|<sub>sensor.inverter_pv_2_current|||
 |<sub>pv_2_voltage|<sub>sensor.inverter_pv_2_voltage|||
-||<sub>sensor.inverter_pv_1_power|<sub>sensor||<sub>Template|
-||<sub>sensor.inverter_pv_2_power|<sub>sensor||<sub>Template|
-||<sub>sensor.inverter_pv_power|<sub>sensor||<sub>Template|
+||<sub>sensor.inverter_pv_1_power|<sub>sensor||<sub>template|
+||<sub>sensor.inverter_pv_2_power|<sub>sensor||<sub>template|
+||<sub>sensor.inverter_pv_power|<sub>sensor||<sub>template|
 |||||
 |<sub>inv_rated_power|<sub>sensor.inverter_rated_power|||
 |<sub>inv_max_active_power|<sub>sensor.inverter_power|||
@@ -152,13 +152,13 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>automation.emhass_naive_mpc_optim_forecast|||
 ||<sub>sensor.emhass_prediction_horizon|||
 ||<sub>sensor.emhass_forecast_data|||
-||<sub>emhass_publish_data|||<sub>Rest command|
-||<sub>emhass_perfect_optim|||<sub>Rest command|
-||<sub>emhass_dayahead_optim_forecast|||<sub>Rest command|
-||<sub>emhass_naive_mpc_optim_forecast|||<sub>Rest command|
-||<sub>emhass_ml_load_forecast_model_fit|||<sub>Rest command|
-||<sub>emhass_ml_load_forecast_model_predict|||<sub>Rest command|
-||<sub>emhass_ml_load_forecast_model_tune|||<sub>Rest command|
+||<sub>emhass_publish_data|||<sub>rest command|
+||<sub>emhass_perfect_optim|||<sub>rest command|
+||<sub>emhass_dayahead_optim_forecast|||<sub>rest command|
+||<sub>emhass_naive_mpc_optim_forecast|||<sub>rest command|
+||<sub>emhass_ml_load_forecast_model_fit|||<sub>rest command|
+||<sub>emhass_ml_load_forecast_model_predict|||<sub>rest command|
+||<sub>emhass_ml_load_forecast_model_tune|||<sub>rest command|
 |<sub>grid_power_forecast|<sub>sensor.p_grid_forecast|||
 |<sub>load_power_forecast|<sub>sensor.p_load_forecast|||
 |<sub>inv_active_power_forecast|<sub>sensor.p_hybrid_inverter|||
@@ -186,33 +186,31 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>pv_excess_start_time|<sub>sensor.hems_sun_pv_excess_start|<sub>sensor||<sub>sun2|
 |<sub>pv_excess_end_time|<sub>sensor.hems_sun_pv_excess_end|<sub>sensor||<sub>sun2|
 |**EPEXspot**||||
-|<sub>epexspot_price|<sub>sensor.epex_spot_data_price|||
-|<sub>epexspot_price_1|<sub>sensor.epex_spot_data_price_3|||
-|<sub>epexspot_price_2|<sub>sensor.epex_spot_data_price_1|||
-|<sub>epexspot_price_3|<sub>sensor.epex_spot_data_price_2|||
-|||||
-|<sub>epexspot_net_price|<sub>sensor.epex_spot_data_net_price|||
-|<sub>epexspot_net_price_1|<sub>sensor.epex_spot_data_net_price_3|||
-|<sub>epexspot_net_price_2|<sub>sensor.epex_spot_data_net_price_1|||
-|<sub>epexspot_net_price_3|<sub>sensor.epex_spot_data_net_price_2|||
-|||||
-|<sub>epexspot_quantile|<sub>sensor.epex_spot_data_quantile|||
-|<sub>epexspot_quantile_1|<sub>sensor.epex_spot_data_quantile_3|||
-|<sub>epexspot_quantile_2|<sub>sensor.epex_spot_data_quantile_1|||
-|<sub>epexspot_quantile_3|<sub>sensor.epex_spot_data_quantile_2|||
-|||||
-|<sub>epexspot_data_update|<sub>binary_sensor.epex_spot_data_update|||
-|**Solcast**||||
-|<sub>solcast_forecast_today|<sub>sensor.solcast_pv_forecast_prognose_heute|||
-|<sub>solcast_forecast_tomorrow|<sub>sensor.solcast_pv_forecast_prognose_fur_morgen|||
-|||||
-|<sub>solcast_last_poll_time|<sub>sensor.solcast_pv_forecast_zuletzt_abgefragte_api|||
-|<sub>solcast_api_request_limit|<sub>sensor.solcast_pv_forecast_api_limit|||
-|<sub>solcast_api_request_used|<sub>sensor.solcast_pv_forecast_verwendete_api|||
+|<sub>epexspot_price|<sub>sensor.epex_spot_data_price|<sub>sensor||<sub>template|
+|<sub>epexspot_price_1|<sub>sensor.epex_spot_data_price_3|<sub>sensor||<sub>epexspot|
+|<sub>epexspot_price_2|<sub>sensor.epex_spot_data_price_1|<sub>sensor||<sub>epexspot|
+|<sub>epexspot_price_3|<sub>sensor.epex_spot_data_price_2|<sub>sensor||<sub>epexspot|
+|<sub>epexspot_net_price|<sub>sensor.epex_spot_data_net_price|<sub>sensor||<sub>template|
+|<sub>epexspot_net_price_1|<sub>sensor.epex_spot_data_net_price_3|<sub>sensor||<sub>epexspot|
+|<sub>epexspot_net_price_2|<sub>sensor.epex_spot_data_net_price_1|<sub>sensor||<sub>epexspot|
+|<sub>epexspot_net_price_3|<sub>sensor.epex_spot_data_net_price_2|<sub>sensor||<sub>epexspot|
+|<sub>epexspot_quantile|<sub>sensor.epex_spot_data_quantile|<sub>sensor||<sub>template|
+|<sub>epexspot_quantile_1|<sub>sensor.epex_spot_data_quantile_3|<sub>sensor||<sub>epexspot|
+|<sub>epexspot_quantile_2|<sub>sensor.epex_spot_data_quantile_1|<sub>sensor||<sub>epexspot|
+|<sub>epexspot_quantile_3|<sub>sensor.epex_spot_data_quantile_2|<sub>sensor||<sub>epexspot|
+|<sub>epexspot_data_update|<sub>binary_sensor.epex_spot_data_update|<sub>binary_sensor||<sub>template|
+|**solcast**||||
+|<sub>solcast_forecast_today|<sub>sensor.solcast_pv_forecast_prognose_heute|<sub>sensor||<sub>solcast|
+|<sub>solcast_forecast_tomorrow|<sub>sensor.solcast_pv_forecast_prognose_fur_morgen|<sub>sensor||<sub>solcast|
+|<sub>solcast_last_poll_time|<sub>sensor.solcast_pv_forecast_zuletzt_abgefragte_api|<sub>sensor||<sub>solcast|
+|<sub>solcast_api_request_limit|<sub>sensor.solcast_pv_forecast_api_limit|<sub>sensor||<sub>solcast|
+|<sub>solcast_api_request_used|<sub>sensor.solcast_pv_forecast_verwendete_api|<sub>sensor||<sub>solcast|
+||<sub>automation.solcast_pv_forecast_api_update|||<sub>automation
+||<sub>sensor.solcast_pv_forecast_api_update|<sub>sensor||<sub>template
 |**SG-Ready**||||
-|<sub>sg_ready_hp_lock|<sub>switch.406_wp_sg_ready_evu|||
-|<sub>sg_ready_pv_excess|<sub>switch.406_wp_sg_ready_pv_ma|||
-||<sub>sensor.sg_ready_mode|<sub>sensor||<sub>Template|
+|<sub>sg_ready_hp_lock|<sub>switch.406_wp_sg_ready_evu|<sub>switch||<sub>shelly|
+|<sub>sg_ready_pv_excess|<sub>switch.406_wp_sg_ready_pv_ma|<sub>switch||<sub>shelly|
+||<sub>sensor.sg_ready_mode|<sub>sensor||<sub>template|
 |**Tibber**||||
 ||<sub>sensor.tibber_prices|<sub>sensor||<sub>rest|
 ||<sub>sensor.tibber_electricity_spot_price|<sub>sensor||<sub>rest|
@@ -221,18 +219,18 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>sensor.tibber_monthly_cost|<sub>sensor||<sub>rest|
 ||<sub>sensor.tibber_yearly_cost|<sub>sensor||<sub>rest|
 ||<sub>sensor.tibber_strompreisentwicklung_website_text|<sub>sensor||<sub>multiscrape|
-||<sub>sensor.tibber_hourly_cost_total|<sub>sensor||<sub>Template|
-||<sub>sensor.tibber_daily_cost_total|<sub>sensor||<sub>Template|
-||<sub>sensor.tibber_monthly_cost_total|<sub>sensor||<sub>Template|
-||<sub>sensor.tibber_yearly_cost_total|<sub>sensor||<sub>Template|
-||<sub>sensor.tibber_hourly_cost_statistics|<sub>sensor||<sub>Template|
-||<sub>sensor.tibber_daily_cost_statistics|<sub>sensor||<sub>Template|
-||<sub>sensor.tibber_monthly_cost_statistics|<sub>sensor||<sub>Template|
-||<sub>sensor.tibber_yearly_cost_statistics|<sub>sensor||<sub>Template|
-||<sub>input_number.tibber_basic_fee_monthly|<sub>Input_number||<sub>Helper|
-||<sub>input_number.tibber_grid_usage_fee_daily|<sub>Input_number||<sub>Helper|
-||<sub>input_number.tibber_electricity_meter_fee_daily|<sub>Input_number||<sub>Helper|
-||<sub>nput_number.tibber_vat_rate|<sub>Input_number||<sub>Helper|
+||<sub>sensor.tibber_hourly_cost_total|<sub>sensor||<sub>template|
+||<sub>sensor.tibber_daily_cost_total|<sub>sensor||<sub>template|
+||<sub>sensor.tibber_monthly_cost_total|<sub>sensor||<sub>template|
+||<sub>sensor.tibber_yearly_cost_total|<sub>sensor||<sub>template|
+||<sub>sensor.tibber_hourly_cost_statistics|<sub>sensor||<sub>template|
+||<sub>sensor.tibber_daily_cost_statistics|<sub>sensor||<sub>template|
+||<sub>sensor.tibber_monthly_cost_statistics|<sub>sensor||<sub>template|
+||<sub>sensor.tibber_yearly_cost_statistics|<sub>sensor||<sub>template|
+||<sub>input_number.tibber_basic_fee_monthly|<sub>input_number||<sub>helper|
+||<sub>input_number.tibber_grid_usage_fee_daily|<sub>input_number||<sub>helper|
+||<sub>input_number.tibber_electricity_meter_fee_daily|<sub>input_number||<sub>helper|
+||<sub>nput_number.tibber_vat_rate|<sub>input_number||<sub>helper|
 
 
 
@@ -351,11 +349,4 @@ The diagram and the table below shows the definitions and calculations used for 
 #
 # - sensor.batteries_charge_from_grid_energy_total
 # - sensor.batteries_charge_from_grid_energy_daily
-#
-
-#
-# - automation.solcast_pv_forecast_api_update
-#
-# - sensor.solcast_pv_forecast_api_update
-#
 
