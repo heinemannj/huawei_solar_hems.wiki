@@ -170,6 +170,312 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>Inverter_Efficiency_Daily|<sub>%||
 ||<sub>Inverter_Efficiency_Average|<sub>%||
 
+|<sub>Variable|<sub>Entity|<sub>Type|<sub>Unit|<sub>Platform|
+| --- | --- | --- | ---:| --- |
+|<sub>bat_soc_setpoint_low|<sub>input_number.batteries_soc_setpoint_low|||
+|<sub>bat_soc_setpoint_neutral|<sub>input_number.batteries_soc_setpoint_neutral|||
+|<sub>bat_soc_setpoint_high|<sub>input_number.batteries_soc_setpoint_high|||
+|<sub>bat_soc_setpoint_forcible_charge|<sub>input_number.batteries_soc_setpoint_forcible_charge|||
+|||||
+|<sub>epexspot_quantile_setpoint_low|<sub>input_number.epexspot_quantile_setpoint_low|||
+|<sub>epexspot_quantile_setpoint_neutral|<sub>input_number.epexspot_quantile_setpoint_neutral|||
+|<sub>epexspot_quantile_setpoint_high|<sub>input_number.epexspot_quantile_setpoint_high|||
+|||||
+|<sub>pv_1_current|<sub>sensor.inverter_pv_1_current|||
+|<sub>pv_1_voltage|<sub>sensor.inverter_pv_1_voltage|||
+|<sub>pv_2_current|<sub>sensor.inverter_pv_2_current|||
+|<sub>pv_2_voltage|<sub>sensor.inverter_pv_2_voltage|||
+|||||
+|<sub>inv_rated_power|<sub>sensor.inverter_rated_power|||
+|<sub>inv_max_active_power|<sub>sensor.inverter_power|||
+|||||
+|<sub>inv_input_power|<sub>sensor.inverter_input_power|||
+|<sub>inv_active_power|<sub>sensor.inverter_active_power|||
+|<sub>grid_active_power|<sub>sensor.power_meter_active_power|||
+|<sub>house_power|<sub>sensor.house_consumption_power|||
+|||||
+|<sub>bat_rated_capacity|<sub>sensor.batteries_rated_capacity|||
+|<sub>bat_rated_charge_power|<sub>sensor.batteries_maximum_charge_power|||
+|<sub>bat_rated_discharge_power|<sub>sensor.batteries_maximum_discharge_power|||
+|||||
+|<sub>bat_power|<sub>sensor.batteries_charge_discharge_power|||
+|<sub>bat_charge_power_average_last_30mins|<sub>sensor.batteries_charge_power_average_last_30mins|||
+|<sub>bat_discharge_power_average_last_24h|<sub>sensor.batteries_discharge_power_average_last_24h|||
+|||||
+|<sub>bat_soc|<sub>sensor.batteries_state_of_capacity|||
+|||||
+|<sub>pv_yield_total|<sub>sensor.inverter_total_dc_input_energy|||
+|<sub>inv_out_total|<sub>sensor.inverter_total_yield|||
+|<sub>bat_in_total|<sub>sensor.batteries_total_charge|||
+|<sub>bat_out_total|<sub>sensor.batteries_total_discharge|||
+|<sub>grid_out_total|<sub>sensor.power_meter_exported|||
+|<sub>grid_in_total|<sub>sensor.power_meter_consumption|||
+|||||
+|<sub>pv_yield|<sub>sensor.pv_yield_daily|||
+|<sub>solar_yield|<sub>sensor.solar_yield_daily|||
+|||||
+|<sub>inv_in_solar|<sub>sensor.solar_yield_daily|||
+|<sub>inv_in_grid|<sub>sensor.batteries_charge_from_grid_energy_daily|||
+|<sub>inv_out|<sub>sensor.inverter_daily_yield|||
+|<sub>inv_loss|<sub>sensor.inverter_loss_daily|||
+|<sub>bat_in|<sub>sensor.batteries_day_charge|||
+|<sub>bat_in_with_loss|<sub>sensor.batteries_day_charge_with_loss|||
+|<sub>bat_in_loss|<sub>sensor.batteries_charge_loss_daily|||
+|<sub>bat_out|<sub>sensor.batteries_day_discharge|||
+|<sub>bat_out_with_loss|<sub>sensor.batteries_day_discharge_with_loss|||
+|<sub>bat_out_loss|<sub>sensor.batteries_discharge_loss_daily|||
+|<sub>grid_out|<sub>sensor.power_meter_exported_energy_daily|||
+|<sub>grid_in|<sub>sensor.power_meter_consumption_energy_daily|||
+|||||
+|<sub>grid_power_forecast|<sub>sensor.p_grid_forecast|||
+|<sub>load_power_forecast|<sub>sensor.p_load_forecast|||
+|<sub>inv_active_power_forecast|<sub>sensor.p_hybrid_inverter|||
+|<sub>prediction_status|<sub>sensor.optim_status|||
+|||||
+|<sub>load_energy_forecast|<sub>sensor.load_forecast_remaining_today_every_minute|||
+|<sub>solar_energy_forecast|<sub>sensor.solcast_forecast_remaining_today_every_minute|||
+|<sub>bat_charge_energy_remaining|<sub>sensor.batteries_state_of_capacity_remaining_charge_energy|||
+|||||
+|<sub>inv_out_weekly|<sub>sensor.inverter_yield_weekly|||
+|<sub>inv_out_monthly|<sub>sensor.inverter_yield_monthly|||
+|<sub>inv_out_yearly|<sub>sensor.inverter_yield_yearly|||
+|||||
+|<sub>grid_out_weekly|<sub>sensor.power_meter_exported_energy_weekly|||
+|<sub>grid_out_monthly|<sub>sensor.power_meter_exported_energy_monthly|||
+|<sub>grid_out_yearly|<sub>sensor.power_meter_exported_energy_yearly|||
+|||||
+|<sub>self_sufficiency_total|<sub>sensor.house_self_sufficiency_total|||
+|<sub>self_sufficiency_daily|<sub>sensor.house_self_sufficiency_daily|||
+|||||
+|<sub>sun_rising_time|<sub>sensor.hems_sun_rising|||
+|<sub>sun_setting_time|<sub>sensor.hems_sun_setting|||
+|<sub>solar_noon_time|<sub>sensor.hems_sun_solar_noon|||
+|<sub>prediction_end_time|<sub>sensor.hems_sun_prediction_end|||
+|<sub>pv_excess_start_time|<sub>sensor.hems_sun_pv_excess_start|||
+|<sub>pv_excess_end_time|<sub>sensor.hems_sun_pv_excess_end|||
+|||||
+|<sub>epexspot_price|<sub>sensor.epex_spot_data_price|||
+|<sub>epexspot_price_1|<sub>sensor.epex_spot_data_price_3|||
+|<sub>epexspot_price_2|<sub>sensor.epex_spot_data_price_1|||
+|<sub>epexspot_price_3|<sub>sensor.epex_spot_data_price_2|||
+|||||
+|<sub>epexspot_net_price|<sub>sensor.epex_spot_data_net_price|||
+|<sub>epexspot_net_price_1|<sub>sensor.epex_spot_data_net_price_3|||
+|<sub>epexspot_net_price_2|<sub>sensor.epex_spot_data_net_price_1|||
+|<sub>epexspot_net_price_3|<sub>sensor.epex_spot_data_net_price_2|||
+|||||
+|<sub>epexspot_quantile|<sub>sensor.epex_spot_data_quantile|||
+|<sub>epexspot_quantile_1|<sub>sensor.epex_spot_data_quantile_3|||
+|<sub>epexspot_quantile_2|<sub>sensor.epex_spot_data_quantile_1|||
+|<sub>epexspot_quantile_3|<sub>sensor.epex_spot_data_quantile_2|||
+|||||
+|<sub>epexspot_data_update|<sub>binary_sensor.epex_spot_data_update|||
+|||||
+|<sub>solcast_forecast_today|<sub>sensor.solcast_pv_forecast_prognose_heute|||
+|<sub>solcast_forecast_tomorrow|<sub>sensor.solcast_pv_forecast_prognose_fur_morgen|||
+|||||
+|<sub>solcast_last_poll_time|<sub>sensor.solcast_pv_forecast_zuletzt_abgefragte_api|||
+|<sub>solcast_api_request_limit|<sub>sensor.solcast_pv_forecast_api_limit|||
+|<sub>solcast_api_request_used|<sub>sensor.solcast_pv_forecast_verwendete_api|||
+|||||
+|<sub>sg_ready_hp_lock|<sub>switch.406_wp_sg_ready_evu|||
+|<sub>sg_ready_pv_excess|<sub>switch.406_wp_sg_ready_pv_ma|||
+
+#
+# - automation.emhass_naive_mpc_optim_forecast
+#
+# - binary_sensor.batteries_charge_from_grid
+# - binary_sensor.batteries_maximum_charging_power
+# - binary_sensor.batteries_maximum_discharging_power
+# - binary_sensor.batteries_forcible_charge
+#
+# - sensor.emhass_prediction_horizon
+# - sensor.load_forecast_remaining_today_every_minute
+# - sensor.solcast_forecast_remaining_today_every_minute
+#
+# - sensor.emhass_forecast_data
+#
+# - input_number.batteries_soc_setpoint_low
+# - input_number.batteries_soc_setpoint_neutral
+# - input_number.batteries_soc_setpoint_high
+# - input_number.batteries_soc_setpoint_forcible_charge
+#
+# - input_number.epexspot_quantile_setpoint_low
+# - input_number.epexspot_quantile_setpoint_neutral
+# - input_number.epexspot_quantile_setpoint_high
+#
+# ########## Rest commands ##########
+# 
+# - emhass_publish_data
+# - emhass_perfect_optim
+# - emhass_dayahead_optim_forecast
+# - emhass_naive_mpc_optim_forecast
+#
+# - emhass_ml_load_forecast_model_fit
+# - emhass_ml_load_forecast_model_predict
+# - emhass_ml_load_forecast_model_tune
+
+# - automation.epex_spot_fetch_data
+#
+# - binary_sensor.epex_spot_data_update
+#
+# - sensor.hwc_charge_interval_night
+# - sensor.heating_off_interval_morning
+# - sensor.heating_off_interval_evening
+#
+# - sensor.epex_spot_data_price
+# - sensor.epex_spot_data_net_price
+# - sensor.epex_spot_data_quantile
+
+#
+# - sensor.sg_ready_mode
+#
+
+#
+# - sensor.batteries_discharge_power_average_last_24h
+# - sensor.batteries_charge_power_average_last_30mins
+#
+# - sensor.batteries_state_of_capacity_energy
+# - sensor.batteries_state_of_capacity_remaining_discharge_time
+# - sensor.batteries_state_of_capacity_remaining_charge_energy
+# - sensor.batteries_state_of_capacity_remaining_charge_time
+#
+
+#
+# - sensor.inverter_loss_daily
+# - sensor.batteries_day_discharge_with_loss
+# - sensor.batteries_day_charge_with_loss
+# - sensor.batteries_discharge_loss_daily
+# - sensor.batteries_charge_loss_daily
+#
+
+#
+# - sensor.inverter_pv_1_power
+# - sensor.inverter_pv_2_power
+# - sensor.inverter_pv_power
+#
+# - sensor.inverter_total_solar_yield
+# - sensor.inverter_total_efficiency
+#
+# - sensor.inverter_daily_solar_yield
+# - sensor.inverter_daily_efficiency
+#
+# - sensor.pv_yield_strings
+#
+# - sensor.pv_yield_strings_quarter_hourly
+# - sensor.pv_yield_strings_hourly
+# - sensor.pv_yield_strings_daily
+#
+# - sensor.pv_yield_quarter_hourly
+# - sensor.pv_yield_hourly
+#
+# - sensor.solar_yield_quarter_hourly
+# - sensor.solar_yield_hourly
+#
+# - sensor.inverter_yield_quarter_hourly
+# - sensor.inverter_yield_hourly
+#
+
+#
+# - sensor.house_consumption_energy_total
+# - sensor.inverter_yield_self_use_total
+# - sensor.house_self_sufficiency_total
+#
+# - sensor.house_consumption_energy_daily
+# - sensor.house_consumption_solar_energy_daily
+# - sensor.inverter_yield_self_use_daily
+# - sensor.house_self_sufficiency_daily
+# - sensor.house_consumption_energy_daily_control
+#
+# - sensor.inverter_yield_self_use_weekly
+# - sensor.inverter_yield_self_use_monthly
+# - sensor.inverter_yield_self_use_yearly
+#
+# - sensor.power_meter_consumption_energy_hourly
+# - sensor.power_meter_consumption_energy_daily
+# - sensor.power_meter_consumption_energy_weekly
+# - sensor.power_meter_consumption_energy_monthly
+# - sensor.power_meter_consumption_energy_yearly
+#
+# - sensor.power_meter_exported_energy_daily
+# - sensor.power_meter_exported_energy_weekly
+# - sensor.power_meter_exported_energy_monthly
+# - sensor.power_meter_exported_energy_yearly
+#
+# - sensor.inverter_yield_weekly
+# - sensor.inverter_yield_monthly
+# - sensor.inverter_yield_yearly
+#
+# - sensor.house_consumption_energy_weekly
+# - sensor.house_consumption_energy_monthly
+# - sensor.house_consumption_energy_yearly
+#
+
+#
+# - sensor.house_consumption_power
+# - sensor.batteries_active_power
+# - sensor.batteries_charge_power
+# - sensor.batteries_discharge_power
+# - sensor.batteries_charge_from_grid_power
+# - sensor.grid_export_power
+# - sensor.grid_import_power
+#
+
+#
+# - sensor.inverter_input_power_corrected
+# - sensor.solar_yield
+# - sensor.solar_yield_daily
+#
+# - sensor.pv_yield_daily
+#
+# - sensor.batteries_charge_from_grid_energy_total
+# - sensor.batteries_charge_from_grid_energy_daily
+#
+
+#
+# - automation.solcast_pv_forecast_api_update
+#
+# - sensor.solcast_pv_forecast_api_update
+#
+
+#
+# - sensor.hems_sun_prediction_end
+# - sensor.hems_sun_pv_excess_end
+# - sensor.hems_sun_pv_excess_start
+#
+
+#
+# ########## Rest Sensors ##########
+#
+# - sensor.tibber_prices
+# - sensor.tibber_electricity_spot_price
+# - sensor.tibber_hourly_cost
+# - sensor.tibber_daily_cost
+# - sensor.tibber_monthly_cost
+# - sensor.tibber_yearly_cost
+#
+# ########## Multiscrape Sensors ##########
+#
+# - sensor.tibber_strompreisentwicklung_website_text
+#
+# ########## Entities ##########
+#
+# - sensor.tibber_hourly_cost_total
+# - sensor.tibber_daily_cost_total
+# - sensor.tibber_monthly_cost_total
+# - sensor.tibber_yearly_cost_total
+#
+# - sensor.tibber_hourly_cost_statistics
+# - sensor.tibber_daily_cost_statistics
+# - sensor.tibber_monthly_cost_statistics
+# - sensor.tibber_yearly_cost_statistics
+#
+# - input_number.tibber_basic_fee_monthly
+# - input_number.tibber_grid_usage_fee_daily
+# - input_number.tibber_electricity_meter_fee_daily
+# - input_number.tibber_vat_rate
+#
+
 # Supporting staff
 
 * [PVGIS](PVGIS)
