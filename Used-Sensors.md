@@ -84,6 +84,11 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>Inverter_Efficiency_Daily|<sub>%||
 ||<sub>Inverter_Efficiency_Average|<sub>%||
 
+
+
+
+
+
 |<sub>Variable|<sub>Entity|<sub>Type|<sub>Unit|<sub>Platform|
 | --- | --- | --- | ---:| --- |
 |<sub>bat_soc_setpoint_low|<sub>input_number.batteries_soc_setpoint_low|||
@@ -99,6 +104,9 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>pv_1_voltage|<sub>sensor.inverter_pv_1_voltage|||
 |<sub>pv_2_current|<sub>sensor.inverter_pv_2_current|||
 |<sub>pv_2_voltage|<sub>sensor.inverter_pv_2_voltage|||
+||<sub>sensor.inverter_pv_1_power|<sub>sensor||<sub>Template|
+||<sub>sensor.inverter_pv_2_power|<sub>sensor||<sub>Template|
+||<sub>sensor.inverter_pv_power|<sub>sensor||<sub>Template|
 |||||
 |<sub>inv_rated_power|<sub>sensor.inverter_rated_power|||
 |<sub>inv_max_active_power|<sub>sensor.inverter_power|||
@@ -140,7 +148,17 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>bat_out_loss|<sub>sensor.batteries_discharge_loss_daily|||
 |<sub>grid_out|<sub>sensor.power_meter_exported_energy_daily|||
 |<sub>grid_in|<sub>sensor.power_meter_consumption_energy_daily|||
-|||||
+|**EMHASS**||||
+||<sub>automation.emhass_naive_mpc_optim_forecast|||
+||<sub>sensor.emhass_prediction_horizon|||
+||<sub>sensor.emhass_forecast_data|||
+||<sub>emhass_publish_data|||<sub>Rest command|
+||<sub>emhass_perfect_optim|||<sub>Rest command|
+||<sub>emhass_dayahead_optim_forecast|||<sub>Rest command|
+||<sub>emhass_naive_mpc_optim_forecast|||<sub>Rest command|
+||<sub>emhass_ml_load_forecast_model_fit|||<sub>Rest command|
+||<sub>emhass_ml_load_forecast_model_predict|||<sub>Rest command|
+||<sub>emhass_ml_load_forecast_model_tune|||<sub>Rest command|
 |<sub>grid_power_forecast|<sub>sensor.p_grid_forecast|||
 |<sub>load_power_forecast|<sub>sensor.p_load_forecast|||
 |<sub>inv_active_power_forecast|<sub>sensor.p_hybrid_inverter|||
@@ -160,14 +178,14 @@ The diagram and the table below shows the definitions and calculations used for 
 |||||
 |<sub>self_sufficiency_total|<sub>sensor.house_self_sufficiency_total|||
 |<sub>self_sufficiency_daily|<sub>sensor.house_self_sufficiency_daily|||
-|||||
-|<sub>sun_rising_time|<sub>sensor.hems_sun_rising|||
-|<sub>sun_setting_time|<sub>sensor.hems_sun_setting|||
-|<sub>solar_noon_time|<sub>sensor.hems_sun_solar_noon|||
-|<sub>prediction_end_time|<sub>sensor.hems_sun_prediction_end|||
-|<sub>pv_excess_start_time|<sub>sensor.hems_sun_pv_excess_start|||
-|<sub>pv_excess_end_time|<sub>sensor.hems_sun_pv_excess_end|||
-|||||
+|**Sun2**||||
+|<sub>sun_rising_time|<sub>sensor.hems_sun_rising|<sub>sensor||<sub>sun2|
+|<sub>sun_setting_time|<sub>sensor.hems_sun_setting|<sub>sensor||<sub>sun2|
+|<sub>solar_noon_time|<sub>sensor.hems_sun_solar_noon|<sub>sensor||<sub>sun2|
+|<sub>prediction_end_time|<sub>sensor.hems_sun_prediction_end|<sub>sensor||<sub>sun2|
+|<sub>pv_excess_start_time|<sub>sensor.hems_sun_pv_excess_start|<sub>sensor||<sub>sun2|
+|<sub>pv_excess_end_time|<sub>sensor.hems_sun_pv_excess_end|<sub>sensor||<sub>sun2|
+|**EPEXspot**||||
 |<sub>epexspot_price|<sub>sensor.epex_spot_data_price|||
 |<sub>epexspot_price_1|<sub>sensor.epex_spot_data_price_3|||
 |<sub>epexspot_price_2|<sub>sensor.epex_spot_data_price_1|||
@@ -184,51 +202,49 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>epexspot_quantile_3|<sub>sensor.epex_spot_data_quantile_2|||
 |||||
 |<sub>epexspot_data_update|<sub>binary_sensor.epex_spot_data_update|||
-|||||
+|**Solcast**||||
 |<sub>solcast_forecast_today|<sub>sensor.solcast_pv_forecast_prognose_heute|||
 |<sub>solcast_forecast_tomorrow|<sub>sensor.solcast_pv_forecast_prognose_fur_morgen|||
 |||||
 |<sub>solcast_last_poll_time|<sub>sensor.solcast_pv_forecast_zuletzt_abgefragte_api|||
 |<sub>solcast_api_request_limit|<sub>sensor.solcast_pv_forecast_api_limit|||
 |<sub>solcast_api_request_used|<sub>sensor.solcast_pv_forecast_verwendete_api|||
-|||||
+|**SG-Ready**||||
 |<sub>sg_ready_hp_lock|<sub>switch.406_wp_sg_ready_evu|||
 |<sub>sg_ready_pv_excess|<sub>switch.406_wp_sg_ready_pv_ma|||
+||<sub>sensor.sg_ready_mode|<sub>sensor||<sub>Template|
+|**Tibber**||||
+||<sub>sensor.tibber_prices|<sub>sensor||<sub>rest|
+||<sub>sensor.tibber_electricity_spot_price|<sub>sensor||<sub>rest|
+||<sub>sensor.tibber_hourly_cost|<sub>sensor||<sub>rest|
+||<sub>sensor.tibber_daily_cost|<sub>sensor||<sub>rest|
+||<sub>sensor.tibber_monthly_cost|<sub>sensor||<sub>rest|
+||<sub>sensor.tibber_yearly_cost|<sub>sensor||<sub>rest|
+||<sub>sensor.tibber_strompreisentwicklung_website_text|<sub>sensor||<sub>multiscrape|
+||<sub>sensor.tibber_hourly_cost_total|<sub>sensor||<sub>Template|
+||<sub>sensor.tibber_daily_cost_total|<sub>sensor||<sub>Template|
+||<sub>sensor.tibber_monthly_cost_total|<sub>sensor||<sub>Template|
+||<sub>sensor.tibber_yearly_cost_total|<sub>sensor||<sub>Template|
+||<sub>sensor.tibber_hourly_cost_statistics|<sub>sensor||<sub>Template|
+||<sub>sensor.tibber_daily_cost_statistics|<sub>sensor||<sub>Template|
+||<sub>sensor.tibber_monthly_cost_statistics|<sub>sensor||<sub>Template|
+||<sub>sensor.tibber_yearly_cost_statistics|<sub>sensor||<sub>Template|
+||<sub>input_number.tibber_basic_fee_monthly|<sub>Input_number||<sub>Helper|
+||<sub>input_number.tibber_grid_usage_fee_daily|<sub>Input_number||<sub>Helper|
+||<sub>input_number.tibber_electricity_meter_fee_daily|<sub>Input_number||<sub>Helper|
+||<sub>nput_number.tibber_vat_rate|<sub>Input_number||<sub>Helper|
 
-#
-# - automation.emhass_naive_mpc_optim_forecast
+
+
 #
 # - binary_sensor.batteries_charge_from_grid
 # - binary_sensor.batteries_maximum_charging_power
 # - binary_sensor.batteries_maximum_discharging_power
 # - binary_sensor.batteries_forcible_charge
 #
-# - sensor.emhass_prediction_horizon
 # - sensor.load_forecast_remaining_today_every_minute
 # - sensor.solcast_forecast_remaining_today_every_minute
 #
-# - sensor.emhass_forecast_data
-#
-# - input_number.batteries_soc_setpoint_low
-# - input_number.batteries_soc_setpoint_neutral
-# - input_number.batteries_soc_setpoint_high
-# - input_number.batteries_soc_setpoint_forcible_charge
-#
-# - input_number.epexspot_quantile_setpoint_low
-# - input_number.epexspot_quantile_setpoint_neutral
-# - input_number.epexspot_quantile_setpoint_high
-#
-# ########## Rest commands ##########
-# 
-# - emhass_publish_data
-# - emhass_perfect_optim
-# - emhass_dayahead_optim_forecast
-# - emhass_naive_mpc_optim_forecast
-#
-# - emhass_ml_load_forecast_model_fit
-# - emhass_ml_load_forecast_model_predict
-# - emhass_ml_load_forecast_model_tune
-
 # - automation.epex_spot_fetch_data
 #
 # - binary_sensor.epex_spot_data_update
@@ -240,10 +256,6 @@ The diagram and the table below shows the definitions and calculations used for 
 # - sensor.epex_spot_data_price
 # - sensor.epex_spot_data_net_price
 # - sensor.epex_spot_data_quantile
-
-#
-# - sensor.sg_ready_mode
-#
 
 #
 # - sensor.batteries_discharge_power_average_last_24h
@@ -262,11 +274,6 @@ The diagram and the table below shows the definitions and calculations used for 
 # - sensor.batteries_discharge_loss_daily
 # - sensor.batteries_charge_loss_daily
 #
-
-#
-# - sensor.inverter_pv_1_power
-# - sensor.inverter_pv_2_power
-# - sensor.inverter_pv_power
 #
 # - sensor.inverter_total_solar_yield
 # - sensor.inverter_total_efficiency
@@ -352,40 +359,3 @@ The diagram and the table below shows the definitions and calculations used for 
 # - sensor.solcast_pv_forecast_api_update
 #
 
-#
-# - sensor.hems_sun_prediction_end
-# - sensor.hems_sun_pv_excess_end
-# - sensor.hems_sun_pv_excess_start
-#
-
-#
-# ########## Rest Sensors ##########
-#
-# - sensor.tibber_prices
-# - sensor.tibber_electricity_spot_price
-# - sensor.tibber_hourly_cost
-# - sensor.tibber_daily_cost
-# - sensor.tibber_monthly_cost
-# - sensor.tibber_yearly_cost
-#
-# ########## Multiscrape Sensors ##########
-#
-# - sensor.tibber_strompreisentwicklung_website_text
-#
-# ########## Entities ##########
-#
-# - sensor.tibber_hourly_cost_total
-# - sensor.tibber_daily_cost_total
-# - sensor.tibber_monthly_cost_total
-# - sensor.tibber_yearly_cost_total
-#
-# - sensor.tibber_hourly_cost_statistics
-# - sensor.tibber_daily_cost_statistics
-# - sensor.tibber_monthly_cost_statistics
-# - sensor.tibber_yearly_cost_statistics
-#
-# - input_number.tibber_basic_fee_monthly
-# - input_number.tibber_grid_usage_fee_daily
-# - input_number.tibber_electricity_meter_fee_daily
-# - input_number.tibber_vat_rate
-#
