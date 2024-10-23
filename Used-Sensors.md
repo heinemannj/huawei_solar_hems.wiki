@@ -29,10 +29,10 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>Batteries_Charge_from_Grid_Power<br>inv_in_grid_power|<sub>W|<sub>= -min(0, inv_active_power)<br>= -min(0, **[32080]**)|
 ||<sub>Batteries_Discharge_Power|<sub>W|<sub>= -min(0, **[32064] - [32080]**)|
 ||<sub>Batteries_Discharge_Power_Average_last_24h|<sub>W|<sub>= statistics(-min(0, **[32064] - [32080]**), mean, 24h)|
-|<sub>**37113**|<sub>**Power_Meter_Active_Power**<br>pm_active_power|<sub>W|<sub>In(-), Out(+)|
+|<sub>**37113**|<sub>**Power_Meter_Active_Power**<br>grid_active_power|<sub>W|<sub>In(-), Out(+)|
 ||<sub>Grid_Import_Power|<sub>W|<sub>= -min(0, **[37113]**)|
 ||<sub>Grid_Export_Power|<sub>W|<sub>= max(0, **[37113]**)|
-||<sub>**House_Consumption_Power**|<sub>W|<sub>= inv_in_power - bat_active_power - pm_active_power<br>= inv_in_power - (inv_in_power - inv_active_power) - pm_active_power<br>= inv_active_power - pm_active_power<br>= **[32080] - [37113]**|
+||<sub>**House_Consumption_Power**<br>house_power|<sub>W|<sub>= inv_in_power - bat_active_power - grid_active_power<br>= inv_in_power - (inv_in_power - inv_active_power) - grid_active_power<br>= inv_active_power - grid_active_power<br>= **[32080] - [37113]**|
 |||||
 |<sub>**32108**|<sub>Inverter_Total_DC_Input_Energy<br>**PV_Yield**|<sub>kWh|<sub>= pv_yield_strings|
 ||<sub>PV_Yield_Quarter_Hourly<br>PV_Yield_Hourly<br>PV_Yield_Daily|<sub>kWh|<sub>= UM(pv_yield)<br>= UM(**[32108]**)|
@@ -69,8 +69,8 @@ The diagram and the table below shows the definitions and calculations used for 
 |||||
 |<sub>**37046**|<sub>Batteries Maximum charge power<br>bat_rated_discharge_power|<sub>W||
 |<sub>**37048**|<sub>Batteries Maximum discharge power<br>bat_rated_discharge_power|<sub>W||
-|<sub>**37760**|<sub>Batteries State of capacity<br>bat_soc|<sub>%||
-|<sub>**37758**|<sub>Batteries_Rated_Capacity|<sub>Wh||
+|<sub>**37760**|<sub>Batteries_State_of_capacity<br>bat_soc|<sub>%||
+|<sub>**37758**|<sub>Batteries_Rated_Capacity<br>bat_rated_capacity|<sub>Wh||
 ||<sub>Batteries_Rated_Charge_Energy|<sub>kWh|<sub>= **[37758]** * 1.15|
 ||<sub>Batteries_State_of_Capacity_Energy<br>bat_soc_energy|<sub>kWh|<sub>= **[37758]** * 1.15 * **[37760]** / 100|
 ||<sub>Batteries_State_of_Capacity_remaining_Charge_Energy|<sub>kWh|<sub>= **[37758]** * 1.15 * (1 - **[37760]** / 100)|
@@ -80,7 +80,7 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>House_Self_Sufficiency_Daily|<sub>%|<sub>= ( **[32114]** - UM(**[37119]**) - inv_in_grid ) / ( **[32114]** + UM(**[37121]**) - UM(**[37119]**) - UM(inv_in_grid) )|
 |<sub>32087|<sub>Inverter_Internal_Temperature|<sub>°C||
 |<sub>30362|<sub>Inverter_Rated_power<br>inv_rated_power|<sub>W|
-|<sub>30075|<sub>Inverter Max active power<br>inv_max_active_power|<sub>W|
+|<sub>30075|<sub>Inverter Max active power<br>sensor.inverter_power<br>inv_max_active_power|<sub>W|
 ||<sub>Inverter_Efficiency_Daily|<sub>%||
 ||<sub>Inverter_Efficiency_Average|<sub>%||
 
@@ -88,35 +88,14 @@ The diagram and the table below shows the definitions and calculations used for 
 
 
 
-
-
 |<sub>Variable|<sub>Entity|<sub>Type|<sub>Unit|<sub>Platform|
 | --- | --- | --- | ---:| --- |
-|<sub>pv_1_current|<sub>sensor.inverter_pv_1_current|||
-|<sub>pv_1_voltage|<sub>sensor.inverter_pv_1_voltage|||
-|<sub>pv_2_current|<sub>sensor.inverter_pv_2_current|||
-|<sub>pv_2_voltage|<sub>sensor.inverter_pv_2_voltage|||
-||<sub>sensor.inverter_pv_1_power|<sub>sensor||<sub>template|
-||<sub>sensor.inverter_pv_2_power|<sub>sensor||<sub>template|
-||<sub>sensor.inverter_pv_power|<sub>sensor||<sub>template|
-|||||
-|<sub>inv_rated_power|<sub>sensor.inverter_rated_power|||
-|<sub>inv_max_active_power|<sub>sensor.inverter_power|||
-|||||
-|<sub>inv_input_power|<sub>sensor.inverter_input_power|||
-|<sub>inv_active_power|<sub>sensor.inverter_active_power|||
-|<sub>grid_active_power|<sub>sensor.power_meter_active_power|||
-|<sub>house_power|<sub>sensor.house_consumption_power|||
-|||||
-|<sub>bat_rated_capacity|<sub>sensor.batteries_rated_capacity|||
 |<sub>bat_rated_charge_power|<sub>sensor.batteries_maximum_charge_power|||
 |<sub>bat_rated_discharge_power|<sub>sensor.batteries_maximum_discharge_power|||
 |||||
 |<sub>bat_power|<sub>sensor.batteries_charge_discharge_power|||
 |<sub>bat_charge_power_average_last_30mins|<sub>sensor.batteries_charge_power_average_last_30mins|||
 |<sub>bat_discharge_power_average_last_24h|<sub>sensor.batteries_discharge_power_average_last_24h|||
-|||||
-|<sub>bat_soc|<sub>sensor.batteries_state_of_capacity|||
 |||||
 |<sub>pv_yield_total|<sub>sensor.inverter_total_dc_input_energy|||
 |<sub>inv_out_total|<sub>sensor.inverter_total_yield|||
@@ -179,6 +158,10 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>epexspot_quantile_setpoint_low|<sub>input_number.epexspot_quantile_setpoint_low|<sub>input_number||<sub>helper|
 |<sub>epexspot_quantile_setpoint_neutral|<sub>input_number.epexspot_quantile_setpoint_neutral|<sub>input_number||<sub>helper|
 |<sub>epexspot_quantile_setpoint_high|<sub>input_number.epexspot_quantile_setpoint_high|<sub>input_number||<sub>helper|
+||<sub>binary_sensor.batteries_charge_from_grid|<sub>binary_sensor||<sub>template|
+||<sub>binary_sensor.batteries_maximum_charging_power|<sub>binary_sensor||<sub>template|
+||<sub>binary_sensor.batteries_maximum_discharging_power|<sub>binary_sensor||<sub>template|
+||<sub>binary_sensor.batteries_forcible_charge|<sub>binary_sensor||<sub>template|
 |<sub>load_energy_forecast|<sub>sensor.load_forecast_remaining_today_every_minute|<sub>sensor||<sub>template|
 |<sub>solar_energy_forecast|<sub>sensor.solcast_forecast_remaining_today_every_minute|<sub>sensor||<sub>template|
 |**Sun2**||||
@@ -237,11 +220,6 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>sensor.tibber_yearly_cost_statistics|<sub>sensor||<sub>template|
 
 
-- binary_sensor.batteries_charge_from_grid
-- binary_sensor.batteries_maximum_charging_power
-- binary_sensor.batteries_maximum_discharging_power
-- binary_sensor.batteries_forcible_charge
-
 
 - sensor.inverter_total_solar_yield
 - sensor.inverter_total_efficiency
@@ -286,15 +264,6 @@ The diagram and the table below shows the definitions and calculations used for 
 - sensor.house_consumption_energy_monthly
 - sensor.house_consumption_energy_yearly
 
-- sensor.batteries_active_power
-- sensor.batteries_charge_power
-- sensor.batteries_discharge_power
-- sensor.batteries_charge_from_grid_power
-- sensor.grid_export_power
-- sensor.grid_import_power
-
-- sensor.inverter_input_power_corrected
 - sensor.solar_yield
-
 
 - sensor.batteries_charge_from_grid_energy_total
