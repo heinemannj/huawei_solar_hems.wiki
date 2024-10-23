@@ -25,17 +25,17 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>37765|<sub>~Batteries_Charge_Discharge_Power~|<sub>W|<sub>= bat_active_power<br>= inv_in_power - inv_active_power<br>In(+), Out(-)|
 ||<sub>**Batteries_Active_Power**<br>bat_active_power|<sub>W|<sub>= inv_in_power - inv_active_power<br>**= [32064] - [32080]**<br>In(+), Out(-)|
 ||<sub>Batteries_Charge_Power|<sub>W|<sub>= max(0, **[32064] - [32080]**)|
-||<sub>Batteries_Charge_Power_Average_last_30mins|<sub>W|<sub>= statistics(max(0, **[32064] - [32080]**, mean, 0.5h)|
+||<sub>Batteries_Charge_Power_Average_last_30mins<br>bat_charge_power_average_last_30mins|<sub>W|<sub>= statistics(max(0, **[32064] - [32080]**, mean, 0.5h)|
 ||<sub>Batteries_Charge_from_Grid_Power<br>inv_in_grid_power|<sub>W|<sub>= -min(0, inv_active_power)<br>= -min(0, **[32080]**)|
 ||<sub>Batteries_Discharge_Power|<sub>W|<sub>= -min(0, **[32064] - [32080]**)|
-||<sub>Batteries_Discharge_Power_Average_last_24h|<sub>W|<sub>= statistics(-min(0, **[32064] - [32080]**), mean, 24h)|
+||<sub>Batteries_Discharge_Power_Average_last_24h<br>bat_discharge_power_average_last_24h|<sub>W|<sub>= statistics(-min(0, **[32064] - [32080]**), mean, 24h)|
 |<sub>**37113**|<sub>**Power_Meter_Active_Power**<br>grid_active_power|<sub>W|<sub>In(-), Out(+)|
 ||<sub>Grid_Import_Power|<sub>W|<sub>= -min(0, **[37113]**)|
 ||<sub>Grid_Export_Power|<sub>W|<sub>= max(0, **[37113]**)|
 ||<sub>**House_Consumption_Power**<br>house_power|<sub>W|<sub>= inv_in_power - bat_active_power - grid_active_power<br>= inv_in_power - (inv_in_power - inv_active_power) - grid_active_power<br>= inv_active_power - grid_active_power<br>= **[32080] - [37113]**|
 |||||
-|<sub>**32108**|<sub>Inverter_Total_DC_Input_Energy<br>**PV_Yield**|<sub>kWh|<sub>= pv_yield_strings|
-||<sub>PV_Yield_Quarter_Hourly<br>PV_Yield_Hourly<br>PV_Yield_Daily|<sub>kWh|<sub>= UM(pv_yield)<br>= UM(**[32108]**)|
+|<sub>**32108**|<sub>Inverter_Total_DC_Input_Energy<br>**pv_yield_total**|<sub>kWh|<sub>= pv_yield_strings|
+||<sub>PV_Yield_Quarter_Hourly<br>PV_Yield_Hourly<br>PV_Yield_Daily<br>pv_yield|<sub>kWh|<sub>= UM(pv_yield)<br>= UM(**[32108]**)|
 ||<sub>**PV_Yield_Strings**|<sub>kWh|<sub>= integration(pv_power, left)<br>= integration(**[32016] * [32017] + [32018] * [32019]**, left)|
 ||<sub>PV_Yield_Strings_Quarter_Hourly<br>PV_Yield_Strings_Hourly<br>PV_Yield_Strings_Daily|<sub>kWh|<sub>= UM(**pv_yield_strings**)|
 ||<sub>**Solar_Yield <sup>3**<br>inv_in_solar|<sub>kWh|<sub>= integration(inv_in_power, left)<br>= integration(**[32064]**, left)|
@@ -67,7 +67,7 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>Solar_Yield_Self_Use_Total<br>Inverter_Yield_Self_Use_Total|<sub>kWh|<sub>= inv_out - gid_out - inv_in_grid<br>= **[32106]** - **[37119]** - inv_in_grid|
 ||<sub>Inverter_Yield_Self_Use_Daily|<sub>kWh|<sub>= **[32114]** - UM(**[37119]**) - UM(inv_in_grid)|
 |||||
-|<sub>**37046**|<sub>Batteries Maximum charge power<br>bat_rated_discharge_power|<sub>W||
+|<sub>**37046**|<sub>Batteries Maximum charge power<br>bat_rated_charge_power|<sub>W||
 |<sub>**37048**|<sub>Batteries Maximum discharge power<br>bat_rated_discharge_power|<sub>W||
 |<sub>**37760**|<sub>Batteries_State_of_capacity<br>bat_soc|<sub>%||
 |<sub>**37758**|<sub>Batteries_Rated_Capacity<br>bat_rated_capacity|<sub>Wh||
@@ -90,21 +90,12 @@ The diagram and the table below shows the definitions and calculations used for 
 
 |<sub>Variable|<sub>Entity|<sub>Type|<sub>Unit|<sub>Platform|
 | --- | --- | --- | ---:| --- |
-|<sub>bat_rated_charge_power|<sub>sensor.batteries_maximum_charge_power|||
-|<sub>bat_rated_discharge_power|<sub>sensor.batteries_maximum_discharge_power|||
-|||||
-|<sub>bat_power|<sub>sensor.batteries_charge_discharge_power|||
-|<sub>bat_charge_power_average_last_30mins|<sub>sensor.batteries_charge_power_average_last_30mins|||
-|<sub>bat_discharge_power_average_last_24h|<sub>sensor.batteries_discharge_power_average_last_24h|||
-|||||
-|<sub>pv_yield_total|<sub>sensor.inverter_total_dc_input_energy|||
 |<sub>inv_out_total|<sub>sensor.inverter_total_yield|||
 |<sub>bat_in_total|<sub>sensor.batteries_total_charge|||
 |<sub>bat_out_total|<sub>sensor.batteries_total_discharge|||
 |<sub>grid_out_total|<sub>sensor.power_meter_exported|||
 |<sub>grid_in_total|<sub>sensor.power_meter_consumption|||
 |||||
-|<sub>pv_yield|<sub>sensor.pv_yield_daily|||
 |<sub>solar_yield|<sub>sensor.solar_yield_daily|||
 |||||
 |<sub>inv_in_solar|<sub>sensor.solar_yield_daily|||
@@ -226,18 +217,6 @@ The diagram and the table below shows the definitions and calculations used for 
 
 - sensor.inverter_daily_solar_yield
 - sensor.inverter_daily_efficiency
-
-- sensor.pv_yield_strings
-
-- sensor.pv_yield_strings_quarter_hourly
-- sensor.pv_yield_strings_hourly
-- sensor.pv_yield_strings_daily
-
-- sensor.pv_yield_quarter_hourly
-- sensor.pv_yield_hourly
-
-- sensor.solar_yield_quarter_hourly
-- sensor.solar_yield_hourly
 
 - sensor.inverter_yield_quarter_hourly
 - sensor.inverter_yield_hourly
