@@ -10,15 +10,15 @@ The diagram and the table below shows the definitions and calculations used for 
 | -----------------------------------------------------------------------------------------------|
 | ![Dashboard-6](https://github.com/heinemannj/huawei_solar_ems/blob/main/assets/dashboard-6.png)|
 
-|<sub>Reg|<sub>Sensor|<sub>Unit|<sub>Calculation|
-| ------:| --------- | -------:| -------------- |
-|<sub>**32016**|<sub>Inverter_PV_1_Voltage|<sub>V||
-|<sub>**32017**|<sub>Inverter_PV_1_Current|<sub>A||
-||<sub>Inverter_PV_1_Power|<sub>W|<sub>= **[32016] * [32017]**|
-|<sub>**32018**|<sub>Inverter_PV_2_Voltage|<sub>V||
-|<sub>**32019**|<sub>Inverter_PV_2_Current|<sub>A||
-||<sub>Inverter_PV_2_Power|<sub>W|<sub>= **[32018] * [32019]**|
-||<sub>Inverter_PV_Power<br>**pv_power**|<sub>W|<sub>= pv_1_power * pv_2_power<br>= **[32016] * [32017]** + **[32018] * [32019]**|
+|<sub>Reg|<sub>Sensor|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Platform|
+| ---:| --- | ---:| --- | --- | --- |
+|<sub>**32016**|<sub>Inverter_PV_1_Voltage<br>pv_1_voltage|<sub>V||
+|<sub>**32017**|<sub>Inverter_PV_1_Current<br>pv_1_current|<sub>A||
+||<sub>Inverter_PV_1_Power<br>pv_1_power|<sub>W|<sub>= pv_1_voltage * pv_1_current<br>= **[32016] * [32017]**|
+|<sub>**32018**|<sub>Inverter_PV_2_Voltage<br>pv_2_voltage|<sub>V||
+|<sub>**32019**|<sub>Inverter_PV_2_Current<br>pv_2_current|<sub>A||
+||<sub>Inverter_PV_2_Power<br>pv_2_power|<sub>W|<sub>= pv_2_voltage * pv_2_current<br>= **[32018] * [32019]**|
+||<sub>Inverter_PV_Power<br>**pv_power**|<sub>W|<sub>= pv_1_power + pv_2_power<br>= **[32016] * [32017]** + **[32018] * [32019]**|
 |<sub>**32064**|<sub>**Inverter_Input_Power**<br>inv_in_power|<sub>W||
 ||<sub>~Inverter_Input_Power_Corrected<sup> 1~|<sub>W|~<sub>= [32064]*n~|
 |<sub>**32080**|<sub>**Inverter_Active_Power**<br>inv_active_power|<sub>W|<sub>In(-), Out(+)|
@@ -92,15 +92,6 @@ The diagram and the table below shows the definitions and calculations used for 
 
 |<sub>Variable|<sub>Entity|<sub>Type|<sub>Unit|<sub>Platform|
 | --- | --- | --- | ---:| --- |
-|<sub>bat_soc_setpoint_low|<sub>input_number.batteries_soc_setpoint_low|||
-|<sub>bat_soc_setpoint_neutral|<sub>input_number.batteries_soc_setpoint_neutral|||
-|<sub>bat_soc_setpoint_high|<sub>input_number.batteries_soc_setpoint_high|||
-|<sub>bat_soc_setpoint_forcible_charge|<sub>input_number.batteries_soc_setpoint_forcible_charge|||
-|||||
-|<sub>epexspot_quantile_setpoint_low|<sub>input_number.epexspot_quantile_setpoint_low|||
-|<sub>epexspot_quantile_setpoint_neutral|<sub>input_number.epexspot_quantile_setpoint_neutral|||
-|<sub>epexspot_quantile_setpoint_high|<sub>input_number.epexspot_quantile_setpoint_high|||
-|||||
 |<sub>pv_1_current|<sub>sensor.inverter_pv_1_current|||
 |<sub>pv_1_voltage|<sub>sensor.inverter_pv_1_voltage|||
 |<sub>pv_2_current|<sub>sensor.inverter_pv_2_current|||
@@ -149,24 +140,7 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>bat_out_loss|<sub>sensor.batteries_discharge_loss_daily|||
 |<sub>grid_out|<sub>sensor.power_meter_exported_energy_daily|||
 |<sub>grid_in|<sub>sensor.power_meter_consumption_energy_daily|||
-|**EMHASS**||||
-||<sub>automation.emhass_naive_mpc_optim_forecast|||
-||<sub>sensor.emhass_prediction_horizon|||
-||<sub>sensor.emhass_forecast_data|||
-||<sub>emhass_publish_data|||<sub>rest command|
-||<sub>emhass_perfect_optim|||<sub>rest command|
-||<sub>emhass_dayahead_optim_forecast|||<sub>rest command|
-||<sub>emhass_naive_mpc_optim_forecast|||<sub>rest command|
-||<sub>emhass_ml_load_forecast_model_fit|||<sub>rest command|
-||<sub>emhass_ml_load_forecast_model_predict|||<sub>rest command|
-||<sub>emhass_ml_load_forecast_model_tune|||<sub>rest command|
-|<sub>grid_power_forecast|<sub>sensor.p_grid_forecast|||
-|<sub>load_power_forecast|<sub>sensor.p_load_forecast|||
-|<sub>inv_active_power_forecast|<sub>sensor.p_hybrid_inverter|||
-|<sub>prediction_status|<sub>sensor.optim_status|||
 |||||
-|<sub>load_energy_forecast|<sub>sensor.load_forecast_remaining_today_every_minute|||
-|<sub>solar_energy_forecast|<sub>sensor.solcast_forecast_remaining_today_every_minute|||
 |<sub>bat_charge_energy_remaining|<sub>sensor.batteries_state_of_capacity_remaining_charge_energy|||
 ||<sub>sensor.batteries_state_of_capacity_energy|||
 ||<sub>sensor.batteries_state_of_capacity_remaining_discharge_time|||
@@ -182,6 +156,31 @@ The diagram and the table below shows the definitions and calculations used for 
 |||||
 |<sub>self_sufficiency_total|<sub>sensor.house_self_sufficiency_total|||
 |<sub>self_sufficiency_daily|<sub>sensor.house_self_sufficiency_daily|||
+|**EMHASS**||||
+||<sub>automation.emhass_naive_mpc_optim_forecast|||<sub>automation|
+||<sub>sensor.emhass_prediction_horizon|<sub>sensor||<sub>template|
+||<sub>sensor.emhass_forecast_data|<sub>sensor||<sub>template|
+||<sub>emhass_publish_data|||<sub>rest command|
+||<sub>emhass_perfect_optim|||<sub>rest command|
+||<sub>emhass_dayahead_optim_forecast|||<sub>rest command|
+||<sub>emhass_naive_mpc_optim_forecast|||<sub>rest command|
+||<sub>emhass_ml_load_forecast_model_fit|||<sub>rest command|
+||<sub>emhass_ml_load_forecast_model_predict|||<sub>rest command|
+||<sub>emhass_ml_load_forecast_model_tune|||<sub>rest command|
+|<sub>grid_power_forecast|<sub>sensor.p_grid_forecast|<sub>sensor||<sub>emhass|
+|<sub>load_power_forecast|<sub>sensor.p_load_forecast|<sub>sensor||<sub>emhass|
+|<sub>inv_active_power_forecast|<sub>sensor.p_hybrid_inverter|<sub>sensor||<sub>emhass|
+|<sub>prediction_status|<sub>sensor.optim_status|<sub>sensor||<sub>emhass|
+|**HEMS**||||
+|<sub>bat_soc_setpoint_low|<sub>input_number.batteries_soc_setpoint_low|<sub>input_number||<sub>helper|
+|<sub>bat_soc_setpoint_neutral|<sub>input_number.batteries_soc_setpoint_neutral|<sub>input_number||<sub>helper|
+|<sub>bat_soc_setpoint_high|<sub>input_number.batteries_soc_setpoint_high|<sub>input_number||<sub>helper|
+|<sub>bat_soc_setpoint_forcible_charge|<sub>input_number.batteries_soc_setpoint_forcible_charge|<sub>input_number||<sub>helper|
+|<sub>epexspot_quantile_setpoint_low|<sub>input_number.epexspot_quantile_setpoint_low|<sub>input_number||<sub>helper|
+|<sub>epexspot_quantile_setpoint_neutral|<sub>input_number.epexspot_quantile_setpoint_neutral|<sub>input_number||<sub>helper|
+|<sub>epexspot_quantile_setpoint_high|<sub>input_number.epexspot_quantile_setpoint_high|<sub>input_number||<sub>helper|
+|<sub>load_energy_forecast|<sub>sensor.load_forecast_remaining_today_every_minute|<sub>sensor||<sub>template|
+|<sub>solar_energy_forecast|<sub>sensor.solcast_forecast_remaining_today_every_minute|<sub>sensor||<sub>template|
 |**Sun2**||||
 |<sub>sun_rising_time|<sub>sensor.hems_sun_rising|<sub>sensor||<sub>sun2|
 |<sub>sun_setting_time|<sub>sensor.hems_sun_setting|<sub>sensor||<sub>sun2|
@@ -190,6 +189,8 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>pv_excess_start_time|<sub>sensor.hems_sun_pv_excess_start|<sub>sensor||<sub>sun2|
 |<sub>pv_excess_end_time|<sub>sensor.hems_sun_pv_excess_end|<sub>sensor||<sub>sun2|
 |**EPEXspot**||||
+||<sub>automation.epex_spot_fetch_data|||<sub>automation|
+|<sub>epexspot_data_update|<sub>binary_sensor.epex_spot_data_update|<sub>binary_sensor||<sub>template|
 |<sub>epexspot_price|<sub>sensor.epex_spot_data_price|<sub>sensor||<sub>template|
 |<sub>epexspot_price_1|<sub>sensor.epex_spot_data_price_3|<sub>sensor||<sub>epexspot|
 |<sub>epexspot_price_2|<sub>sensor.epex_spot_data_price_1|<sub>sensor||<sub>epexspot|
@@ -202,16 +203,14 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>epexspot_quantile_1|<sub>sensor.epex_spot_data_quantile_3|<sub>sensor||<sub>epexspot|
 |<sub>epexspot_quantile_2|<sub>sensor.epex_spot_data_quantile_1|<sub>sensor||<sub>epexspot|
 |<sub>epexspot_quantile_3|<sub>sensor.epex_spot_data_quantile_2|<sub>sensor||<sub>epexspot|
-|<sub>epexspot_data_update|<sub>binary_sensor.epex_spot_data_update|<sub>binary_sensor||<sub>template|
-||<sub>automation.epex_spot_fetch_data|||<sub>template|
 |**Solcast**||||
 |<sub>solcast_forecast_today|<sub>sensor.solcast_pv_forecast_prognose_heute|<sub>sensor||<sub>solcast|
 |<sub>solcast_forecast_tomorrow|<sub>sensor.solcast_pv_forecast_prognose_fur_morgen|<sub>sensor||<sub>solcast|
 |<sub>solcast_last_poll_time|<sub>sensor.solcast_pv_forecast_zuletzt_abgefragte_api|<sub>sensor||<sub>solcast|
 |<sub>solcast_api_request_limit|<sub>sensor.solcast_pv_forecast_api_limit|<sub>sensor||<sub>solcast|
 |<sub>solcast_api_request_used|<sub>sensor.solcast_pv_forecast_verwendete_api|<sub>sensor||<sub>solcast|
-||<sub>automation.solcast_pv_forecast_api_update|||<sub>automation
-||<sub>sensor.solcast_pv_forecast_api_update|<sub>sensor||<sub>template
+||<sub>automation.solcast_pv_forecast_api_update|||<sub>automation|
+||<sub>sensor.solcast_pv_forecast_api_update|<sub>sensor||<sub>template|
 |**SG-Ready**||||
 |<sub>sg_ready_hp_lock|<sub>switch.406_wp_sg_ready_evu|<sub>switch||<sub>shelly|
 |<sub>sg_ready_pv_excess|<sub>switch.406_wp_sg_ready_pv_ma|<sub>switch||<sub>shelly|
@@ -224,6 +223,10 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>sensor.tibber_monthly_cost|<sub>sensor||<sub>rest|
 ||<sub>sensor.tibber_yearly_cost|<sub>sensor||<sub>rest|
 ||<sub>sensor.tibber_strompreisentwicklung_website_text|<sub>sensor||<sub>multiscrape|
+||<sub>input_number.tibber_basic_fee_monthly|<sub>input_number||<sub>helper|
+||<sub>input_number.tibber_grid_usage_fee_daily|<sub>input_number||<sub>helper|
+||<sub>input_number.tibber_electricity_meter_fee_daily|<sub>input_number||<sub>helper|
+||<sub>input_number.tibber_vat_rate|<sub>input_number||<sub>helper|
 ||<sub>sensor.tibber_hourly_cost_total|<sub>sensor||<sub>template|
 ||<sub>sensor.tibber_daily_cost_total|<sub>sensor||<sub>template|
 ||<sub>sensor.tibber_monthly_cost_total|<sub>sensor||<sub>template|
@@ -232,10 +235,6 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>sensor.tibber_daily_cost_statistics|<sub>sensor||<sub>template|
 ||<sub>sensor.tibber_monthly_cost_statistics|<sub>sensor||<sub>template|
 ||<sub>sensor.tibber_yearly_cost_statistics|<sub>sensor||<sub>template|
-||<sub>input_number.tibber_basic_fee_monthly|<sub>input_number||<sub>helper|
-||<sub>input_number.tibber_grid_usage_fee_daily|<sub>input_number||<sub>helper|
-||<sub>input_number.tibber_electricity_meter_fee_daily|<sub>input_number||<sub>helper|
-||<sub>input_number.tibber_vat_rate|<sub>input_number||<sub>helper|
 
 
 - binary_sensor.batteries_charge_from_grid
@@ -299,10 +298,3 @@ The diagram and the table below shows the definitions and calculations used for 
 
 
 - sensor.batteries_charge_from_grid_energy_total
-
-
-Potentially depricated:
-
-- sensor.hwc_charge_interval_night
-- sensor.heating_off_interval_morning
-- sensor.heating_off_interval_evening
