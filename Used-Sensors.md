@@ -89,6 +89,7 @@ The diagram and the table below shows the definitions and calculations used for 
 
 
 
+
 |<sub>Variable|<sub>Entity|<sub>Type|<sub>Unit|<sub>Platform|
 | --- | --- | --- | ---:| --- |
 |<sub>bat_soc_setpoint_low|<sub>input_number.batteries_soc_setpoint_low|||
@@ -167,6 +168,9 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>load_energy_forecast|<sub>sensor.load_forecast_remaining_today_every_minute|||
 |<sub>solar_energy_forecast|<sub>sensor.solcast_forecast_remaining_today_every_minute|||
 |<sub>bat_charge_energy_remaining|<sub>sensor.batteries_state_of_capacity_remaining_charge_energy|||
+||<sub>sensor.batteries_state_of_capacity_energy|||
+||<sub>sensor.batteries_state_of_capacity_remaining_discharge_time|||
+||<sub>sensor.batteries_state_of_capacity_remaining_charge_time|||
 |||||
 |<sub>inv_out_weekly|<sub>sensor.inverter_yield_weekly|||
 |<sub>inv_out_monthly|<sub>sensor.inverter_yield_monthly|||
@@ -199,7 +203,8 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>epexspot_quantile_2|<sub>sensor.epex_spot_data_quantile_1|<sub>sensor||<sub>epexspot|
 |<sub>epexspot_quantile_3|<sub>sensor.epex_spot_data_quantile_2|<sub>sensor||<sub>epexspot|
 |<sub>epexspot_data_update|<sub>binary_sensor.epex_spot_data_update|<sub>binary_sensor||<sub>template|
-|**solcast**||||
+||<sub>automation.epex_spot_fetch_data|||<sub>template|
+|**Solcast**||||
 |<sub>solcast_forecast_today|<sub>sensor.solcast_pv_forecast_prognose_heute|<sub>sensor||<sub>solcast|
 |<sub>solcast_forecast_tomorrow|<sub>sensor.solcast_pv_forecast_prognose_fur_morgen|<sub>sensor||<sub>solcast|
 |<sub>solcast_last_poll_time|<sub>sensor.solcast_pv_forecast_zuletzt_abgefragte_api|<sub>sensor||<sub>solcast|
@@ -230,47 +235,13 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>input_number.tibber_basic_fee_monthly|<sub>input_number||<sub>helper|
 ||<sub>input_number.tibber_grid_usage_fee_daily|<sub>input_number||<sub>helper|
 ||<sub>input_number.tibber_electricity_meter_fee_daily|<sub>input_number||<sub>helper|
-||<sub>nput_number.tibber_vat_rate|<sub>input_number||<sub>helper|
-
-
+||<sub>input_number.tibber_vat_rate|<sub>input_number||<sub>helper|
 
 
 - binary_sensor.batteries_charge_from_grid
 - binary_sensor.batteries_maximum_charging_power
 - binary_sensor.batteries_maximum_discharging_power
 - binary_sensor.batteries_forcible_charge
-
-- sensor.load_forecast_remaining_today_every_minute
-- sensor.solcast_forecast_remaining_today_every_minute
-
-- automation.epex_spot_fetch_data
-
-- binary_sensor.epex_spot_data_update
-
-- sensor.hwc_charge_interval_night
-- sensor.heating_off_interval_morning
-- sensor.heating_off_interval_evening
-
-- sensor.epex_spot_data_price
-- sensor.epex_spot_data_net_price
-- sensor.epex_spot_data_quantile
-
-
-- sensor.batteries_discharge_power_average_last_24h
-- sensor.batteries_charge_power_average_last_30mins
-
-- sensor.batteries_state_of_capacity_energy
-- sensor.batteries_state_of_capacity_remaining_discharge_time
-- sensor.batteries_state_of_capacity_remaining_charge_energy
-- sensor.batteries_state_of_capacity_remaining_charge_time
-
-
-
-- sensor.inverter_loss_daily
-- sensor.batteries_day_discharge_with_loss
-- sensor.batteries_day_charge_with_loss
-- sensor.batteries_discharge_loss_daily
-- sensor.batteries_charge_loss_daily
 
 
 - sensor.inverter_total_solar_yield
@@ -295,15 +266,12 @@ The diagram and the table below shows the definitions and calculations used for 
 - sensor.inverter_yield_hourly
 
 
-
 - sensor.house_consumption_energy_total
 - sensor.inverter_yield_self_use_total
-- sensor.house_self_sufficiency_total
 
 - sensor.house_consumption_energy_daily
 - sensor.house_consumption_solar_energy_daily
 - sensor.inverter_yield_self_use_daily
-- sensor.house_self_sufficiency_daily
 - sensor.house_consumption_energy_daily_control
 
 - sensor.inverter_yield_self_use_weekly
@@ -311,27 +279,14 @@ The diagram and the table below shows the definitions and calculations used for 
 - sensor.inverter_yield_self_use_yearly
 
 - sensor.power_meter_consumption_energy_hourly
-- sensor.power_meter_consumption_energy_daily
 - sensor.power_meter_consumption_energy_weekly
 - sensor.power_meter_consumption_energy_monthly
 - sensor.power_meter_consumption_energy_yearly
-
-- sensor.power_meter_exported_energy_daily
-- sensor.power_meter_exported_energy_weekly
-- sensor.power_meter_exported_energy_monthly
-- sensor.power_meter_exported_energy_yearly
-
-- sensor.inverter_yield_weekly
-- sensor.inverter_yield_monthly
-- sensor.inverter_yield_yearly
 
 - sensor.house_consumption_energy_weekly
 - sensor.house_consumption_energy_monthly
 - sensor.house_consumption_energy_yearly
 
-
-
-- sensor.house_consumption_power
 - sensor.batteries_active_power
 - sensor.batteries_charge_power
 - sensor.batteries_discharge_power
@@ -339,14 +294,15 @@ The diagram and the table below shows the definitions and calculations used for 
 - sensor.grid_export_power
 - sensor.grid_import_power
 
-
-
 - sensor.inverter_input_power_corrected
 - sensor.solar_yield
-- sensor.solar_yield_daily
 
-- sensor.pv_yield_daily
 
 - sensor.batteries_charge_from_grid_energy_total
-- sensor.batteries_charge_from_grid_energy_daily
 
+
+Potentially depricated:
+
+- sensor.hwc_charge_interval_night
+- sensor.heating_off_interval_morning
+- sensor.heating_off_interval_evening
