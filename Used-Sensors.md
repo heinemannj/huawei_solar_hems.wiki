@@ -10,9 +10,9 @@ The diagram and the table below shows the definitions and calculations used for 
 | -----------------------------------------------------------------------------------------------|
 | ![Dashboard-6](https://github.com/heinemannj/huawei_solar_ems/blob/main/assets/dashboard-6.png)|
 
-|<sub>Reg|<sub>Sensor|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Platform|
+|<sub>Reg|<sub>Sensor|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
 | ---:| --- | ---:| --- | --- | --- |
-|<sub>**32016**|<sub>Inverter_PV_1_Voltage</sub><br><sup>**pv_1_voltage**|<sub>V||
+|<sub>**32016**|<sub>Inverter_PV_1_Voltage</sub><br><sup>**pv_1_voltage**|<sub>V||<sub>sensor|<sub>Huawei Solar|
 |<sub>**32017**|<sub>Inverter_PV_1_Current</sub><br><sup>**pv_1_current**|<sub>A||
 ||<sub>Inverter_PV_1_Power</sub><br><sup>**pv_1_power**|<sub>W|<sub>= pv_1_voltage * pv_1_current<br>= **[32016] * [32017]**|
 |<sub>**32018**|<sub>Inverter_PV_2_Voltage</sub><br><sup>**pv_2_voltage**|<sub>V||
@@ -87,7 +87,7 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>Inverter_Daily_Efficiency|<sub>%||
 ||<sub>Inverter_Efficiency_Average|<sub>%||
 
-|<sub>Variable|<sub>Entity|<sub>Type|<sub>Unit|<sub>Platform|
+|<sub>Variable|<sub>Entity|<sub>Type|<sub>Unit|<sub>Integration|
 | --- | --- | --- | ---:| --- |
 |**EMHASS**||||
 ||<sub>automation.emhass_naive_mpc_optim_forecast|||<sub>automation|
