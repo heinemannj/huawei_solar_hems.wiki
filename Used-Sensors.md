@@ -10,6 +10,8 @@ The diagram and the table below shows the definitions and calculations used for 
 | -----------------------------------------------------------------------------------------------|
 | ![Dashboard-6](https://github.com/heinemannj/huawei_solar_ems/blob/main/assets/dashboard-6.png)|
 
+## Power flows
+
 |<sub>Reg|<sub>Sensor|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
 | ---:| --- | ---:| --- | --- | --- |
 |<sub>**32016**|<sub>Inverter_PV_1_Voltage</sub><br><sup>**pv_1_voltage**|<sub>V||<sub>sensor|<sub>Huawei Solar|
@@ -33,7 +35,11 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>Grid_Import_Power|<sub>W|<sub>= -min(0, **[37113]**)|
 ||<sub>Grid_Export_Power|<sub>W|<sub>= max(0, **[37113]**)|
 ||<sub>House_Consumption_Power</sub><br><sup>**house_power**|<sub>W|<sub>= inv_in_power - bat_active_power - grid_active_power<br>= inv_in_power - (inv_in_power - inv_active_power) - grid_active_power<br>= inv_active_power - grid_active_power<br>= **[32080] - [37113]**|
-|||||
+
+## Energy flows
+
+|<sub>Reg|<sub>Sensor|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
+| ---:| --- | ---:| --- | --- | --- |
 |<sub>**32108**|<sub>Inverter_Total_DC_Input_Energy</sub><br><sup>**pv_yield_total**|<sub>kWh|<sub>= pv_yield_strings|
 ||<sub>PV_Yield_Quarter_Hourly<br>PV_Yield_Hourly<br>PV_Yield_Daily</sub><br><sup>**pv_yield**|<sub>kWh|<sub>= UM(pv_yield_total)<br>= UM(**[32108]**)|
 ||<sub>**PV_Yield_Strings**|<sub>kWh|<sub>= integration(pv_power, left)<br>= integration(**[32016] * [32017] + [32018] * [32019]**, left)|
