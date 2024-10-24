@@ -12,75 +12,75 @@ The diagram and the table below shows the definitions and calculations used for 
 
 |<sub>Reg|<sub>Sensor|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Platform|
 | ---:| --- | ---:| --- | --- | --- |
-|<sub>**32016**|<sub>Inverter_PV_1_Voltage<br>pv_1_voltage|<sub>V||
-|<sub>**32017**|<sub>Inverter_PV_1_Current<br>pv_1_current|<sub>A||
-||<sub>Inverter_PV_1_Power<br>pv_1_power|<sub>W|<sub>= pv_1_voltage * pv_1_current<br>= **[32016] * [32017]**|
-|<sub>**32018**|<sub>Inverter_PV_2_Voltage<br>pv_2_voltage|<sub>V||
-|<sub>**32019**|<sub>Inverter_PV_2_Current<br>pv_2_current|<sub>A||
-||<sub>Inverter_PV_2_Power<br>pv_2_power|<sub>W|<sub>= pv_2_voltage * pv_2_current<br>= **[32018] * [32019]**|
-||<sub>Inverter_PV_Power<br>**pv_power**|<sub>W|<sub>= pv_1_power + pv_2_power<br>= **[32016] * [32017]** + **[32018] * [32019]**|
-|<sub>**32064**|<sub>**Inverter_Input_Power**<br>inv_in_power|<sub>W||
-||<sub>~Inverter_Input_Power_Corrected<sup> 1~|<sub>W|~<sub>= [32064]*n~|
-|<sub>**32080**|<sub>**Inverter_Active_Power**<br>inv_active_power|<sub>W|<sub>In(-), Out(+)|
+|<sub>**32016**|<sub>Inverter_PV_1_Voltage</sub><br><sup>**pv_1_voltage**|<sub>V||
+|<sub>**32017**|<sub>Inverter_PV_1_Current</sub><br><sup>**pv_1_current**|<sub>A||
+||<sub>Inverter_PV_1_Power</sub><br><sup>**pv_1_power**|<sub>W|<sub>= pv_1_voltage * pv_1_current<br>= **[32016] * [32017]**|
+|<sub>**32018**|<sub>Inverter_PV_2_Voltage</sub><br><sup>**pv_2_voltage**|<sub>V||
+|<sub>**32019**|<sub>Inverter_PV_2_Current</sub><br><sup>**pv_2_current**|<sub>A||
+||<sub>Inverter_PV_2_Power</sub><br><sup>**pv_2_power**|<sub>W|<sub>= pv_2_voltage * pv_2_current<br>= **[32018] * [32019]**|
+||<sub>Inverter_PV_Power</sub><br><sup>**pv_power**|<sub>W|<sub>= pv_1_power + pv_2_power<br>= **[32016] * [32017]** + **[32018] * [32019]**|
+|<sub>**32064**|<sub>Inverter_Input_Power</sub><br><sup>**inv_in_power**|<sub>W||
+||<sub>~Inverter_Input_Power_Corrected~|<sub>W|~<sub>= [32064]*n~|
+|<sub>**32080**|<sub>Inverter_Active_Power</sub><br><sup>**inv_active_power**|<sub>W|<sub>In(-), Out(+)|
 |<sub>37765|<sub>~Batteries_Charge_Discharge_Power~|<sub>W|<sub>= bat_active_power<br>= inv_in_power - inv_active_power<br>In(+), Out(-)|
-||<sub>**Batteries_Active_Power**<br>bat_active_power|<sub>W|<sub>= inv_in_power - inv_active_power<br>**= [32064] - [32080]**<br>In(+), Out(-)|
+||<sub>Batteries_Active_Power</sub><br><sup>**bat_active_power**|<sub>W|<sub>= inv_in_power - inv_active_power<br>**= [32064] - [32080]**<br>In(+), Out(-)|
 ||<sub>Batteries_Charge_Power|<sub>W|<sub>= max(0, **[32064] - [32080]**)|
-||<sub>Batteries_Charge_Power_Average_last_30mins<br>bat_charge_power_average_last_30mins|<sub>W|<sub>= statistics(max(0, **[32064] - [32080]**, mean, 0.5h)|
-||<sub>Batteries_Charge_from_Grid_Power<br>inv_in_grid_power|<sub>W|<sub>= -min(0, inv_active_power)<br>= -min(0, **[32080]**)|
+||<sub>Batteries_Charge_Power_Average_last_30mins</sub><br><sup>bat_charge_power_average_last_30mins|<sub>W|<sub>= statistics(max(0, **[32064] - [32080]**, mean, 0.5h)|
+||<sub>Batteries_Charge_from_Grid_Power</sub><br><sup>inv_in_grid_power|<sub>W|<sub>= -min(0, inv_active_power)<br>= -min(0, **[32080]**)|
 ||<sub>Batteries_Discharge_Power|<sub>W|<sub>= -min(0, **[32064] - [32080]**)|
-||<sub>Batteries_Discharge_Power_Average_last_24h<br>bat_discharge_power_average_last_24h|<sub>W|<sub>= statistics(-min(0, **[32064] - [32080]**), mean, 24h)|
-|<sub>**37113**|<sub>**Power_Meter_Active_Power**<br>grid_active_power|<sub>W|<sub>In(-), Out(+)|
+||<sub>Batteries_Discharge_Power_Average_last_24h</sub><br><sup>bat_discharge_power_average_last_24h|<sub>W|<sub>= statistics(-min(0, **[32064] - [32080]**), mean, 24h)|
+|<sub>**37113**|<sub>Power_Meter_Active_Power</sub><br><sup>**grid_active_power**|<sub>W|<sub>In(-), Out(+)|
 ||<sub>Grid_Import_Power|<sub>W|<sub>= -min(0, **[37113]**)|
 ||<sub>Grid_Export_Power|<sub>W|<sub>= max(0, **[37113]**)|
-||<sub>**House_Consumption_Power**<br>house_power|<sub>W|<sub>= inv_in_power - bat_active_power - grid_active_power<br>= inv_in_power - (inv_in_power - inv_active_power) - grid_active_power<br>= inv_active_power - grid_active_power<br>= **[32080] - [37113]**|
+||<sub>House_Consumption_Power</sub><br><sup>**house_power**|<sub>W|<sub>= inv_in_power - bat_active_power - grid_active_power<br>= inv_in_power - (inv_in_power - inv_active_power) - grid_active_power<br>= inv_active_power - grid_active_power<br>= **[32080] - [37113]**|
 |||||
-|<sub>**32108**|<sub>Inverter_Total_DC_Input_Energy<br>**pv_yield_total**|<sub>kWh|<sub>= pv_yield_strings|
-||<sub>PV_Yield_Quarter_Hourly<br>PV_Yield_Hourly<br>PV_Yield_Daily</sub><br><sup>pv_yield|<sub>kWh|<sub>= UM(pv_yield_total)<br>= UM(**[32108]**)|
+|<sub>**32108**|<sub>Inverter_Total_DC_Input_Energy</sub><br><sup>**pv_yield_total**|<sub>kWh|<sub>= pv_yield_strings|
+||<sub>PV_Yield_Quarter_Hourly<br>PV_Yield_Hourly<br>PV_Yield_Daily</sub><br><sup>**pv_yield**|<sub>kWh|<sub>= UM(pv_yield_total)<br>= UM(**[32108]**)|
 ||<sub>**PV_Yield_Strings**|<sub>kWh|<sub>= integration(pv_power, left)<br>= integration(**[32016] * [32017] + [32018] * [32019]**, left)|
 ||<sub>PV_Yield_Strings_Quarter_Hourly<br>PV_Yield_Strings_Hourly<br>PV_Yield_Strings_Daily|<sub>kWh|<sub>= UM(**pv_yield_strings**)|
 ||<sub>**Solar_Yield <sup>3**|<sub>kWh|<sub>= integration(inv_in_power, left)<br>= integration(**[32064]**, left)|
-||<sub>Solar_Yield_Quarter_Hourly<br>Solar_Yield_Hourly<br>Solar_Yield_Daily</sub><br><sup>inv_in_solar|<sub>kWh|<sub>= UM(**[**<sup>3 </sup>**solar_yield]**)|
+||<sub>Solar_Yield_Quarter_Hourly<br>Solar_Yield_Hourly<br>Solar_Yield_Daily</sub><br><sup>**inv_in_solar**|<sub>kWh|<sub>= UM(**[**<sup>3 </sup>**solar_yield]**)|
 ||<sub>~FusionSolar_Yield_Total~|<sub>kWh|<sub>= inv_out_total + bat_in_total - bat_out_total<br>= [32106] + [37066] - [37068]|
 ||<sub>~FusionSolar_Yield_Daily~|<sub>kWh|<sub>= [32114] + [37015] - [37017]|
-|<sub>**32106**|<sub>**Inverter_Total_Yield**<br>inv_out_total|<sub>kWh||
+|<sub>**32106**|<sub>Inverter_Total_Yield</sub><br><sup>**inv_out_total**|<sub>kWh||
 ||<sub>Inverter_Yield_Quarter_Hourly<br>Inverter_Yield_Hourly<br>Inverter_Yield_Weekly</sub><br><sup>inv_out_weekly</sup><sub><br>Inverter_Yield_Monthly</sub><br><sup>inv_out_monthly</sup><sub><br>Inverter_Yield_Yearly</sub><br><sup>inv_out_yearly|<sub>kWh|<sub>= UM(**[32106]**)|
-|<sub>**32114**|<sub>**Inverter_Daily_Yield**<br>inv_out|<sub>kWh||
-|<sub>**37119**|<sub>**Power_Meter_Exported**<br>grid_out_total|<sub>kWh||
-||<sub>Power_Meter_Exported_Energy_Daily</sub><br><sup>grid_out</sup><sub><br>Power_Meter_Exported_Energy_Weekly</sub><br><sup>grid_out_weekly</sup><sub><br>Power_Meter_Exported_Energy_Monthly</sub><br><sup>grid_out_monthly</sup><sub><br>Power_Meter_Exported_Energy_Yearly</sub><br><sup>grid_out_yearly</sup><sub>|<sub>kWh|<sub>= UM(**[37119]**)||
-|<sub>**37121**|<sub>**Power_Meter_Consumption**<br>grid_in_total|<sub>kWh||
-||<sub>Power_Meter_Consumption_Energy_Hourly<br>Power_Meter_Consumption_Energy_Daily</sub><br><sup>grid_in</sup><br><sub>Power_Meter_Consumption_Energy_Weekly<br>Power_Meter_Consumption_Energy_Monthly<br>Power_Meter_Consumption_Energy_Yearly|<sub>kWh|<sub>= UM(**[37121]**)|
-|<sub>37066|<sub>Batteries_Total_Charge<br>bat_in_total|<sub>kWh|||
-||<sub>Batteries_Charge_from_Grid_Energy_Total<br>inv_in_grid_total|<sub>kWh|<sub>=&#160;integration(inv_in_grid_power, left)|
-||<sub>Batteries_Charge_from_Grid_Energy_Daily<br>inv_in_grid|<sub>kWh|<sub>= UM(inv_in_grid_total)|
-|<sub>37068|<sub>Batteries_Total_Discharge<br>bat_out_total|<sub>kWh||
-|<sub>37015|<sub>Batteries_Day_Charge<br>bat_in|<sub>kWh||
-||<sub>Batteries_Day_Charge_with_Loss<br>bat_in_with_loss|<sub>kWh|<sub>= [37015] + bat_in_loss|
-|<sub>37017|<sub>Batteries_Day_Discharge<br>bat_out|<sub>kWh||
-||<sub>Batteries_Day_Discharge_with_Loss<br>bat_out_with_loss|<sub>kWh|<sub>= [37017] - bat_out_loss|
-||<sub>Inverter_Loss_Daily<br>inv_loss|<sub>kWh|<sub>= bat_in_loss + bat_out_loss<br>= inv_in_solar + [37017] - [37015] - [32114]|
-||<sub>Batteries_Charge_Loss_Daily<br>bat_in_loss|<sub>kWh|<sub>if([37765] >= 0)<br>= inv_loss - bat_out_loss|
-||<sub>Batteries_Discharge_Loss_Daily<br>bat_out_loss|<sub>kWh|<sub>if([37765] < 0)<br>= inv_loss - bat_in_loss|
-||<sub>**House_Consumption_Energy_Total**<br>house_in_total|<sub>kWh|<sub>= inv_out_total + grid_in_total - grid_out_total - inv_in_grid_total<br>= **[32106] + [37121] - [37119]** - inv_in_grid_total|
+|<sub>**32114**|<sub>Inverter_Daily_Yield</sub><br><sup>**inv_out**|<sub>kWh||
+|<sub>**37119**|<sub>Power_Meter_Exported</sub><br><sup>**grid_out_total**|<sub>kWh||
+||<sub>Power_Meter_Exported_Energy_Daily</sub><br><sup>**grid_out**</sup><sub><br>Power_Meter_Exported_Energy_Weekly</sub><br><sup>grid_out_weekly</sup><sub><br>Power_Meter_Exported_Energy_Monthly</sub><br><sup>grid_out_monthly</sup><sub><br>Power_Meter_Exported_Energy_Yearly</sub><br><sup>grid_out_yearly</sup><sub>|<sub>kWh|<sub>= UM(**[37119]**)||
+|<sub>**37121**|<sub>Power_Meter_Consumption</sub><br><sup>**grid_in_total**|<sub>kWh||
+||<sub>Power_Meter_Consumption_Energy_Hourly<br>Power_Meter_Consumption_Energy_Daily</sub><br><sup>**grid_in**</sup><br><sub>Power_Meter_Consumption_Energy_Weekly<br>Power_Meter_Consumption_Energy_Monthly<br>Power_Meter_Consumption_Energy_Yearly|<sub>kWh|<sub>= UM(**[37121]**)|
+|<sub>37066|<sub>Batteries_Total_Charge</sub><br><sup>bat_in_total|<sub>kWh|||
+||<sub>Batteries_Charge_from_Grid_Energy_Total</sub><br><sup>inv_in_grid_total|<sub>kWh|<sub>=&#160;integration(inv_in_grid_power, left)|
+||<sub>Batteries_Charge_from_Grid_Energy_Daily</sub><br><sup>inv_in_grid|<sub>kWh|<sub>= UM(inv_in_grid_total)|
+|<sub>37068|<sub>Batteries_Total_Discharge</sub><br><sup>bat_out_total|<sub>kWh||
+|<sub>37015|<sub>Batteries_Day_Charge</sub><br><sup>bat_in|<sub>kWh||
+||<sub>Batteries_Day_Charge_with_Loss</sub><br><sup>bat_in_with_loss|<sub>kWh|<sub>= [37015] + bat_in_loss|
+|<sub>37017|<sub>Batteries_Day_Discharge</sub><br><sup>bat_out|<sub>kWh||
+||<sub>Batteries_Day_Discharge_with_Loss</sub><br><sup>bat_out_with_loss|<sub>kWh|<sub>= [37017] - bat_out_loss|
+||<sub>Inverter_Loss_Daily</sub><br><sup>inv_loss|<sub>kWh|<sub>= bat_in_loss + bat_out_loss<br>= inv_in_solar + [37017] - [37015] - [32114]|
+||<sub>Batteries_Charge_Loss_Daily</sub><br><sup>bat_in_loss|<sub>kWh|<sub>if([37765] >= 0)<br>= inv_loss - bat_out_loss|
+||<sub>Batteries_Discharge_Loss_Daily</sub><br><sup>bat_out_loss|<sub>kWh|<sub>if([37765] < 0)<br>= inv_loss - bat_in_loss|
+||<sub>House_Consumption_Energy_Total</sub><br><sup>**house_in_total**|<sub>kWh|<sub>= inv_out_total + grid_in_total - grid_out_total - inv_in_grid_total<br>= **[32106] + [37121] - [37119]** - inv_in_grid_total|
 ||<sub>House_Consumption_Energy_Weekly<br>House_Consumption_Energy_Monthly<br>House_Consumption_Energy_yearly|<sub>kWh|<sub>= UM(house_in_total)|
 ||<sub>**House_Consumption_Energy_Daily**|<sub>kWh|<sub>= **[32114]** + UM(**[37121]**) - UM(**[37119]**) - inv_in_grid|
-||<sub>House_Consumption_Solar_Energy_Daily<br>house_consumption_solar|<sub>kWh|<sub>= inv_in_solar + inv_in_grid - bat_in_with_loss - grid_out|
-||<sub>Inverter_Yield_Self_Use_Total<br>self_use_total|<sub>kWh|<sub>= inv_out_total - grid_out_total - inv_in_grid_total<br>= **[32106]** - **[37119]** - inv_in_grid_total|
-||<sub>Inverter_Yield_Self_Use_Daily<br>self_use|<sub>kWh|<sub>= **[32114]** - UM(**[37119]**) - inv_in_grid|
+||<sub>House_Consumption_Solar_Energy_Daily</sub><br><sup>house_consumption_solar|<sub>kWh|<sub>= inv_in_solar + inv_in_grid - bat_in_with_loss - grid_out|
+||<sub>Inverter_Yield_Self_Use_Total</sub><br><sup>self_use_total|<sub>kWh|<sub>= inv_out_total - grid_out_total - inv_in_grid_total<br>= **[32106]** - **[37119]** - inv_in_grid_total|
+||<sub>Inverter_Yield_Self_Use_Daily</sub><br><sup>self_use|<sub>kWh|<sub>= **[32114]** - UM(**[37119]**) - inv_in_grid|
 |||||
-|<sub>**37046**|<sub>Batteries Maximum charge power<br>bat_rated_charge_power|<sub>W||
-|<sub>**37048**|<sub>Batteries Maximum discharge power<br>bat_rated_discharge_power|<sub>W||
-|<sub>**37760**|<sub>Batteries_State_of_capacity<br>bat_soc|<sub>%||
-|<sub>**37758**|<sub>Batteries_Rated_Capacity<br>bat_rated_capacity|<sub>Wh||
+|<sub>**37046**|<sub>Batteries Maximum charge power</sub><br><sup>**bat_rated_charge_power**|<sub>W||
+|<sub>**37048**|<sub>Batteries Maximum discharge power</sub><br><sup>**bat_rated_discharge_power**|<sub>W||
+|<sub>**37760**|<sub>Batteries_State_of_capacity</sub><br><sup>**bat_soc**|<sub>%||
+|<sub>**37758**|<sub>Batteries_Rated_Capacity</sub><br><sup>**bat_rated_capacity**|<sub>Wh||
 ||<sub>Batteries_Rated_Charge_Energy|<sub>kWh|<sub>= **[37758]** * 1.15|
-||<sub>Batteries_State_of_Capacity_Energy<br>bat_soc_energy|<sub>kWh|<sub>= **[37758]** * 1.15 * **[37760]** / 100|
-||<sub>Batteries_State_of_Capacity_remaining_Charge_Energy<br>bat_charge_energy_remaining|<sub>kWh|<sub>= **[37758]** * 1.15 * (1 - **[37760]** / 100)|
+||<sub>Batteries_State_of_Capacity_Energy</sub><br><sup>bat_soc_energy|<sub>kWh|<sub>= **[37758]** * 1.15 * **[37760]** / 100|
+||<sub>Batteries_State_of_Capacity_remaining_Charge_Energy</sub><br><sup>bat_charge_energy_remaining|<sub>kWh|<sub>= **[37758]** * 1.15 * (1 - **[37760]** / 100)|
 ||<sub>Batteries_State_of_Capacity_remaining_Charge_Time|<sub>h|<sub>= bat_soc_energy_remaining / bat_charge_power_average_last_30mins / 1000|
 ||<sub>Batteries_State_of_Capacity_remaining_Discharge_Time|<sub>h|<sub>= bat_soc_energy / bat_discharge_power_average_last_24h / 1000|
 ||<sub>House_Self_Sufficiency_Total</sub><br><sup>self_sufficiency_total</sup>|<sub>%|<sub>=&#160;self_use_total&#160;/&#160;house_in_total<br>= ( inv_out_total - grid_out_total - inv_in_grid_total ) / ( inv_out_total + grid_in_total - grid_out_total - inv_in_grid_total )<br>=&#160;(&#160;**[32106]**&#160;-&#160;**[37119]**&#160; - inv_in_grid_total )&#160;/&#160;(&#160;**[32106]**&#160;+&#160;**[37121]**&#160;-&#160;**[37119]** - inv_in_grid_total&#160;)|
 ||<sub>House_Self_Sufficiency_Daily</sub><br><sup>self_sufficiency_daily</sup>|<sub>%|<sub>= ( **[32114]** - UM(**[37119]**) - inv_in_grid ) / ( **[32114]** + UM(**[37121]**) - UM(**[37119]**) - UM(inv_in_grid) )|
 |<sub>32087|<sub>Inverter_Internal_Temperature|<sub>°C||
-|<sub>30362|<sub>Inverter_Rated_power<br>inv_rated_power|<sub>W|
-|<sub>30075|<sub>Inverter Max active power<br>sensor.inverter_power<br>inv_max_active_power|<sub>W|
+|<sub>30362|<sub>Inverter_Rated_power</sub><br><sup>inv_rated_power|<sub>W|
+|<sub>30075|<sub>Inverter Max active power</sub><br><sup>inv_max_active_power</sup><br><sub>sensor.inverter_power|<sub>W|
 ||<sub>Inverter_Efficiency_Daily|<sub>%||
 ||<sub>Inverter_Efficiency_Average|<sub>%||
 
