@@ -10,7 +10,7 @@ The diagram and the table below shows the definitions and calculations used for 
 | -----------------------------------------------------------------------------------------------|
 | ![Dashboard-6](https://github.com/heinemannj/huawei_solar_ems/blob/main/assets/dashboard-6.png)|
 
-## Power flows
+### Power flows
 
 |<sub>Reg|<sub>Sensor|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
 | ---:| --- | ---:| --- | --- | --- |
