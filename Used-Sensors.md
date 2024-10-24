@@ -43,10 +43,10 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>~FusionSolar_Yield_Total~|<sub>kWh|<sub>= inv_out_total + bat_in_total - bat_out_total<br>= [32106] + [37066] - [37068]|
 ||<sub>~FusionSolar_Yield_Daily~|<sub>kWh|<sub>= [32114] + [37015] - [37017]|
 |<sub>**32106**|<sub>**Inverter_Total_Yield**<br>inv_out_total|<sub>kWh||
-||<sub>Inverter_Yield_Quarter_Hourly<br>Inverter_Yield_Hourly<br>Inverter_Yield_Weekly<br>Inverter_Yield_Monthly<br>Inverter_Yield_Yearly|<sub>kWh|<sub>= UM(**[32106]**)|
+||<sub>Inverter_Yield_Quarter_Hourly<br>Inverter_Yield_Hourly<br>Inverter_Yield_Weekly</sub><br><sup>inv_out_weekly</sup><sub><br>Inverter_Yield_Monthly</sub><br><sup>inv_out_monthly</sup><sub><br>Inverter_Yield_Yearly</sub><br><sup>inv_out_yearly|<sub>kWh|<sub>= UM(**[32106]**)|
 |<sub>**32114**|<sub>**Inverter_Daily_Yield**<br>inv_out|<sub>kWh||
 |<sub>**37119**|<sub>**Power_Meter_Exported**<br>grid_out_total|<sub>kWh||
-||<sub>Power_Meter_Exported_Energy_Daily</sub><br><sup>grid_out</sup><sub><br>Power_Meter_Exported_Energy_Weekly<br>Power_Meter_Exported_Energy_Monthly<br>Power_Meter_Exported_Energy_Yearly|<sub>kWh|<sub>= UM(**[37119]**)||
+||<sub>Power_Meter_Exported_Energy_Daily</sub><br><sup>grid_out</sup><sub><br>Power_Meter_Exported_Energy_Weekly</sub><br><sup>grid_out_weekly</sup><sub><br>Power_Meter_Exported_Energy_Monthly</sub><br><sup>grid_out_monthly</sup><sub><br>Power_Meter_Exported_Energy_Yearly</sub><br><sup>grid_out_yearly</sup><sub>|<sub>kWh|<sub>= UM(**[37119]**)||
 |<sub>**37121**|<sub>**Power_Meter_Consumption**<br>grid_in_total|<sub>kWh||
 ||<sub>Power_Meter_Consumption_Energy_Hourly<br>Power_Meter_Consumption_Energy_Daily</sub><br><sup>grid_in</sup><br><sub>Power_Meter_Consumption_Energy_Weekly<br>Power_Meter_Consumption_Energy_Monthly<br>Power_Meter_Consumption_Energy_Yearly|<sub>kWh|<sub>= UM(**[37121]**)|
 |<sub>37066|<sub>Batteries_Total_Charge<br>bat_in_total|<sub>kWh|||
@@ -64,8 +64,8 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>House_Consumption_Energy_Weekly<br>House_Consumption_Energy_Monthly<br>House_Consumption_Energy_yearly|<sub>kWh|<sub>= UM(house_in_total)|
 ||<sub>**House_Consumption_Energy_Daily**|<sub>kWh|<sub>= **[32114]** + UM(**[37121]**) - UM(**[37119]**) - inv_in_grid|
 ||<sub>House_Consumption_Solar_Energy_Daily<br>house_consumption_solar|<sub>kWh|<sub>= inv_in_solar + inv_in_grid - bat_in_with_loss - grid_out|
-||<sub>Solar_Yield_Self_Use_Total<br>Inverter_Yield_Self_Use_Total|<sub>kWh|<sub>= inv_out_total - grid_out_total - inv_in_grid_total<br>= **[32106]** - **[37119]** - inv_in_grid_total|
-||<sub>Inverter_Yield_Self_Use_Daily|<sub>kWh|<sub>= **[32114]** - UM(**[37119]**) - inv_in_grid|
+||<sub>Inverter_Yield_Self_Use_Total<br>self_use_total|<sub>kWh|<sub>= inv_out_total - grid_out_total - inv_in_grid_total<br>= **[32106]** - **[37119]** - inv_in_grid_total|
+||<sub>Inverter_Yield_Self_Use_Daily<br>self_use|<sub>kWh|<sub>= **[32114]** - UM(**[37119]**) - inv_in_grid|
 |||||
 |<sub>**37046**|<sub>Batteries Maximum charge power<br>bat_rated_charge_power|<sub>W||
 |<sub>**37048**|<sub>Batteries Maximum discharge power<br>bat_rated_discharge_power|<sub>W||
@@ -73,38 +73,53 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>**37758**|<sub>Batteries_Rated_Capacity<br>bat_rated_capacity|<sub>Wh||
 ||<sub>Batteries_Rated_Charge_Energy|<sub>kWh|<sub>= **[37758]** * 1.15|
 ||<sub>Batteries_State_of_Capacity_Energy<br>bat_soc_energy|<sub>kWh|<sub>= **[37758]** * 1.15 * **[37760]** / 100|
-||<sub>Batteries_State_of_Capacity_remaining_Charge_Energy|<sub>kWh|<sub>= **[37758]** * 1.15 * (1 - **[37760]** / 100)|
+||<sub>Batteries_State_of_Capacity_remaining_Charge_Energy<br>bat_charge_energy_remaining|<sub>kWh|<sub>= **[37758]** * 1.15 * (1 - **[37760]** / 100)|
 ||<sub>Batteries_State_of_Capacity_remaining_Charge_Time|<sub>h|<sub>= bat_soc_energy_remaining / bat_charge_power_average_last_30mins / 1000|
 ||<sub>Batteries_State_of_Capacity_remaining_Discharge_Time|<sub>h|<sub>= bat_soc_energy / bat_discharge_power_average_last_24h / 1000|
-||<sub>Solar_Yield_Self_Sufficiency_Total<br>House_Self_Sufficiency_Total|<sub>%|<sub>=&#160;self_use&#160;/&#160;house_in_total<br>= ( inv_out_total - grid_out_total - inv_in_grid_total ) / ( inv_out_total + grid_in_total - grid_out_total - inv_in_grid_total )<br>=&#160;(&#160;**[32106]**&#160;-&#160;**[37119]**&#160; - inv_in_grid_total )&#160;/&#160;(&#160;**[32106]**&#160;+&#160;**[37121]**&#160;-&#160;**[37119]** - inv_in_grid_total&#160;)|
-||<sub>House_Self_Sufficiency_Daily|<sub>%|<sub>= ( **[32114]** - UM(**[37119]**) - inv_in_grid ) / ( **[32114]** + UM(**[37121]**) - UM(**[37119]**) - UM(inv_in_grid) )|
+||<sub>House_Self_Sufficiency_Total</sub><br><sup>self_sufficiency_total</sup>|<sub>%|<sub>=&#160;self_use_total&#160;/&#160;house_in_total<br>= ( inv_out_total - grid_out_total - inv_in_grid_total ) / ( inv_out_total + grid_in_total - grid_out_total - inv_in_grid_total )<br>=&#160;(&#160;**[32106]**&#160;-&#160;**[37119]**&#160; - inv_in_grid_total )&#160;/&#160;(&#160;**[32106]**&#160;+&#160;**[37121]**&#160;-&#160;**[37119]** - inv_in_grid_total&#160;)|
+||<sub>House_Self_Sufficiency_Daily</sub><br><sup>self_sufficiency_daily</sup>|<sub>%|<sub>= ( **[32114]** - UM(**[37119]**) - inv_in_grid ) / ( **[32114]** + UM(**[37121]**) - UM(**[37119]**) - UM(inv_in_grid) )|
 |<sub>32087|<sub>Inverter_Internal_Temperature|<sub>°C||
 |<sub>30362|<sub>Inverter_Rated_power<br>inv_rated_power|<sub>W|
 |<sub>30075|<sub>Inverter Max active power<br>sensor.inverter_power<br>inv_max_active_power|<sub>W|
 ||<sub>Inverter_Efficiency_Daily|<sub>%||
 ||<sub>Inverter_Efficiency_Average|<sub>%||
 
+- sensor.inverter_total_solar_yield
+- sensor.inverter_total_efficiency
 
+- sensor.inverter_daily_solar_yield
+- sensor.inverter_daily_efficiency
+
+- sensor.inverter_yield_quarter_hourly
+- sensor.inverter_yield_hourly
+
+- sensor.house_consumption_energy_total
+- sensor.inverter_yield_self_use_total
+
+- sensor.house_consumption_energy_daily
+- sensor.house_consumption_solar_energy_daily
+- sensor.inverter_yield_self_use_daily
+- sensor.house_consumption_energy_daily_control
+
+- sensor.inverter_yield_self_use_weekly
+- sensor.inverter_yield_self_use_monthly
+- sensor.inverter_yield_self_use_yearly
+
+- sensor.power_meter_consumption_energy_hourly
+- sensor.power_meter_consumption_energy_weekly
+- sensor.power_meter_consumption_energy_monthly
+- sensor.power_meter_consumption_energy_yearly
+
+- sensor.house_consumption_energy_weekly
+- sensor.house_consumption_energy_monthly
+- sensor.house_consumption_energy_yearly
+
+- sensor.batteries_charge_from_grid_energy_total
 
 
 
 |<sub>Variable|<sub>Entity|<sub>Type|<sub>Unit|<sub>Platform|
 | --- | --- | --- | ---:| --- |
-|<sub>bat_charge_energy_remaining|<sub>sensor.batteries_state_of_capacity_remaining_charge_energy|||
-||<sub>sensor.batteries_state_of_capacity_energy|||
-||<sub>sensor.batteries_state_of_capacity_remaining_discharge_time|||
-||<sub>sensor.batteries_state_of_capacity_remaining_charge_time|||
-|||||
-|<sub>inv_out_weekly|<sub>sensor.inverter_yield_weekly|||
-|<sub>inv_out_monthly|<sub>sensor.inverter_yield_monthly|||
-|<sub>inv_out_yearly|<sub>sensor.inverter_yield_yearly|||
-|||||
-|<sub>grid_out_weekly|<sub>sensor.power_meter_exported_energy_weekly|||
-|<sub>grid_out_monthly|<sub>sensor.power_meter_exported_energy_monthly|||
-|<sub>grid_out_yearly|<sub>sensor.power_meter_exported_energy_yearly|||
-|||||
-|<sub>self_sufficiency_total|<sub>sensor.house_self_sufficiency_total|||
-|<sub>self_sufficiency_daily|<sub>sensor.house_self_sufficiency_daily|||
 |**EMHASS**||||
 ||<sub>automation.emhass_naive_mpc_optim_forecast|||<sub>automation|
 ||<sub>sensor.emhass_prediction_horizon|<sub>sensor||<sub>template|
@@ -188,38 +203,3 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>sensor.tibber_daily_cost_statistics|<sub>sensor||<sub>template|
 ||<sub>sensor.tibber_monthly_cost_statistics|<sub>sensor||<sub>template|
 ||<sub>sensor.tibber_yearly_cost_statistics|<sub>sensor||<sub>template|
-
-
-
-- sensor.inverter_total_solar_yield
-- sensor.inverter_total_efficiency
-
-- sensor.inverter_daily_solar_yield
-- sensor.inverter_daily_efficiency
-
-- sensor.inverter_yield_quarter_hourly
-- sensor.inverter_yield_hourly
-
-
-- sensor.house_consumption_energy_total
-- sensor.inverter_yield_self_use_total
-
-- sensor.house_consumption_energy_daily
-- sensor.house_consumption_solar_energy_daily
-- sensor.inverter_yield_self_use_daily
-- sensor.house_consumption_energy_daily_control
-
-- sensor.inverter_yield_self_use_weekly
-- sensor.inverter_yield_self_use_monthly
-- sensor.inverter_yield_self_use_yearly
-
-- sensor.power_meter_consumption_energy_hourly
-- sensor.power_meter_consumption_energy_weekly
-- sensor.power_meter_consumption_energy_monthly
-- sensor.power_meter_consumption_energy_yearly
-
-- sensor.house_consumption_energy_weekly
-- sensor.house_consumption_energy_monthly
-- sensor.house_consumption_energy_yearly
-
-- sensor.batteries_charge_from_grid_energy_total
