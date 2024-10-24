@@ -38,10 +38,10 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>PV_Yield_Quarter_Hourly<br>PV_Yield_Hourly<br>PV_Yield_Daily</sub><br><sup>**pv_yield**|<sub>kWh|<sub>= UM(pv_yield_total)<br>= UM(**[32108]**)|
 ||<sub>**PV_Yield_Strings**|<sub>kWh|<sub>= integration(pv_power, left)<br>= integration(**[32016] * [32017] + [32018] * [32019]**, left)|
 ||<sub>PV_Yield_Strings_Quarter_Hourly<br>PV_Yield_Strings_Hourly<br>PV_Yield_Strings_Daily|<sub>kWh|<sub>= UM(**pv_yield_strings**)|
-||<sub>**Solar_Yield <sup>3**|<sub>kWh|<sub>= integration(inv_in_power, left)<br>= integration(**[32064]**, left)|
-||<sub>Solar_Yield_Quarter_Hourly<br>Solar_Yield_Hourly<br>Solar_Yield_Daily</sub><br><sup>**inv_in_solar**|<sub>kWh|<sub>= UM(**[**<sup>3 </sup>**solar_yield]**)|
-||<sub>~FusionSolar_Yield_Total~|<sub>kWh|<sub>= inv_out_total + bat_in_total - bat_out_total<br>= [32106] + [37066] - [37068]|
-||<sub>~FusionSolar_Yield_Daily~|<sub>kWh|<sub>= [32114] + [37015] - [37017]|
+||<sub>**Solar_Yield**|<sub>kWh|<sub>= integration(inv_in_power, left)<br>= integration(**[32064]**, left)|
+||<sub>Solar_Yield_Quarter_Hourly<br>Solar_Yield_Hourly<br>Solar_Yield_Daily</sub><br><sup>**inv_in_solar**|<sub>kWh|<sub>= UM(**[solar_yield]**)|
+||<sub>~inverter_total_solar_yield~</sub><br><sup>~FusionSolar_Yield_Total~<sup>|<sub>kWh|<sub>= inv_out_total + bat_in_total - bat_out_total<br>= [32106] + [37066] - [37068]|
+||<sub>~inverter_daily_solar_yield~</sub><br><sup>~FusionSolar_Yield~<sup>|<sub>kWh|<sub>= [32114] + [37015] - [37017]|
 |<sub>**32106**|<sub>Inverter_Total_Yield</sub><br><sup>**inv_out_total**|<sub>kWh||
 ||<sub>Inverter_Yield_Quarter_Hourly<br>Inverter_Yield_Hourly<br>Inverter_Yield_Weekly</sub><br><sup>inv_out_weekly</sup><sub><br>Inverter_Yield_Monthly</sub><br><sup>inv_out_monthly</sup><sub><br>Inverter_Yield_Yearly</sub><br><sup>inv_out_yearly|<sub>kWh|<sub>= UM(**[32106]**)|
 |<sub>**32114**|<sub>Inverter_Daily_Yield</sub><br><sup>**inv_out**|<sub>kWh||
@@ -84,37 +84,15 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>Inverter_Efficiency_Daily|<sub>%||
 ||<sub>Inverter_Efficiency_Average|<sub>%||
 
-- sensor.inverter_total_solar_yield
 - sensor.inverter_total_efficiency
-
-- sensor.inverter_daily_solar_yield
 - sensor.inverter_daily_efficiency
 
-- sensor.inverter_yield_quarter_hourly
-- sensor.inverter_yield_hourly
-
-- sensor.house_consumption_energy_total
-- sensor.inverter_yield_self_use_total
-
-- sensor.house_consumption_energy_daily
-- sensor.house_consumption_solar_energy_daily
-- sensor.inverter_yield_self_use_daily
 - sensor.house_consumption_energy_daily_control
 
 - sensor.inverter_yield_self_use_weekly
 - sensor.inverter_yield_self_use_monthly
 - sensor.inverter_yield_self_use_yearly
 
-- sensor.power_meter_consumption_energy_hourly
-- sensor.power_meter_consumption_energy_weekly
-- sensor.power_meter_consumption_energy_monthly
-- sensor.power_meter_consumption_energy_yearly
-
-- sensor.house_consumption_energy_weekly
-- sensor.house_consumption_energy_monthly
-- sensor.house_consumption_energy_yearly
-
-- sensor.batteries_charge_from_grid_energy_total
 
 
 
