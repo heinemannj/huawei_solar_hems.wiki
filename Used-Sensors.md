@@ -10,6 +10,8 @@ The diagram and the table below shows the definitions and calculations used for 
 | -----------------------------------------------------------------------------------------------|
 | ![Dashboard-6](https://github.com/heinemannj/huawei_solar_ems/blob/main/assets/dashboard-6.png)|
 
+## PV system
+
 ### Power flows
 
 |<sub>Reg|<sub>Sensor|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
@@ -36,7 +38,7 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>Grid_Export_Power|<sub>W|<sub>= max(0, **[37113]**)|
 ||<sub>House_Consumption_Power</sub><br><sup>**house_power**|<sub>W|<sub>= inv_in_power - bat_active_power - grid_active_power<br>= inv_in_power - (inv_in_power - inv_active_power) - grid_active_power<br>= inv_active_power - grid_active_power<br>= **[32080] - [37113]**|
 
-## Energy flows
+### Energy flows
 
 |<sub>Reg|<sub>Sensor|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
 | ---:| --- | ---:| --- | --- | --- |
@@ -74,7 +76,11 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>Inverter_Yield_Self_Use_Total</sub><br><sup>self_use_total|<sub>kWh|<sub>= inv_out_total - grid_out_total<br>= **[32106]** - **[37119]**|
 ||<sub>Inverter_Yield_Self_Use_Weekly<br>Inverter_Yield_Self_Use_Monthly<br>Inverter_Yield_Self_Use_Yearly|<sub>kWh|<sub>= UM(self_use_total)|
 ||<sub>Inverter_Yield_Self_Use_Daily</sub><br><sup>self_use|<sub>kWh|<sub>= **[32114]** - UM(**[37119]**)|
-|||||
+
+### Diagnostic
+
+|<sub>Reg|<sub>Sensor|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
+| ---:| --- | ---:| --- | --- | --- |
 |<sub>**37046**|<sub>Batteries Maximum charge power</sub><br><sup>**bat_rated_charge_power**|<sub>W||
 |<sub>**37048**|<sub>Batteries Maximum discharge power</sub><br><sup>**bat_rated_discharge_power**|<sub>W||
 |<sub>**37760**|<sub>Batteries_State_of_capacity</sub><br><sup>**bat_soc**|<sub>%||
@@ -92,6 +98,8 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>Inverter_Total_Efficiency|<sub>%||
 ||<sub>Inverter_Daily_Efficiency|<sub>%||
 ||<sub>Inverter_Efficiency_Average|<sub>%||
+
+## Energy management
 
 |<sub>Variable|<sub>Entity|<sub>Type|<sub>Unit|<sub>Integration|
 | --- | --- | --- | ---:| --- |
