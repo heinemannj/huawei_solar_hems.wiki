@@ -57,7 +57,7 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>Batteries_Day_Charge_with_Loss<br>bat_in|<sub>kWh|<sub>= [37015] + <sup>5 </sup>bat_in_loss|
 |<sub>37017|<sub>Batteries_Day_Discharge|<sub>kWh||
 ||<sub>Batteries_Day_Discharge_with_Loss<br>bat_out|<sub>kWh|<sub>= [37017] - <sup>6 </sup>bat_out_loss|
-||<sub>Inverter_Loss_Daily <sup>4|<sub>kWh|<sub>= <sup>5 </sup>bat_in_loss + <sup>6 </sup>bat_out_loss<br>= Solar_Yield_Daily + [37017] - [37015] - [32114]|
+||<sub>Inverter_Loss_Daily <sup>4|<sub>kWh|<sub>= <sup>5 </sup>bat_in_loss + <sup>6 </sup>bat_out_loss<br>= inv_in_solar + [37017] - [37015] - [32114]|
 ||<sub>Batteries_Charge_Loss_Daily <sup>5</sup><br>bat_in_loss|<sub>kWh|<sub>if([37765] >= 0)<br>= <sup>4 </sup>inverter_loss - <sup>6 </sup>bat_out_loss|
 ||<sub>Batteries_Discharge_Loss_Daily <sup>6</sup><br>bat_out_loss|<sub>kWh|<sub>if([37765] < 0)<br>= <sup>4 </sup>inverter_loss - <sup>5 </sup>bat_in_loss|
 ||<sub>**House_Consumption_Energy_Total**<br>house_in|<sub>kWh|<sub>= inv_out_total + grid_in - gid_out - inv_in_grid<br>= **[32106] + [37121] - [37119]** - inv_in_grid|
@@ -233,7 +233,5 @@ The diagram and the table below shows the definitions and calculations used for 
 - sensor.house_consumption_energy_weekly
 - sensor.house_consumption_energy_monthly
 - sensor.house_consumption_energy_yearly
-
-- sensor.solar_yield
 
 - sensor.batteries_charge_from_grid_energy_total
