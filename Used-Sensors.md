@@ -12,6 +12,7 @@ The diagram and the table below shows the definitions and calculations used for 
 
 * huawei-solar-diagnostic.yaml
 * huawei-solar-yield.yaml
+* huawei-solar-energy-flow-card.yaml
 
 ## PV system
 
@@ -57,9 +58,9 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>Inverter_Yield_Quarter_Hourly<br>Inverter_Yield_Hourly<br>Inverter_Yield_Weekly</sub><br><sup>inv_out_weekly</sup><sub><br>Inverter_Yield_Monthly</sub><br><sup>inv_out_monthly</sup><sub><br>Inverter_Yield_Yearly</sub><br><sup>inv_out_yearly|<sub>kWh|<sub>= UM(**inv_out_total**)<br>= UM(**[32106]**)|<sub>sensor|<sub>Utility Meter|
 |<sub>**32114**|<sub>Inverter_Daily_Yield</sub><br><sup>**inv_out**|<sub>kWh||<sub>sensor|<sub>Huawei Solar|
 |<sub>**37119**|<sub>Power_Meter_Exported</sub><br><sup>**grid_out_total**|<sub>kWh||<sub>sensor|<sub>Huawei Solar|
-||<sub>Power_Meter_Exported_Energy_Daily</sub><br><sup>**grid_out**</sup><sub><br>Power_Meter_Exported_Energy_Weekly</sub><br><sup>grid_out_weekly</sup><sub><br>Power_Meter_Exported_Energy_Monthly</sub><br><sup>grid_out_monthly</sup><sub><br>Power_Meter_Exported_Energy_Yearly</sub><br><sup>grid_out_yearly</sup><sub>|<sub>kWh|<sub>= UM(**[37119]**)||
+||<sub>Power_Meter_Exported_Energy_Daily</sub><br><sup>**grid_out**</sup><sub><br>Power_Meter_Exported_Energy_Weekly</sub><br><sup>grid_out_weekly</sup><sub><br>Power_Meter_Exported_Energy_Monthly</sub><br><sup>grid_out_monthly</sup><sub><br>Power_Meter_Exported_Energy_Yearly</sub><br><sup>grid_out_yearly</sup><sub>|<sub>kWh|<sub>= UM(**grid_out_total**)<br>= UM(**[37119]**)|<sub>sensor|<sub>Utility Meter|
 |<sub>**37121**|<sub>Power_Meter_Consumption</sub><br><sup>**grid_in_total**|<sub>kWh||<sub>sensor|<sub>Huawei Solar|
-||<sub>Power_Meter_Consumption_Energy_Hourly<br>Power_Meter_Consumption_Energy_Daily</sub><br><sup>**grid_in**</sup><br><sub>Power_Meter_Consumption_Energy_Weekly<br>Power_Meter_Consumption_Energy_Monthly<br>Power_Meter_Consumption_Energy_Yearly|<sub>kWh|<sub>= UM(**[37121]**)|
+||<sub>Power_Meter_Consumption_Energy_Hourly<br>Power_Meter_Consumption_Energy_Daily</sub><br><sup>**grid_in**</sup><br><sub>Power_Meter_Consumption_Energy_Weekly<br>Power_Meter_Consumption_Energy_Monthly<br>Power_Meter_Consumption_Energy_Yearly|<sub>kWh|<sub>= UM(**grid_in_total**)<br>= UM(**[37121]**)|<sub>sensor|<sub>Utility Meter|
 |<sub>37066|<sub>Batteries_Total_Charge</sub><br><sup>bat_in_total|<sub>kWh|||
 ||<sub>Batteries_Charge_from_Grid_Energy_Total</sub><br><sup>inv_in_grid_total|<sub>kWh|<sub>= integration(inv_in_grid_power, left)<br>= integration(-min(0, inv_active_power), left)<br>= integration(-min(0, [32080]), left)|<sub>sensor|<sub>Integral|
 ||<sub>Batteries_Charge_from_Grid_Energy_Daily</sub><br><sup>inv_in_grid|<sub>kWh|<sub>= UM(inv_in_grid_total)|<sub>sensor|<sub>Utility Meter|
@@ -71,14 +72,12 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>Inverter_Loss_Daily</sub><br><sup>inv_loss|<sub>kWh|<sub>= bat_in_loss + bat_out_loss<br>= inv_in_solar + [37017] - [37015] - [32114]|
 ||<sub>Batteries_Charge_Loss_Daily</sub><br><sup>bat_in_loss|<sub>kWh|<sub>if([37765] >= 0)<br>= inv_loss - bat_out_loss|
 ||<sub>Batteries_Discharge_Loss_Daily</sub><br><sup>bat_out_loss|<sub>kWh|<sub>if([37765] < 0)<br>= inv_loss - bat_in_loss|
-||<sub>House_Consumption_Energy_Total</sub><br><sup>**house_in_total**|<sub>kWh|<sub>= inv_out_total + grid_in_total - grid_out_total - inv_in_grid_total<br>= **[32106] + [37121] - [37119]** - inv_in_grid_total|
-||<sub>House_Consumption_Energy_Weekly<br>House_Consumption_Energy_Monthly<br>House_Consumption_Energy_Yearly|<sub>kWh|<sub>= UM(house_in_total)|
-||<sub>House_Consumption_Energy_Daily</sub><br><sup>**house_in**|<sub>kWh|<sub>= inv_out + grid_in - grid_out - inv_in_grid<br>= **[32114]** + UM(**[37121]**) - UM(**[37119]**) - inv_in_grid|
-||<sub>House_Consumption_Energy_Daily_Control|<sub>kWh|<sub>= inv_in_solar - bat_in_with_loss - grid_out + grid_in + bat_out_with_loss|
-||<sub>House_Consumption_Solar_Energy_Daily</sub><br><sup>house_consumption_solar|<sub>kWh|<sub>= inv_in_solar + inv_in_grid - bat_in_with_loss - grid_out|
-||<sub>Inverter_Yield_Self_Use_Total</sub><br><sup>self_use_total|<sub>kWh|<sub>= inv_out_total - grid_out_total<br>= **[32106]** - **[37119]**|
-||<sub>Inverter_Yield_Self_Use_Weekly<br>Inverter_Yield_Self_Use_Monthly<br>Inverter_Yield_Self_Use_Yearly|<sub>kWh|<sub>= UM(self_use_total)|
-||<sub>Inverter_Yield_Self_Use_Daily</sub><br><sup>self_use|<sub>kWh|<sub>= **[32114]** - UM(**[37119]**)|
+||<sub>House_Consumption_Energy_Total</sub><br><sup>**house_in_total**|<sub>kWh|<sub>= inv_out_total - grid_out_total + grid_in_total - inv_in_grid_total<br>= **[32106] - [37119] + [37121]** - inv_in_grid_total|<sub>sensor|<sub>Template|
+||<sub>House_Consumption_Energy_Daily</sub><br><sup>**house_in**</sup><br><sub>House_Consumption_Energy_Weekly<br>House_Consumption_Energy_Monthly<br>House_Consumption_Energy_Yearly|<sub>kWh|<sub>= UM(**house_in_total**)|<sub>sensor|<sub>Utility Meter|
+||<sub>House_Consumption_Energy_Daily_Control|<sub>kWh|<sub>= inv_in_solar - bat_in_with_loss - grid_out + grid_in + bat_out_with_loss|<sub>sensor|<sub>Template|
+||<sub>House_Consumption_Solar_Energy_Daily</sub><br><sup>house_in_solar|<sub>kWh|<sub>= inv_in_solar + inv_in_grid - bat_in_with_loss - grid_out|<sub>sensor|<sub>Template|
+||<sub>Inverter_Yield_Self_Use_Total</sub><br><sup>**self_use_total**|<sub>kWh|<sub>= inv_out_total - grid_out_total<br>= **[32106]** - **[37119]**|<sub>sensor|<sub>Template|
+||<sub>Inverter_Yield_Self_Use_Daily</sub><br><sup>**self_use**</sup><br><sub>Inverter_Yield_Self_Use_Weekly<br>Inverter_Yield_Self_Use_Monthly<br>Inverter_Yield_Self_Use_Yearly|<sub>kWh|<sub>= UM(**self_use_total**)|<sub>sensor|<sub>Utility Meter|
 
 ### Diagnostic
 
@@ -93,8 +92,8 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>Batteries_State_of_Capacity_remaining_Charge_Energy</sub><br><sup>bat_charge_energy_remaining|<sub>kWh|<sub>= **[37758]** * 1.15 * (1 - **[37760]** / 100)|
 ||<sub>Batteries_State_of_Capacity_remaining_Charge_Time|<sub>h|<sub>= bat_soc_energy_remaining / bat_charge_power_average_last_30mins / 1000|
 ||<sub>Batteries_State_of_Capacity_remaining_Discharge_Time|<sub>h|<sub>= bat_soc_energy / bat_discharge_power_average_last_24h / 1000|
-||<sub>House_Self_Sufficiency_Total</sub><br><sup>self_sufficiency_total</sup>|<sub>%|<sub>= self_use_total / house_in_total|
-||<sub>House_Self_Sufficiency_Daily</sub><br><sup>self_sufficiency_daily</sup>|<sub>%|<sub>= self_use / house_in|
+||<sub>House_Self_Sufficiency_Total</sub><br><sup>self_sufficiency_total</sup>|<sub>%|<sub>= **self_use_total** / **house_in_total**|<sub>sensor|<sub>Template|
+||<sub>House_Self_Sufficiency_Daily</sub><br><sup>self_sufficiency_daily</sup>|<sub>%|<sub>= **self_use** / **house_in**|<sub>sensor|<sub>Template|
 |<sub>32087|<sub>Inverter_Internal_Temperature|<sub>°C||
 |<sub>30362|<sub>Inverter_Rated_power</sub><br><sup>inv_rated_power|<sub>W|
 |<sub>30075|<sub>Inverter Max active power</sub><br><sup>inv_max_active_power</sup><br><sub>sensor.inverter_power|<sub>W|
