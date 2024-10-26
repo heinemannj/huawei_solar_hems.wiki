@@ -13,6 +13,7 @@ The diagram and the table below shows the definitions and calculations used for 
 * huawei-solar-diagnostic.yaml
 * huawei-solar-yield.yaml
 * huawei-solar-energy-flow-card.yaml
+* huawei-solar-power-flow-card.yaml
 
 ## PV system
 
@@ -29,18 +30,18 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>Inverter_PV_Power</sub><br><sup>**pv_power**|<sub>W|<sub>= pv_1_power + pv_2_power<br>= **[32016] * [32017]** + **[32018] * [32019]**|<sub>sensor|<sub>Template|
 |<sub>**32064**|<sub>Inverter_Input_Power</sub><br><sup>**inv_in_power**|<sub>W||<sub>sensor|<sub>Huawei Solar|
 ||<sub>~Inverter_Input_Power_Corrected~|<sub>W|~<sub>= [32064]*n~|<sub>sensor|<sub>Template|
-|<sub>**32080**|<sub>Inverter_Active_Power</sub><br><sup>**inv_active_power**|<sub>W|<sub>In(-), Out(+)|
-|<sub>37765|<sub>~Batteries_Charge_Discharge_Power~|<sub>W|<sub>= bat_active_power<br>= inv_in_power - inv_active_power<br>In(+), Out(-)|
-||<sub>Batteries_Active_Power</sub><br><sup>**bat_active_power**|<sub>W|<sub>= inv_in_power - inv_active_power<br>**= [32064] - [32080]**<br>In(+), Out(-)|
-||<sub>Batteries_Charge_Power|<sub>W|<sub>= max(0, **[32064] - [32080]**)|
-||<sub>Batteries_Charge_Power_Average_last_30mins</sub><br><sup>bat_charge_power_average_last_30mins|<sub>W|<sub>= statistics(max(0, **[32064] - [32080]**, mean, 0.5h)|
-||<sub>Batteries_Charge_from_Grid_Power</sub><br><sup>inv_in_grid_power|<sub>W|<sub>= -min(0, inv_active_power)<br>= -min(0, **[32080]**)|
-||<sub>Batteries_Discharge_Power|<sub>W|<sub>= -min(0, **[32064] - [32080]**)|
-||<sub>Batteries_Discharge_Power_Average_last_24h</sub><br><sup>bat_discharge_power_average_last_24h|<sub>W|<sub>= statistics(-min(0, **[32064] - [32080]**), mean, 24h)|
-|<sub>**37113**|<sub>Power_Meter_Active_Power</sub><br><sup>**grid_active_power**|<sub>W|<sub>In(-), Out(+)|
-||<sub>Grid_Import_Power|<sub>W|<sub>= -min(0, **[37113]**)|
-||<sub>Grid_Export_Power|<sub>W|<sub>= max(0, **[37113]**)|
-||<sub>House_Consumption_Power</sub><br><sup>**house_power**|<sub>W|<sub>= inv_in_power - bat_active_power - grid_active_power<br>= inv_in_power - (inv_in_power - inv_active_power) - grid_active_power<br>= inv_active_power - grid_active_power<br>= **[32080] - [37113]**|
+|<sub>**32080**|<sub>Inverter_Active_Power</sub><br><sup>**inv_active_power**|<sub>W|<sub>In(-), Out(+)|<sub>sensor|<sub>Huawei Solar|
+|<sub>37765|<sub>~Batteries_Charge_Discharge_Power~|<sub>W|<sub>= bat_active_power<br>= inv_in_power - inv_active_power<br>In(+), Out(-)|<sub>sensor|<sub>Huawei Solar|
+||<sub>Batteries_Active_Power</sub><br><sup>**bat_active_power**|<sub>W|<sub>= inv_in_power - inv_active_power<br>**= [32064] - [32080]**<br>In(+), Out(-)|<sub>sensor|<sub>Template|
+||<sub>Batteries_Charge_Power</sub><br><sup>bat_in_power</sup>|<sub>W|<sub>= max(0, **bat_active_power**)<br>= max(0, **[32064] - [32080]**)|<sub>sensor|<sub>Template|
+||<sub>Batteries_Charge_Power_Average_last_30mins</sub><br><sup>bat_charge_power_average_last_30mins|<sub>W|<sub>= statistics(bat_in_power, mean, 0.5h)<br>= statistics(max(0, **[32064] - [32080]**, mean, 0.5h)|<sub>sensor|<sub>Statistics|
+||<sub>Batteries_Charge_from_Grid_Power</sub><br><sup>inv_in_grid_power|<sub>W|<sub>= -min(0, inv_active_power)<br>= -min(0, **[32080]**)|<sub>sensor|<sub>Template|
+||<sub>Batteries_Discharge_Power</sub><br><sup>bat_out_power</sup>|<sub>W|<sub>= -min(0, bat_active_power**)<br>= -min(0, **[32064] - [32080]**)|<sub>sensor|<sub>Template|
+||<sub>Batteries_Discharge_Power_Average_last_24h</sub><br><sup>bat_discharge_power_average_last_24h|<sub>W|<sub>= statistics(bat_out_power, mean, 24h)<br>= statistics(-min(0, **[32064] - [32080]**), mean, 24h)|<sub>sensor|<sub>Statistics|
+|<sub>**37113**|<sub>Power_Meter_Active_Power</sub><br><sup>**grid_active_power**|<sub>W|<sub>In(-), Out(+)|<sub>sensor|<sub>Huawei Solar|
+||<sub>Grid_Import_Power</sub><br><sup>grid_in_power</sup>|<sub>W|<sub>= -min(0, **grid_active_power**)<br>= -min(0, **[37113]**)|<sub>sensor|<sub>Template|
+||<sub>Grid_Export_Power</sub><br><sup>grid_out_power</sup>|<sub>W|<sub>= max(0, **grid_active_power**)<br>= max(0, **[37113]**)|<sub>sensor|<sub>Template|
+||<sub>House_Consumption_Power</sub><br><sup>**house_power**|<sub>W|<sub>= inv_in_power - bat_active_power - grid_active_power<br>= inv_in_power - (inv_in_power - inv_active_power) - grid_active_power<br>= inv_active_power - grid_active_power<br>= **[32080] - [37113]**|<sub>sensor|<sub>Template|
 
 ### Energy flows
 
