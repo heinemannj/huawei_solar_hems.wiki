@@ -33,11 +33,11 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>**32080**|<sub>Inverter_Active_Power</sub><br><sup>**inv_active_power**|<sub>W|<sub>In(-), Out(+)|<sub>sensor|<sub>Huawei Solar|
 |<sub>37765|<sub>~Batteries_Charge_Discharge_Power~|<sub>W|<sub>= bat_active_power<br>= inv_in_power - inv_active_power<br>In(+), Out(-)|<sub>sensor|<sub>Huawei Solar|
 ||<sub>Batteries_Active_Power</sub><br><sup>**bat_active_power**|<sub>W|<sub>= inv_in_power - inv_active_power<br>**= [32064] - [32080]**<br>In(+), Out(-)|<sub>sensor|<sub>Template|
-||<sub>Batteries_Charge_Power</sub><br><sup>bat_in_power</sup>|<sub>W|<sub>= max(0, **bat_active_power**)<br>= max(0, **[32064] - [32080]**)|<sub>sensor|<sub>Template|
-||<sub>Batteries_Charge_Power_Average_last_30mins</sub><br><sup>bat_in_power_mean_30min|<sub>W|<sub>= statistics(bat_in_power, mean, 0.5h)<br>= statistics(max(0, **[32064] - [32080]**, mean, 0.5h)|<sub>sensor|<sub>Statistics|
-||<sub>Batteries_Charge_from_Grid_Power</sub><br><sup>inv_in_grid_power|<sub>W|<sub>= -min(0, inv_active_power)<br>= -min(0, **[32080]**)|<sub>sensor|<sub>Template|
-||<sub>Batteries_Discharge_Power</sub><br><sup>bat_out_power</sup>|<sub>W|<sub>= -min(0, bat_active_power**)<br>= -min(0, **[32064] - [32080]**)|<sub>sensor|<sub>Template|
-||<sub>Batteries_Discharge_Power_Average_last_24h</sub><br><sup>bat_out_power_mean_24h|<sub>W|<sub>= statistics(bat_out_power, mean, 24h)<br>= statistics(-min(0, **[32064] - [32080]**), mean, 24h)|<sub>sensor|<sub>Statistics|
+||<sub>Batteries_Charge_Power</sub><br><sup>**bat_in_power**</sup>|<sub>W|<sub>= max(0, **bat_active_power**)<br>= max(0, **[32064] - [32080]**)|<sub>sensor|<sub>Template|
+||<sub>Batteries_Charge_Power_Average_last_30mins</sub><br><sup>**bat_in_power_mean_30min**|<sub>W|<sub>= statistics(bat_in_power, mean, 0.5h)<br>= statistics(max(0, **[32064] - [32080]**, mean, 0.5h)|<sub>sensor|<sub>Statistics|
+||<sub>Batteries_Charge_from_Grid_Power</sub><br><sup>**inv_in_grid_power**|<sub>W|<sub>= -min(0, inv_active_power)<br>= -min(0, **[32080]**)|<sub>sensor|<sub>Template|
+||<sub>Batteries_Discharge_Power</sub><br><sup>**bat_out_power**</sup>|<sub>W|<sub>= -min(0, bat_active_power**)<br>= -min(0, **[32064] - [32080]**)|<sub>sensor|<sub>Template|
+||<sub>Batteries_Discharge_Power_Average_last_24h</sub><br><sup>**bat_out_power_mean_24h**|<sub>W|<sub>= statistics(bat_out_power, mean, 24h)<br>= statistics(-min(0, **[32064] - [32080]**), mean, 24h)|<sub>sensor|<sub>Statistics|
 |<sub>**37113**|<sub>Power_Meter_Active_Power</sub><br><sup>**grid_active_power**|<sub>W|<sub>In(-), Out(+)|<sub>sensor|<sub>Huawei Solar|
 ||<sub>Grid_Import_Power</sub><br><sup>grid_in_power</sup>|<sub>W|<sub>= -min(0, **grid_active_power**)<br>= -min(0, **[37113]**)|<sub>sensor|<sub>Template|
 ||<sub>Grid_Export_Power</sub><br><sup>grid_out_power</sup>|<sub>W|<sub>= max(0, **grid_active_power**)<br>= max(0, **[37113]**)|<sub>sensor|<sub>Template|
@@ -62,21 +62,21 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>Power_Meter_Exported_Energy_Daily</sub><br><sup>**grid_out**</sup><sub><br>Power_Meter_Exported_Energy_Weekly</sub><br><sup>grid_out_weekly</sup><sub><br>Power_Meter_Exported_Energy_Monthly</sub><br><sup>grid_out_monthly</sup><sub><br>Power_Meter_Exported_Energy_Yearly</sub><br><sup>grid_out_yearly</sup><sub>|<sub>kWh|<sub>= UM(**grid_out_total**)<br>= UM(**[37119]**)|<sub>sensor|<sub>Utility Meter|
 |<sub>**37121**|<sub>Power_Meter_Consumption</sub><br><sup>**grid_in_total**|<sub>kWh||<sub>sensor|<sub>Huawei Solar|
 ||<sub>Power_Meter_Consumption_Energy_Hourly<br>Power_Meter_Consumption_Energy_Daily</sub><br><sup>**grid_in**</sup><br><sub>Power_Meter_Consumption_Energy_Weekly<br>Power_Meter_Consumption_Energy_Monthly<br>Power_Meter_Consumption_Energy_Yearly|<sub>kWh|<sub>= UM(**grid_in_total**)<br>= UM(**[37121]**)|<sub>sensor|<sub>Utility Meter|
-|<sub>37066|<sub>Batteries_Total_Charge</sub><br><sup>bat_in_total|<sub>kWh||<sub>sensor|<sub>Huawei Solar|
-||<sub>Batteries_Charge_from_Grid_Energy_Total</sub><br><sup>inv_in_grid_total|<sub>kWh|<sub>= integration(inv_in_grid_power, left)<br>= integration(-min(0, inv_active_power), left)<br>= integration(-min(0, [32080]), left)|<sub>sensor|<sub>Integral|
-||<sub>Batteries_Charge_from_Grid_Energy_Daily</sub><br><sup>inv_in_grid|<sub>kWh|<sub>= UM(inv_in_grid_total)|<sub>sensor|<sub>Utility Meter|
-|<sub>37068|<sub>Batteries_Total_Discharge</sub><br><sup>bat_out_total|<sub>kWh||<sub>sensor|<sub>Huawei Solar|
-|<sub>37015|<sub>Batteries_Day_Charge</sub><br><sup>bat_in|<sub>kWh||<sub>sensor|<sub>Huawei Solar|
-||<sub>Batteries_Day_Charge_with_Loss</sub><br><sup>bat_in_with_loss|<sub>kWh|<sub>= [37015] + bat_in_loss|
-|<sub>37017|<sub>Batteries_Day_Discharge</sub><br><sup>bat_out|<sub>kWh||<sub>sensor|<sub>Huawei Solar|
-||<sub>Batteries_Day_Discharge_with_Loss</sub><br><sup>bat_out_with_loss|<sub>kWh|<sub>= [37017] - bat_out_loss|
-||<sub>Inverter_Loss_Daily</sub><br><sup>inv_loss|<sub>kWh|<sub>= bat_in_loss + bat_out_loss<br>= inv_in_solar + [37017] - [37015] - [32114]|
-||<sub>Batteries_Charge_Loss_Daily</sub><br><sup>bat_in_loss|<sub>kWh|<sub>if([37765] >= 0)<br>= inv_loss - bat_out_loss|
-||<sub>Batteries_Discharge_Loss_Daily</sub><br><sup>bat_out_loss|<sub>kWh|<sub>if([37765] < 0)<br>= inv_loss - bat_in_loss|
+|<sub>**37066**|<sub>Batteries_Total_Charge</sub><br><sup>**bat_in_total**|<sub>kWh||<sub>sensor|<sub>Huawei Solar|
+||<sub>Batteries_Charge_from_Grid_Energy_Total</sub><br><sup>**inv_in_grid_total**|<sub>kWh|<sub>= integration(inv_in_grid_power, left)<br>= integration(-min(0, inv_active_power), left)<br>= integration(-min(0, [32080]), left)|<sub>sensor|<sub>Integral|
+||<sub>Batteries_Charge_from_Grid_Energy_Daily</sub><br><sup>**inv_in_grid**|<sub>kWh|<sub>= UM(inv_in_grid_total)|<sub>sensor|<sub>Utility Meter|
+|<sub>**37068**|<sub>Batteries_Total_Discharge</sub><br><sup>**bat_out_total**|<sub>kWh||<sub>sensor|<sub>Huawei Solar|
+|<sub>**37015**|<sub>Batteries_Day_Charge</sub><br><sup>**bat_in**|<sub>kWh||<sub>sensor|<sub>Huawei Solar|
+||<sub>Batteries_Day_Charge_with_Loss</sub><br><sup>**bat_in_with_loss**|<sub>kWh|<sub>= [37015] + bat_in_loss|
+|<sub>**37017**|<sub>Batteries_Day_Discharge</sub><br><sup>**bat_out**|<sub>kWh||<sub>sensor|<sub>Huawei Solar|
+||<sub>Batteries_Day_Discharge_with_Loss</sub><br><sup>**bat_out_with_loss**|<sub>kWh|<sub>= [37017] - bat_out_loss|
+||<sub>Inverter_Loss_Daily</sub><br><sup>**inv_loss**|<sub>kWh|<sub>= bat_in_loss + bat_out_loss<br>= inv_in_solar + [37017] - [37015] - [32114]|
+||<sub>Batteries_Charge_Loss_Daily</sub><br><sup>**bat_in_loss**|<sub>kWh|<sub>if([37765] >= 0)<br>= inv_loss - bat_out_loss|
+||<sub>Batteries_Discharge_Loss_Daily</sub><br><sup>**bat_out_loss**|<sub>kWh|<sub>if([37765] < 0)<br>= inv_loss - bat_in_loss|
 ||<sub>House_Consumption_Energy_Total</sub><br><sup>**house_in_total**|<sub>kWh|<sub>= inv_out_total - grid_out_total + grid_in_total - inv_in_grid_total<br>= **[32106] - [37119] + [37121]** - inv_in_grid_total|<sub>sensor|<sub>Template|
 ||<sub>House_Consumption_Energy_Daily</sub><br><sup>**house_in**</sup><br><sub>House_Consumption_Energy_Weekly<br>House_Consumption_Energy_Monthly<br>House_Consumption_Energy_Yearly|<sub>kWh|<sub>= UM(**house_in_total**)|<sub>sensor|<sub>Utility Meter|
 ||<sub>House_Consumption_Energy_Daily_Control|<sub>kWh|<sub>= inv_in_solar - bat_in_with_loss - grid_out + grid_in + bat_out_with_loss|<sub>sensor|<sub>Template|
-||<sub>House_Consumption_Solar_Energy_Daily</sub><br><sup>house_in_solar|<sub>kWh|<sub>= inv_in_solar + inv_in_grid - bat_in_with_loss - grid_out|<sub>sensor|<sub>Template|
+||<sub>House_Consumption_Solar_Energy_Daily</sub><br><sup>**house_in_solar**|<sub>kWh|<sub>= inv_in_solar + inv_in_grid - bat_in_with_loss - grid_out|<sub>sensor|<sub>Template|
 ||<sub>Inverter_Yield_Self_Use_Total</sub><br><sup>**self_use_total**|<sub>kWh|<sub>= inv_out_total - grid_out_total<br>= **[32106]** - **[37119]**|<sub>sensor|<sub>Template|
 ||<sub>Inverter_Yield_Self_Use_Daily</sub><br><sup>**self_use**</sup><br><sub>Inverter_Yield_Self_Use_Weekly<br>Inverter_Yield_Self_Use_Monthly<br>Inverter_Yield_Self_Use_Yearly|<sub>kWh|<sub>= UM(**self_use_total**)|<sub>sensor|<sub>Utility Meter|
 
@@ -86,13 +86,13 @@ The diagram and the table below shows the definitions and calculations used for 
 | ---:| --- | ---:| --- | --- | --- |
 |<sub>**37046**|<sub>Batteries Maximum charge power</sub><br><sup>**bat_rated_charge_power**|<sub>W||<sub>sensor|<sub>Huawei Solar|
 |<sub>**37048**|<sub>Batteries Maximum discharge power</sub><br><sup>**bat_rated_discharge_power**|<sub>W||<sub>sensor|<sub>Huawei Solar|
-|<sub>**37760**|<sub>Batteries_State_of_capacity</sub><br><sup>**bat_soc**|<sub>%||<sub>sensor|<sub>Huawei Solar|
 |<sub>**37758**|<sub>Batteries_Rated_Capacity</sub><br><sup>**bat_rated_capacity**|<sub>Wh||<sub>sensor|<sub>Huawei Solar|
-||<sub>Batteries_Rated_Charge_Energy|<sub>kWh|<sub>= **[37758]** * 1.15|
-||<sub>Batteries_State_of_Capacity_Energy</sub><br><sup>bat_soc_energy|<sub>kWh|<sub>= **[37758]** * 1.15 * **[37760]** / 100|
-||<sub>Batteries_State_of_Capacity_remaining_Charge_Energy</sub><br><sup>bat_charge_energy_remaining|<sub>kWh|<sub>= **[37758]** * 1.15 * (1 - **[37760]** / 100)|
-||<sub>Batteries_State_of_Capacity_remaining_Charge_Time|<sub>h|<sub>= bat_soc_energy_remaining / bat_in_power_mean_30min / 1000|
-||<sub>Batteries_State_of_Capacity_remaining_Discharge_Time|<sub>h|<sub>= bat_soc_energy / bat_out_power_mean_24h / 1000|
+|<sub>**37760**|<sub>Batteries_State_of_capacity</sub><br><sup>**bat_soc**|<sub>%||<sub>sensor|<sub>Huawei Solar|
+||<sub>Batteries_State_of_Energy</sub><br><sup>**bat_soe**|<sub>kWh|<sub>= **bat_rated_capacity** * **bat_soc** / 100<br>= **[37758]** * **[37760]** / 100|
+||<sub>Batteries_Max_End_of_Charge_Energy</sub><br><sup>**bat_max_eoc**|<sub>kWh|<sub>= **bat_rated_capacity** * 1.15<br>= **[37758]** * 1.15|
+||<sub>Batteries_End_of_Charge_Energy</sub><br><sup>**bat_eoc**|<sub>kWh|<sub>= **bat_max_eoc** * (1 - **bat_soc** / 100)<br>= **[37758]** * 1.15 * (1 - **[37760]** / 100)|
+||<sub>Batteries_End_of_Charge_Time</sub><br><sup>bat_eoc_time|<sub>h|<sub>= **bat_eoc** / **bat_in_power_mean_30min** / 1000|
+||<sub>Batteries_End_of_Discharge_Time</sub><br><sup>bat_eod_time|<sub>h|<sub>= **bat_soe** / **bat_out_power_mean_24h** / 1000|
 ||<sub>House_Self_Sufficiency_Total</sub><br><sup>self_sufficiency_total</sup>|<sub>%|<sub>= **self_use_total** / **house_in_total**|<sub>sensor|<sub>Template|
 ||<sub>House_Self_Sufficiency_Daily</sub><br><sup>self_sufficiency_daily</sup>|<sub>%|<sub>= **self_use** / **house_in**|<sub>sensor|<sub>Template|
 |<sub>32087|<sub>Inverter_Internal_Temperature|<sub>°C||<sub>sensor|<sub>Huawei Solar|
