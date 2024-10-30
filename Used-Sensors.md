@@ -136,6 +136,9 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>load_energy_forecast|<sub>sensor.load_forecast_remaining_today_every_minute|<sub>sensor||<sub>template|
 |<sub>solar_energy_forecast|<sub>sensor.solcast_forecast_remaining_today_every_minute|<sub>sensor||<sub>template|
 |**Sun2**||||
+|<sub>pv_excess_start_rising_offset|<sub>input_number.hems_sun_pv_excess_start_rising_offset|<sub>input_number||<sub>helper|
+|<sub>pv_excess_end_setting_offset|<sub>input_number.hems_sun_pv_excess_end_setting_offset|<sub>input_number||<sub>helper|
+|<sub>prediction_end_setting_offset|<sub>input_number.hems_sun_prediction_end_setting_offset|<sub>input_number||<sub>helper|
 |<sub>sun_rising_time|<sub>sensor.hems_sun_rising|<sub>sensor||<sub>sun2|
 |<sub>sun_setting_time|<sub>sensor.hems_sun_setting|<sub>sensor||<sub>sun2|
 |<sub>solar_noon_time|<sub>sensor.hems_sun_solar_noon|<sub>sensor||<sub>sun2|
