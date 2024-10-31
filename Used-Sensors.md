@@ -104,9 +104,10 @@ The diagram and the table below shows the definitions and calculations used for 
 
 ## Energy management
 
-|<sub>Variable|<sub>Entity|<sub>Type|<sub>Unit|<sub>Integration|
-| --- | --- | --- | ---:| --- |
-|**EMHASS**||||
+### EMHASS
+
+|<sub>Variable|<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
+| --- | --- | ---:| --- | --- | --- |
 ||<sub>automation.emhass_naive_mpc_optim_forecast|||<sub>automation|
 ||<sub>sensor.emhass_prediction_horizon|<sub>sensor||<sub>template|
 ||<sub>sensor.emhass_forecast_data|<sub>sensor||<sub>template|
@@ -121,7 +122,11 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>load_power_forecast|<sub>sensor.p_load_forecast|<sub>sensor||<sub>emhass|
 |<sub>inv_active_power_forecast|<sub>sensor.p_hybrid_inverter|<sub>sensor||<sub>emhass|
 |<sub>prediction_status|<sub>sensor.optim_status|<sub>sensor||<sub>emhass|
-|**HEMS**||||
+
+### HEMS
+
+|<sub>Variable|<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
+| --- | --- | ---:| --- | --- | --- |
 |<sub>bat_soc_setpoint_low|<sub>input_number.batteries_soc_setpoint_low|<sub>input_number||<sub>helper|
 |<sub>bat_soc_setpoint_neutral|<sub>input_number.batteries_soc_setpoint_neutral|<sub>input_number||<sub>helper|
 |<sub>bat_soc_setpoint_high|<sub>input_number.batteries_soc_setpoint_high|<sub>input_number||<sub>helper|
@@ -135,7 +140,11 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>binary_sensor.batteries_forcible_charge|<sub>binary_sensor||<sub>template|
 |<sub>load_energy_forecast|<sub>sensor.load_forecast_remaining_today_every_minute|<sub>sensor||<sub>template|
 |<sub>solar_energy_forecast|<sub>sensor.solcast_forecast_remaining_today_every_minute|<sub>sensor||<sub>template|
-|**Sun2**||||
+
+### Sun2
+
+|<sub>Variable|<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
+| --- | --- | ---:| --- | --- | --- |
 |<sub>pv_excess_start_rising_offset|<sub>input_number.hems_sun_pv_excess_start_rising_offset|<sub>input_number||<sub>helper|
 |<sub>pv_excess_end_setting_offset|<sub>input_number.hems_sun_pv_excess_end_setting_offset|<sub>input_number||<sub>helper|
 |<sub>prediction_end_setting_offset|<sub>input_number.hems_sun_prediction_end_setting_offset|<sub>input_number||<sub>helper|
@@ -145,7 +154,11 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>prediction_end_time|<sub>sensor.hems_sun_prediction_end|<sub>sensor||<sub>sun2|
 |<sub>pv_excess_start_time|<sub>sensor.hems_sun_pv_excess_start|<sub>sensor||<sub>sun2|
 |<sub>pv_excess_end_time|<sub>sensor.hems_sun_pv_excess_end|<sub>sensor||<sub>sun2|
-|**EPEXspot**||||
+
+### EPEXspot
+
+|<sub>Variable|<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
+| --- | --- | ---:| --- | --- | --- |
 ||<sub>automation.epex_spot_fetch_data|||<sub>automation|
 |<sub>epexspot_data_update|<sub>binary_sensor.epex_spot_data_update|<sub>binary_sensor||<sub>template|
 |<sub>epexspot_price|<sub>sensor.epex_spot_data_price|<sub>sensor||<sub>template|
@@ -160,7 +173,11 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>epexspot_quantile_1|<sub>sensor.epex_spot_data_quantile_3|<sub>sensor||<sub>epexspot|
 |<sub>epexspot_quantile_2|<sub>sensor.epex_spot_data_quantile_1|<sub>sensor||<sub>epexspot|
 |<sub>epexspot_quantile_3|<sub>sensor.epex_spot_data_quantile_2|<sub>sensor||<sub>epexspot|
-|**Solcast**||||
+
+### Solcast
+
+|<sub>Variable|<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
+| --- | --- | ---:| --- | --- | --- |
 |<sub>solcast_forecast_today|<sub>sensor.solcast_pv_forecast_prognose_heute|<sub>sensor||<sub>solcast|
 |<sub>solcast_forecast_tomorrow|<sub>sensor.solcast_pv_forecast_prognose_fur_morgen|<sub>sensor||<sub>solcast|
 |<sub>solcast_last_poll_time|<sub>sensor.solcast_pv_forecast_zuletzt_abgefragte_api|<sub>sensor||<sub>solcast|
@@ -168,11 +185,19 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>solcast_api_request_used|<sub>sensor.solcast_pv_forecast_verwendete_api|<sub>sensor||<sub>solcast|
 ||<sub>automation.solcast_pv_forecast_api_update|||<sub>automation|
 ||<sub>sensor.solcast_pv_forecast_api_update|<sub>sensor||<sub>template|
-|**SG-Ready**||||
+
+### SG-Ready
+
+|<sub>Variable|<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
+| --- | --- | ---:| --- | --- | --- |
 |<sub>sg_ready_hp_lock|<sub>switch.406_wp_sg_ready_evu|<sub>switch||<sub>shelly|
 |<sub>sg_ready_pv_excess|<sub>switch.406_wp_sg_ready_pv_ma|<sub>switch||<sub>shelly|
 ||<sub>sensor.sg_ready_mode|<sub>sensor||<sub>template|
-|**Tibber**||||
+
+### Tibber
+
+|<sub>Variable|<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
+| --- | --- | ---:| --- | --- | --- |
 ||<sub>sensor.tibber_prices|<sub>sensor||<sub>rest|
 ||<sub>sensor.tibber_electricity_spot_price|<sub>sensor||<sub>rest|
 ||<sub>sensor.tibber_hourly_cost|<sub>sensor||<sub>rest|
