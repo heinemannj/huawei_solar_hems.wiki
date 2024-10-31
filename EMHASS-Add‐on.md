@@ -60,43 +60,35 @@ For a complete list of [EMHASS computed variables and published data](https://em
 
 <img alt="Sun2" src="https://brands.home-assistant.io/sun2/logo.png" align="left" height="50px">
 
-The **prediction horizon** used by [Huawei Solar HEMS](https://github.com/heinemannj/huawei_solar_hems) **is following the sun** elevation by the usage of [Sun2 integration](https://github.com/pnbruckner/ha-sun2), **taking into account your specific location** parameters.
+The **prediction horizon** used by [Huawei Solar HEMS](https://github.com/heinemannj/huawei_solar_hems) **is following the sun** by the usage of [Sun2 integration](https://github.com/pnbruckner/ha-sun2), **taking into account your specific location** parameters.
 
 ### Check points
 
-|Key|Default|Elevation|Description|
-|:---|:---:|:---:|:---|
-|<sub><sup>Latitude|<sub><sup>HA location parameters||<sub><sup>The location's latitude (in degrees).|
-|<sub><sup>Longitude|<sub><sup>HA location parameters||<sub><sup>The location's longitude (in degrees).|
-|<sub><sup>Observer elevation|<sub><sup>HA location parameters||<sub><sup>What affects sunrise & sunset as defined [here](https://github.com/pnbruckner/ha-sun2#observer-elevation).|
-|<sub><sup>Time zone|<sub><sup>HA location parameters||<sub><sup>The location's time zone (including [Daylight Saving Time](https://en.wikipedia.org/wiki/Daylight_Saving_Time) (DST).<br>(See the "TZ database name" column at http://en.wikipedia.org/wiki/List_of_tz_database_time_zones.)|
-|<sub><sup>Season|||<sub><sup>What affects sunrise & sunset.<br>Additional info: [NOAA Solar Calculator](https://gml.noaa.gov/grad/solcalc/)|
-|<sub><sup>Midnight|||<sub><sup>Midnight local time.<br>**Start of new optimization cycle**.|
-|<sub><sup>Sunrise today||<sub><sup>0.833|<sub><sup>The time in the morning when the sun is 0.833 degrees below the horizon.<br>This is to account for refraction.|
-|<sub><sup>PV excess start time today|<sub><sup>15|<sub><sup>15|<sub><sup>Todays time at elevation in direction rising.<br>**Start of Batteries charging** under normal conditions.|
-|<sub><sup>Solar noon today||<sub><sup>Max|<sub><sup>The time when the sun is at its highest point.<br>**Batteries SOC target: 100%**|
-|<sub><sup>Prediction end time today|<sub><sup>25|<sub><sup>25|<sub><sup>Todays time at elevation in direction setting.<br>**Batteries SOC target: 100%**|
-|<sub><sup>PV excess end time today|<sub><sup>15|<sub><sup>15|<sub><sup>Todays time at elevation in direction setting.<br>**Start of Batteries discharging** under normal conditions.|
-|<sub><sup>Sunset today||<sub><sup>0.833|<sub><sup>The time in the evening when the sun is 0.833 degrees below the horizon.<br>This is to account for refraction.|
-|<sub><sup>Prediction end time tomorrow|<sub><sup>25|<sub><sup>25|<sub><sup>Tomorrows time at elevation in direction setting.**End of actual optimization cycle**.<br>**Batteries SOC target: 100%**|
+|Key|Default|Description|
+|:---|:---:|:---|
+|<sub><sup>Latitude|<sub><sup>HA location parameters|<sub><sup>The location's latitude (in degrees).|
+|<sub><sup>Longitude|<sub><sup>HA location parameters|<sub><sup>The location's longitude (in degrees).|
+|<sub><sup>Observer elevation|<sub><sup>10m|<sub><sup>Observer's elevation above ground level (not sea level) in meters.<br>What affects sunrise & sunset as defined [here](https://github.com/pnbruckner/ha-sun2#observer-elevation).|
+|<sub><sup>Time zone|<sub><sup>HA location parameters|<sub><sup>The location's time zone (including [Daylight Saving Time](https://en.wikipedia.org/wiki/Daylight_Saving_Time) (DST).<br>(See the "TZ database name" column at http://en.wikipedia.org/wiki/List_of_tz_database_time_zones.)|
+|<sub><sup>Season||<sub><sup>What affects sunrise & sunset.<br>Additional info: [NOAA Solar Calculator](https://gml.noaa.gov/grad/solcalc/)|
+|<sub><sup>Midnight||<sub><sup>Midnight local time.<br>**Start of new optimization cycle**.|
+|<sub><sup>Sunrise today||<sub><sup>The time in the morning when the sun is 0.833 degrees below the horizon.<br>This is to account for refraction.|
+|<sub><sup>PV excess start time today|<sub><sup>15%|<sub><sup>The time at 15% rising offset.<br>**Start of Batteries charging** under normal conditions.|
+|<sub><sup>Solar noon today||<sub><sup>The time when the sun is at its highest point.|
+|<sub><sup>Prediction end time today|<sub><sup>20%|<sub><sup>The time at 20% setting offset.<br>**Batteries SOC target: 100%**|
+|<sub><sup>PV excess end time today|<sub><sup>15%|<sub><sup>The time at 15% setting offset.<br>**Start of Batteries discharging** under normal conditions.|
+|<sub><sup>Sunset today||<sub><sup>The time in the evening when the sun is 0.833 degrees below the horizon.<br>This is to account for refraction.|
+|<sub><sup>Prediction end time tomorrow|<sub><sup>20%|<sub><sup>The time at 20% setting offset.**End of actual optimization cycle**.<br>**Batteries SOC target: 100%**|
 
 
 <img alt="huawei_solar_hems_dashboard_2" src="https://github.com/heinemannj/huawei_solar_hems/raw/main/assets/em_optimization_cycle.png">
 
 sensor.emhass_prediction_horizon: [96 - 1]
 ```
-state: 69
-sun_rising_time_today: 2024-09-14 07:04:47.755736+02:00
-sun_setting_time_today: 2024-09-14 19:49:57.332780+02:00
-solar_noon_time_today: 2024-09-14 13:28:03+02:00
-prediction_end_time_today: 2024-09-14 16:56:14.501027+02:00
-prediction_end_time_tomorrow: 2024-09-15 16:53:28.169285+02:00
+state: 43
+prediction_end_time_today: 2024-10-31 15:10:44.841695+01:00
+prediction_end_time_tomorrow: 2024-11-01 15:09:39.014056+01:00
 prediction_time_step: 30
-prediction_elevation: 25
-pv_excess_start_time_today: 2024-09-14 08:48:56.246871+02:00
-pv_excess_start_elevation: 15
-pv_excess_end_time_today: 2024-09-14 18:06:02.939180+02:00
-pv_excess_end_elevation: 15
 ```
 
 ```
