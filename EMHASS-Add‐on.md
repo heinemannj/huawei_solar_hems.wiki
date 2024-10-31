@@ -72,13 +72,14 @@ The **prediction horizon** used by [Huawei Solar HEMS](https://github.com/heinem
 |<sub><sup>Time zone|<sub><sup>HA location parameters|<sub><sup>The location's time zone (including [Daylight Saving Time](https://en.wikipedia.org/wiki/Daylight_Saving_Time) (DST).<br>(See the "TZ database name" column at http://en.wikipedia.org/wiki/List_of_tz_database_time_zones.)|
 |<sub><sup>Season||<sub><sup>What affects sunrise & sunset.<br>Additional info: [NOAA Solar Calculator](https://gml.noaa.gov/grad/solcalc/)|
 |<sub><sup>Midnight||<sub><sup>Midnight local time.<br>**Start of new optimization cycle**.|
+|<sub><sup>Daylight||<sub><sup>The amount of time between sunrise and sunset (in hours).|
 |<sub><sup>Sunrise today||<sub><sup>The time in the morning when the sun is 0.833 degrees below the horizon.<br>This is to account for refraction.|
-|<sub><sup>PV excess start time today|<sub><sup>15%|<sub><sup>The time at 15% rising offset.<br>**Start of Batteries charging** under normal conditions.|
+|<sub><sup>PV excess start time today|<sub><sup>15%|<sub><sup>The time at 15% rising offset.<br>= sunrise + daylight * 0.15<br>**Start of Batteries charging** under normal conditions.|
 |<sub><sup>Solar noon today||<sub><sup>The time when the sun is at its highest point.|
-|<sub><sup>Prediction end time today|<sub><sup>20%|<sub><sup>The time at 20% setting offset.<br>**Batteries SOC target: 100%**|
-|<sub><sup>PV excess end time today|<sub><sup>15%|<sub><sup>The time at 15% setting offset.<br>**Start of Batteries discharging** under normal conditions.|
+|<sub><sup>Prediction end time today|<sub><sup>20%|<sub><sup>The time at 20% setting offset.<br>= sunset - daylight * 0.20<br>**Batteries SOC target: 100%**|
+|<sub><sup>PV excess end time today|<sub><sup>15%|<sub><sup>The time at 15% setting offset.<br>= sunset - daylight * 0.15<br>**Start of Batteries discharging** under normal conditions.|
 |<sub><sup>Sunset today||<sub><sup>The time in the evening when the sun is 0.833 degrees below the horizon.<br>This is to account for refraction.|
-|<sub><sup>Prediction end time tomorrow|<sub><sup>20%|<sub><sup>The time at 20% setting offset.**End of actual optimization cycle**.<br>**Batteries SOC target: 100%**|
+|<sub><sup>Prediction end time tomorrow|<sub><sup>20%|<sub><sup>The time at 20% setting offset.<br>= sunset - daylight * 0.20<br>**End of actual optimization cycle**.<br>**Batteries SOC target: 100%**|
 
 
 <img alt="huawei_solar_hems_dashboard_2" src="https://github.com/heinemannj/huawei_solar_hems/raw/main/assets/em_optimization_cycle.png">
@@ -89,35 +90,6 @@ state: 43
 prediction_end_time_today: 2024-10-31 15:10:44.841695+01:00
 prediction_end_time_tomorrow: 2024-11-01 15:09:39.014056+01:00
 prediction_time_step: 30
-```
-
-```
-# ########## Sun2 Integration ##########
-#
-# sun2-package.yaml
-#
-# - sensor.hems_sun_prediction_end
-# - sensor.hems_sun_pv_excess_end
-# - sensor.hems_sun_pv_excess_start
-#
-sun2:
-  - unique_id: hems
-    sensors:
-      - unique_id: prediction_end
-        time_at_elevation: 25
-        direction: setting
-        icon: mdi:weather-sunset-down
-        name: Prediction end
-      - unique_id: pv_excess_end
-        time_at_elevation: 15
-        direction: setting
-        icon: mdi:weather-sunset-down
-        name: PV excess end
-      - unique_id: pv_excess_start
-        time_at_elevation: 15
-        direction: rising
-        icon: mdi:weather-sunset-up
-        name: PV excess start
 ```
 
 ### Dependencies
