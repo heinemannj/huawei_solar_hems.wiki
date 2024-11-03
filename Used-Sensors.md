@@ -14,7 +14,7 @@ The diagram and the table below shows the definitions and calculations used for 
 
 ### Power flows
 
-|<sub>Reg|<sub>Sensor|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
+|<sub>Reg|<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
 | ---:| --- | ---:| --- | --- | --- |
 |<sub>**32016**|<sub>Inverter_PV_1_Voltage</sub><br><sup>**pv_1_voltage**|<sub>V||<sub>sensor|<sub>Huawei Solar|
 |<sub>**32017**|<sub>Inverter_PV_1_Current</sub><br><sup>**pv_1_current**|<sub>A||<sub>sensor|<sub>Huawei Solar|
@@ -40,7 +40,7 @@ The diagram and the table below shows the definitions and calculations used for 
 
 ### Energy flows
 
-|<sub>Reg|<sub>Sensor|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
+|<sub>Reg|<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
 | ---:| --- | ---:| --- | --- | --- |
 |<sub>**32108**|<sub>Inverter_Total_DC_Input_Energy</sub><br><sup>**pv_yield_total**|<sub>kWh|<sub>= pv_yield_strings|<sub>sensor|<sub>Huawei Solar|
 ||<sub>PV_Yield_Quarter_Hourly<br>PV_Yield_Hourly<br>PV_Yield_Daily</sub><br><sup>**pv_yield**|<sub>kWh|<sub>= UM(pv_yield_total)<br>= UM(**[32108]**)|<sub>sensor|<sub>Utility Meter|
@@ -77,7 +77,7 @@ The diagram and the table below shows the definitions and calculations used for 
 
 ### Diagnostic
 
-|<sub>Reg|<sub>Sensor|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
+|<sub>Reg|<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
 | ---:| --- | ---:| --- | --- | --- |
 |<sub>**37046**|<sub>Batteries Maximum charge power</sub><br><sup>**bat_rated_charge_power**|<sub>W||<sub>sensor|<sub>Huawei Solar|
 |<sub>**37048**|<sub>Batteries Maximum discharge power</sub><br><sup>**bat_rated_discharge_power**|<sub>W||<sub>sensor|<sub>Huawei Solar|
@@ -101,73 +101,73 @@ The diagram and the table below shows the definitions and calculations used for 
 
 ### EMHASS
 
-|<sub>Variable|<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
-| --- | --- | ---:| --- | --- | --- |
-||<sub>automation.emhass_naive_mpc_optim_forecast|||<sub>automation|
-||<sub>sensor.emhass_prediction_horizon|<sub>sensor||<sub>template|
-||<sub>sensor.emhass_forecast_data|<sub>sensor||<sub>template|
-||<sub>emhass_publish_data|||<sub>rest command|
-||<sub>emhass_perfect_optim|||<sub>rest command|
-||<sub>emhass_dayahead_optim_forecast|||<sub>rest command|
-||<sub>emhass_naive_mpc_optim_forecast|||<sub>rest command|
-||<sub>emhass_ml_load_forecast_model_fit|||<sub>rest command|
-||<sub>emhass_ml_load_forecast_model_predict|||<sub>rest command|
-||<sub>emhass_ml_load_forecast_model_tune|||<sub>rest command|
-|<sub>grid_power_forecast|<sub>sensor.p_grid_forecast|<sub>sensor||<sub>emhass|
-|<sub>load_power_forecast|<sub>sensor.p_load_forecast|<sub>sensor||<sub>emhass|
-|<sub>inv_active_power_forecast|<sub>sensor.p_hybrid_inverter|<sub>sensor||<sub>emhass|
-|<sub>prediction_status|<sub>sensor.optim_status|<sub>sensor||<sub>emhass|
+|<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
+| --- | ---:| --- | --- | --- |
+|<sub>emhass_naive_mpc_optim_forecast||||<sub>automation|
+|<sub>emhass_prediction_horizon</sub><br><sup>prediction_horizon||<sub>((prediction_end_time_tomorrow - now())/60/30) + 1|<sub>sensor|<sub>template|
+|<sub>emhass_forecast_data|||<sub>sensor|<sub>template|
+|<sub>emhass_publish_data||||<sub>rest command|
+|<sub>emhass_perfect_optim||||<sub>rest command|
+|<sub>emhass_dayahead_optim_forecast||||<sub>rest command|
+|<sub>emhass_naive_mpc_optim_forecast||||<sub>rest command|
+|<sub>emhass_ml_load_forecast_model_fit||||<sub>rest command|
+|<sub>emhass_ml_load_forecast_model_predict||||<sub>rest command|
+|<sub>emhass_ml_load_forecast_model_tune||||<sub>rest command|
+|<sub>p_grid_forecast</sub><br><sup>grid_active_power_forecast|<sub>W||<sub>sensor|<sub>emhass|
+|<sub>p_load_forecast</sub><br><sup>house_power_forecast|<sub>W||<sub>sensor|<sub>emhass|
+|<sub>p_hybrid_inverter</sub><br><sup>inv_active_power_forecast|<sub>W||<sub>sensor|<sub>emhass|
+|<sub>optim_status</sub><br><sup>prediction_status|||<sub>sensor|<sub>emhass|
 
 ### HEMS
 
-|<sub>Variable|<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
-| --- | --- | ---:| --- | --- | --- |
-|<sub>bat_soc_setpoint_low|<sub>input_number.batteries_soc_setpoint_low|<sub>input_number||<sub>helper|
-|<sub>bat_soc_setpoint_neutral|<sub>input_number.batteries_soc_setpoint_neutral|<sub>input_number||<sub>helper|
-|<sub>bat_soc_setpoint_high|<sub>input_number.batteries_soc_setpoint_high|<sub>input_number||<sub>helper|
-|<sub>bat_soc_setpoint_forcible_charge|<sub>input_number.batteries_soc_setpoint_forcible_charge|<sub>input_number||<sub>helper|
-|<sub>epexspot_quantile_setpoint_low|<sub>input_number.epexspot_quantile_setpoint_low|<sub>input_number||<sub>helper|
-|<sub>epexspot_quantile_setpoint_neutral|<sub>input_number.epexspot_quantile_setpoint_neutral|<sub>input_number||<sub>helper|
-|<sub>epexspot_quantile_setpoint_high|<sub>input_number.epexspot_quantile_setpoint_high|<sub>input_number||<sub>helper|
-||<sub>binary_sensor.batteries_charge_from_grid|<sub>binary_sensor||<sub>template|
-||<sub>binary_sensor.batteries_maximum_charging_power|<sub>binary_sensor||<sub>template|
-||<sub>binary_sensor.batteries_maximum_discharging_power|<sub>binary_sensor||<sub>template|
-||<sub>binary_sensor.batteries_forcible_charge|<sub>binary_sensor||<sub>template|
-|<sub>load_energy_forecast|<sub>sensor.load_forecast_remaining_today_every_minute|<sub>sensor||<sub>template|
-|<sub>solar_energy_forecast|<sub>sensor.solcast_forecast_remaining_today_every_minute|<sub>sensor||<sub>template|
+|<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
+| --- | ---:| --- | --- | --- |
+|<sub>batteries_soc_setpoint_low</sub><br><sup>bat_soc_setpoint_low|<sub>%||<sub>input_number|<sub>helper|
+|<sub>batteries_soc_setpoint_neutral</sub><br><sup>bat_soc_setpoint_neutral|<sub>%||<sub>input_number|<sub>helper|
+|<sub>batteries_soc_setpoint_high</sub><br><sup>bat_soc_setpoint_high|<sub>%||<sub>input_number|<sub>helper|
+|<sub>batteries_soc_setpoint_forcible_charge</sub><br><sup>bat_soc_setpoint_forcible_charge|<sub>%||<sub>input_number|<sub>helper|
+|<sub>epexspot_quantile_setpoint_low|||<sub>input_number|<sub>helper|
+|<sub>epexspot_quantile_setpoint_neutral|||<sub>input_number|<sub>helper|
+|<sub>epexspot_quantile_setpoint_high|||<sub>input_number|<sub>helper|
+|<sub>batteries_charge_from_grid|||<sub>binary_sensor|<sub>template|
+|<sub>batteries_maximum_charging_power|||<sub>binary_sensor|<sub>template|
+|<sub>batteries_maximum_discharging_power|||<sub>binary_sensor|<sub>template|
+|<sub>batteries_forcible_charge|||<sub>binary_sensor|<sub>template|
+|<sub>load_forecast_remaining_today_every_minute</sub><br><sup>house_in_forecast|<sub>kWh||<sub>sensor|<sub>template|
+|<sub>solcast_forecast_remaining_today_every_minute</sub><br><sup>inv_in_solar_forecast|<sub>kWh||<sub>sensor|<sub>template|
 
 ### Sun2
 
-|<sub>Variable|<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
-| --- | --- | ---:| --- | --- | --- |
-|<sub>pv_excess_start_rising_offset|<sub>input_number.hems_sun_pv_excess_start_rising_offset|<sub>input_number||<sub>helper|
-|<sub>pv_excess_end_setting_offset|<sub>input_number.hems_sun_pv_excess_end_setting_offset|<sub>input_number||<sub>helper|
-|<sub>prediction_end_setting_offset|<sub>input_number.hems_sun_prediction_end_setting_offset|<sub>input_number||<sub>helper|
-|<sub>sun_rising_time|<sub>sensor.hems_sun_rising|<sub>sensor||<sub>sun2|
-|<sub>sun_setting_time|<sub>sensor.hems_sun_setting|<sub>sensor||<sub>sun2|
-|<sub>solar_noon_time|<sub>sensor.hems_sun_solar_noon|<sub>sensor||<sub>sun2|
-|<sub>prediction_end_time|<sub>sensor.hems_sun_prediction_end|<sub>sensor||<sub>sun2|
-|<sub>pv_excess_start_time|<sub>sensor.hems_sun_pv_excess_start|<sub>sensor||<sub>sun2|
-|<sub>pv_excess_end_time|<sub>sensor.hems_sun_pv_excess_end|<sub>sensor||<sub>sun2|
+|<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
+| --- | ---:| --- | --- | --- |
+|<sub>hems_sun_pv_excess_start_rising_offset</sub><br><sup>pv_excess_start_rising_offset|<sub>%||<sub>input_number|<sub>helper|
+|<sub>hems_sun_pv_excess_end_setting_offset</sub><br><sup>pv_excess_end_setting_offset|<sub>%||<sub>input_number|<sub>helper|
+|<sub>hems_sun_prediction_end_setting_offset</sub><br><sup>prediction_end_setting_offset|<sub>%||<sub>input_number|<sub>helper|
+|<sub>hems_sun_rising</sub><br><sup>rising_time|||<sub>sensor|<sub>sun2|
+|<sub>hems_sun_setting</sub><br><sup>setting_time|||<sub>sensor|<sub>sun2|
+|<sub>hems_sun_solar_noon</sub><br><sup>solar_noon_time|||<sub>sensor|<sub>sun2|
+|<sub>hems_sun_prediction_end</sub><br><sup>prediction_end_time|||<sub>sensor|<sub>template|
+|<sub>hems_sun_pv_excess_start</sub><br><sup>pv_excess_start_time|||<sub>sensor|<sub>template|
+|<sub>hems_sun_pv_excess_end</sub><br><sup>pv_excess_end_time|||<sub>sensor|<sub>template|
 
 ### EPEXspot
 
-|<sub>Variable|<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
-| --- | --- | ---:| --- | --- | --- |
-||<sub>automation.epex_spot_fetch_data|||<sub>automation|
-|<sub>epexspot_data_update|<sub>binary_sensor.epex_spot_data_update|<sub>binary_sensor||<sub>template|
-|<sub>epexspot_price|<sub>sensor.epex_spot_data_price|<sub>sensor||<sub>template|
-|<sub>epexspot_price_1|<sub>sensor.epex_spot_data_price_3|<sub>sensor||<sub>epexspot|
-|<sub>epexspot_price_2|<sub>sensor.epex_spot_data_price_1|<sub>sensor||<sub>epexspot|
-|<sub>epexspot_price_3|<sub>sensor.epex_spot_data_price_2|<sub>sensor||<sub>epexspot|
-|<sub>epexspot_net_price|<sub>sensor.epex_spot_data_net_price|<sub>sensor||<sub>template|
-|<sub>epexspot_net_price_1|<sub>sensor.epex_spot_data_net_price_3|<sub>sensor||<sub>epexspot|
-|<sub>epexspot_net_price_2|<sub>sensor.epex_spot_data_net_price_1|<sub>sensor||<sub>epexspot|
-|<sub>epexspot_net_price_3|<sub>sensor.epex_spot_data_net_price_2|<sub>sensor||<sub>epexspot|
-|<sub>epexspot_quantile|<sub>sensor.epex_spot_data_quantile|<sub>sensor||<sub>template|
-|<sub>epexspot_quantile_1|<sub>sensor.epex_spot_data_quantile_3|<sub>sensor||<sub>epexspot|
-|<sub>epexspot_quantile_2|<sub>sensor.epex_spot_data_quantile_1|<sub>sensor||<sub>epexspot|
-|<sub>epexspot_quantile_3|<sub>sensor.epex_spot_data_quantile_2|<sub>sensor||<sub>epexspot|
+|<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
+| --- | ---:| --- | --- | --- |
+|<sub>automation.epex_spot_fetch_data||||<sub>automation|
+|<sub>epex_spot_data_update</sub><br><sup>epexspot_data_update|||<sub>binary_sensor|<sub>template|
+|<sub>epex_spot_data_price</sub><br><sup>epexspot_price|<sub>EUR/MWh||<sub>sensor|<sub>template|
+|<sub>epex_spot_data_price_3</sub><br><sup>epexspot_price_1|<sub>EUR/MWh||<sub>sensor|<sub>epexspot|
+|<sub>epex_spot_data_price_1</sub><br><sup>epexspot_price_2|<sub>EUR/MWh||<sub>sensor|<sub>epexspot|
+|<sub>epex_spot_data_price_2</sub><br><sup>epexspot_price_3|<sub>EUR/MWh||<sub>sensor|<sub>epexspot|
+|<sub>epex_spot_data_net_price</sub><br><sup>epexspot_net_price|<sub>ct/kWh||<sub>sensor|<sub>template|
+|<sub>epex_spot_data_net_price_3</sub><br><sup>epexspot_net_price_1|<sub>ct/kWh||<sub>sensor|<sub>epexspot|
+|<sub>epex_spot_data_net_price_1</sub><br><sup>epexspot_net_price_2|<sub>ct/kWh||<sub>sensor|<sub>epexspot|
+|<sub>epex_spot_data_net_price_2</sub><br><sup>epexspot_net_price_3|<sub>ct/kWh||<sub>sensor|<sub>epexspot|
+|<sub>epex_spot_data_quantile</sub><br><sup>epexspot_quantile|||<sub>sensor|<sub>template|
+|<sub>epex_spot_data_quantile_3</sub><br><sup>epexspot_quantile_1|||<sub>sensor|<sub>epexspot|
+|<sub>epex_spot_data_quantile_1</sub><br><sup>epexspot_quantile_2|||<sub>sensor|<sub>epexspot|
+|<sub>epex_spot_data_quantile_2</sub><br><sup>epexspot_quantile_3|||<sub>sensor|<sub>epexspot|
 
 ### Solcast
 
