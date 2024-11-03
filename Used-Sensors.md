@@ -171,44 +171,44 @@ The diagram and the table below shows the definitions and calculations used for 
 
 ### Solcast
 
-|<sub>Variable|<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
-| --- | --- | ---:| --- | --- | --- |
-|<sub>solcast_forecast_today|<sub>sensor.solcast_pv_forecast_prognose_heute|<sub>sensor||<sub>solcast|
-|<sub>solcast_forecast_tomorrow|<sub>sensor.solcast_pv_forecast_prognose_fur_morgen|<sub>sensor||<sub>solcast|
-|<sub>solcast_last_poll_time|<sub>sensor.solcast_pv_forecast_zuletzt_abgefragte_api|<sub>sensor||<sub>solcast|
-|<sub>solcast_api_request_limit|<sub>sensor.solcast_pv_forecast_api_limit|<sub>sensor||<sub>solcast|
-|<sub>solcast_api_request_used|<sub>sensor.solcast_pv_forecast_verwendete_api|<sub>sensor||<sub>solcast|
-||<sub>automation.solcast_pv_forecast_api_update|||<sub>automation|
-||<sub>sensor.solcast_pv_forecast_api_update|<sub>sensor||<sub>template|
+|<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
+| --- | ---:| --- | --- | --- |
+|<sub>solcast_pv_forecast_prognose_heute</sub><br><sup>solcast_forecast_today|<sub>kWh||<sub>sensor|<sub>solcast|
+|<sub>solcast_pv_forecast_prognose_fur_morgen</sub><br><sup>solcast_forecast_tomorrow|<sub>kWh||<sub>sensor|<sub>solcast|
+|<sub>solcast_pv_forecast_zuletzt_abgefragte_api</sub><br><sup>solcast_last_poll_time|||<sub>sensor|<sub>solcast|
+|<sub>solcast_pv_forecast_api_limit</sub><br><sup>solcast_api_request_limit|||<sub>sensor|<sub>solcast|
+|<sub>solcast_pv_forecast_verwendete_api</sub><br><sup>solcast_api_request_used|||<sub>sensor|<sub>solcast|
+|<sub>solcast_pv_forecast_api_update||||<sub>automation|
+|<sub>solcast_pv_forecast_api_update|||<sub>sensor|<sub>template|
 
 ### SG-Ready
 
-|<sub>Variable|<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
-| --- | --- | ---:| --- | --- | --- |
-|<sub>sg_ready_hp_lock|<sub>switch.406_wp_sg_ready_evu|<sub>switch||<sub>shelly|
-|<sub>sg_ready_pv_excess|<sub>switch.406_wp_sg_ready_pv_ma|<sub>switch||<sub>shelly|
-||<sub>sensor.sg_ready_mode|<sub>sensor||<sub>template|
+|<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
+| --- | ---:| --- | --- | --- |
+|<sub>406_wp_sg_ready_evu</sub><br><sup>sg_ready_hp_lock|||<sub>switch|<sub>shelly|
+|<sub>406_wp_sg_ready_pv_ma</sub><br><sup>sg_ready_pv_excess|||<sub>switch|<sub>shelly|
+|<sub>sg_ready_mode|||<sub>sensor|<sub>template|
 
 ### Tibber
 
-|<sub>Variable|<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
-| --- | --- | ---:| --- | --- | --- |
-||<sub>sensor.tibber_prices|<sub>sensor||<sub>rest|
-||<sub>sensor.tibber_electricity_spot_price|<sub>sensor||<sub>rest|
-||<sub>sensor.tibber_hourly_cost|<sub>sensor||<sub>rest|
-||<sub>sensor.tibber_daily_cost|<sub>sensor||<sub>rest|
-||<sub>sensor.tibber_monthly_cost|<sub>sensor||<sub>rest|
-||<sub>sensor.tibber_yearly_cost|<sub>sensor||<sub>rest|
-||<sub>sensor.tibber_strompreisentwicklung_website_text|<sub>sensor||<sub>multiscrape|
-||<sub>input_number.tibber_basic_fee_monthly|<sub>input_number||<sub>helper|
-||<sub>input_number.tibber_grid_usage_fee_daily|<sub>input_number||<sub>helper|
-||<sub>input_number.tibber_electricity_meter_fee_daily|<sub>input_number||<sub>helper|
-||<sub>input_number.tibber_vat_rate|<sub>input_number||<sub>helper|
-||<sub>sensor.tibber_hourly_cost_total|<sub>sensor||<sub>template|
-||<sub>sensor.tibber_daily_cost_total|<sub>sensor||<sub>template|
-||<sub>sensor.tibber_monthly_cost_total|<sub>sensor||<sub>template|
-||<sub>sensor.tibber_yearly_cost_total|<sub>sensor||<sub>template|
-||<sub>sensor.tibber_hourly_cost_statistics|<sub>sensor||<sub>template|
-||<sub>sensor.tibber_daily_cost_statistics|<sub>sensor||<sub>template|
-||<sub>sensor.tibber_monthly_cost_statistics|<sub>sensor||<sub>template|
-||<sub>sensor.tibber_yearly_cost_statistics|<sub>sensor||<sub>template|
+|<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
+| --- | ---:| --- | --- | --- |
+|<sub>tibber_prices|<sub>EUR||<sub>sensor|<sub>rest|
+|<sub>tibber_electricity_spot_price|<sub>EUR||<sub>sensor|<sub>rest|
+|<sub>tibber_hourly_cost|<sub>EUR||<sub>sensor|<sub>rest|
+|<sub>tibber_daily_cost|<sub>EUR||<sub>sensor|<sub>rest|
+|<sub>tibber_monthly_cost|<sub>EUR||<sub>sensor|<sub>rest|
+|<sub>tibber_yearly_cost|<sub>EUR||<sub>sensor|<sub>rest|
+|<sub>tibber_strompreisentwicklung_website_text|||<sub>sensor|<sub>multiscrape|
+|<sub>tibber_basic_fee_monthly|<sub>€||<sub>input_number|<sub>helper|
+|<sub>tibber_grid_usage_fee_daily|<sub>€||<sub>input_number|<sub>helper|
+|<sub>tibber_electricity_meter_fee_daily|<sub>€||<sub>input_number|<sub>helper|
+|<sub>tibber_vat_rate|||<sub>input_number|<sub>helper|
+|<sub>tibber_hourly_cost_total|<sub>EUR||<sub>sensor|<sub>template|
+|<sub>tibber_daily_cost_total|<sub>EUR||<sub>sensor|<sub>template|
+|<sub>tibber_monthly_cost_total|<sub>EUR||<sub>sensor|<sub>template|
+|<sub>tibber_yearly_cost_total|<sub>EUR||<sub>sensor|<sub>template|
+|<sub>tibber_hourly_cost_statistics|<sub>EUR||<sub>sensor|<sub>template|
+|<sub>tibber_daily_cost_statistics|<sub>EUR||<sub>sensor|<sub>template|
+|<sub>tibber_monthly_cost_statistics|<sub>EUR||<sub>sensor|<sub>template|
+|<sub>tibber_yearly_cost_statistics|<sub>EUR||<sub>sensor|<sub>template|
