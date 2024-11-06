@@ -116,6 +116,7 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>p_grid_forecast</sub><br><sup>grid_active_power_forecast|<sub>W||<sub>sensor|<sub>emhass|
 |<sub>p_load_forecast</sub><br><sup>house_power_forecast|<sub>W||<sub>sensor|<sub>emhass|
 |<sub>p_hybrid_inverter</sub><br><sup>inv_active_power_forecast|<sub>W||<sub>sensor|<sub>emhass|
+|<sub>p_batt_forecast</sub><br><sup>bat_active_power_forecast|<sub>W||<sub>sensor|<sub>emhass|
 |<sub>optim_status</sub><br><sup>prediction_status|||<sub>sensor|<sub>emhass|
 
 ### HEMS
