@@ -165,6 +165,10 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>epex_spot_data_net_price_3</sub><br><sup>epexspot_net_price_1|<sub>ct/kWh||<sub>sensor|<sub>epexspot|
 |<sub>epex_spot_data_net_price_1</sub><br><sup>epexspot_net_price_2|<sub>ct/kWh||<sub>sensor|<sub>epexspot|
 |<sub>epex_spot_data_net_price_2</sub><br><sup>epexspot_net_price_3|<sub>ct/kWh||<sub>sensor|<sub>epexspot|
+|<sub>epex_spot_data_rank</sub><br><sup>epexspot_rank|||<sub>sensor|<sub>template|
+|<sub>epex_spot_data_rank_3</sub><br><sup>epexspot_rank_1|||<sub>sensor|<sub>epexspot|
+|<sub>epex_spot_data_rank_1</sub><br><sup>epexspot_rank_2|||<sub>sensor|<sub>epexspot|
+|<sub>epex_spot_data_rank_2</sub><br><sup>epexspot_rank_3|||<sub>sensor|<sub>epexspot|
 |<sub>epex_spot_data_quantile</sub><br><sup>epexspot_quantile|||<sub>sensor|<sub>template|
 |<sub>epex_spot_data_quantile_3</sub><br><sup>epexspot_quantile_1|||<sub>sensor|<sub>epexspot|
 |<sub>epex_spot_data_quantile_1</sub><br><sup>epexspot_quantile_2|||<sub>sensor|<sub>epexspot|
