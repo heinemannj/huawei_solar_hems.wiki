@@ -93,8 +93,8 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>32087|<sub>Inverter_Internal_Temperature|<sub>°C||<sub>sensor|<sub>Huawei Solar|
 |<sub>30362|<sub>Inverter_Rated_power</sub><br><sup>inv_rated_power|<sub>W||<sub>sensor|<sub>Huawei Solar|
 |<sub>30075|<sub>Inverter Max active power</sub><br><sup>inv_max_active_power</sup><br><sub>sensor.inverter_power|<sub>W||<sub>sensor|<sub>Huawei Solar|
-||<sub>Inverter_Total_Efficiency|<sub>%|<sub>= inv_out_total / (pv_yield_total + bat_out_total - bat_in_total) * 100<br>= **[32106]** / (**[32108]** + **[37068]** - **[37066]**) * 100|<sub>sensor|<sub>Template|
-||<sub>Inverter_Daily_Efficiency|<sub>%|<sub>= inv_out / (pv_yield + bat_out - bat_in) * 100<br>= **[32114]** / (UM(**[32108]**) + **[37017]** - **[37015]**)|<sub>sensor|<sub>Template|
+||<sub>Inverter_Total_Efficiency</sub><br><sup>inv_efficiency_total|<sub>%|<sub>= inv_out_total / (pv_yield_total + bat_out_total - bat_in_total) * 100<br>= **[32106]** / (**[32108]** + **[37068]** - **[37066]**) * 100|<sub>sensor|<sub>Template|
+||<sub>Inverter_Daily_Efficiency</sub><br><sup>inv_efficiency|<sub>%|<sub>= inv_out / (pv_yield + bat_out - bat_in) * 100<br>= **[32114]** / (UM(**[32108]**) + **[37017]** - **[37015]**)|<sub>sensor|<sub>Template|
 ||<sub>Inverter_Efficiency_Average|<sub>%||
 
 ## Energy management
@@ -103,7 +103,7 @@ The diagram and the table below shows the definitions and calculations used for 
 
 |<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
 | --- | ---:| --- | --- | --- |
-|<sub>emhass_naive_mpc_optim_forecast||||<sub>automation|
+|<sub>emhass_naive_mpc_optim_forecast</sub><br><sup>emhass_forecast||||<sub>automation|
 |<sub>emhass_prediction_horizon</sub><br><sup>prediction_horizon||<sub>((prediction_end_time_tomorrow - now())/60/30) + 1|<sub>sensor|<sub>template|
 |<sub>emhass_forecast_data|||<sub>sensor|<sub>template|
 |<sub>emhass_publish_data||||<sub>rest command|
@@ -130,10 +130,10 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>epexspot_quantile_setpoint_low|||<sub>input_number|<sub>helper|
 |<sub>epexspot_quantile_setpoint_neutral|||<sub>input_number|<sub>helper|
 |<sub>epexspot_quantile_setpoint_high|||<sub>input_number|<sub>helper|
-|<sub>batteries_charge_from_grid|||<sub>binary_sensor|<sub>template|
-|<sub>batteries_maximum_charging_power|||<sub>binary_sensor|<sub>template|
-|<sub>batteries_maximum_discharging_power|||<sub>binary_sensor|<sub>template|
-|<sub>batteries_forcible_charge|||<sub>binary_sensor|<sub>template|
+|<sub>batteries_charge_from_grid</sub><br><sup>inv_in_grid_control|||<sub>binary_sensor|<sub>template|
+|<sub>batteries_maximum_charging_power</sub><br><sup>bat_max_charge_power_control|||<sub>binary_sensor|<sub>template|
+|<sub>batteries_maximum_discharging_power</sub><br><sup>bat_max_discharge_power_control|||<sub>binary_sensor|<sub>template|
+|<sub>batteries_forcible_charge</sub><br><sup>bat_forcible_charge_control|||<sub>binary_sensor|<sub>template|
 |<sub>load_forecast_remaining_today_every_minute</sub><br><sup>house_in_forecast|<sub>kWh||<sub>sensor|<sub>template|
 |<sub>solcast_forecast_remaining_today_every_minute</sub><br><sup>inv_in_solar_forecast|<sub>kWh||<sub>sensor|<sub>template|
 
@@ -155,7 +155,7 @@ The diagram and the table below shows the definitions and calculations used for 
 
 |<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
 | --- | ---:| --- | --- | --- |
-|<sub>automation.epex_spot_fetch_data||||<sub>automation|
+|<sub>automation.epex_spot_fetch_data</sub><br><sup>epexspot_fetch_data||||<sub>automation|
 |<sub>epex_spot_data_update</sub><br><sup>epexspot_data_update|||<sub>binary_sensor|<sub>template|
 |<sub>epex_spot_data_price</sub><br><sup>epexspot_price|<sub>EUR/MWh||<sub>sensor|<sub>template|
 |<sub>epex_spot_data_price_3</sub><br><sup>epexspot_price_1|<sub>EUR/MWh||<sub>sensor|<sub>epexspot|
@@ -183,8 +183,8 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>solcast_pv_forecast_zuletzt_abgefragte_api</sub><br><sup>solcast_last_poll_time|||<sub>sensor|<sub>solcast|
 |<sub>solcast_pv_forecast_api_limit</sub><br><sup>solcast_api_request_limit|||<sub>sensor|<sub>solcast|
 |<sub>solcast_pv_forecast_verwendete_api</sub><br><sup>solcast_api_request_used|||<sub>sensor|<sub>solcast|
-|<sub>solcast_pv_forecast_api_update||||<sub>automation|
-|<sub>solcast_pv_forecast_api_update|||<sub>sensor|<sub>template|
+|<sub>solcast_pv_forecast_api_update</sub><br><sup>solcast_api_update||||<sub>automation|
+|<sub>solcast_pv_forecast_api_update</sub><br><sup>solcast_api_update_control|||<sub>sensor|<sub>template|
 
 ### SG-Ready
 
