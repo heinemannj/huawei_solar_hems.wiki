@@ -24,7 +24,7 @@ The diagram and the table below shows the definitions and calculations used for 
 ||<sub>Inverter_PV_2_Power</sub><br><sup>**pv_2_power**|<sub>W|<sub>= pv_2_voltage * pv_2_current<br>= **[32018] * [32019]**|<sub>sensor|<sub>Template|
 ||<sub>Inverter_PV_Power</sub><br><sup>**pv_power**|<sub>W|<sub>= pv_1_power + pv_2_power<br>= **[32016] * [32017]** + **[32018] * [32019]**|<sub>sensor|<sub>Template|
 |<sub>**32064**|<sub>Inverter_Input_Power</sub><br><sup>**inv_in_power**|<sub>W||<sub>sensor|<sub>Huawei Solar|
-||<sub>~Inverter_Input_Power_Corrected~|<sub>W|~<sub>= [32064]*n~|<sub>sensor|<sub>Template|
+||<sub>~Inverter_Input_Power_Corrected~</sub><br><sup>inv_in_power_corrected|<sub>W|~<sub>= [32064]*n~|<sub>sensor|<sub>Template|
 |<sub>**32080**|<sub>Inverter_Active_Power</sub><br><sup>**inv_active_power**|<sub>W|<sub>In(-), Out(+)|<sub>sensor|<sub>Huawei Solar|
 |<sub>37765|<sub>~Batteries_Charge_Discharge_Power~|<sub>W|<sub>= bat_active_power<br>= inv_in_power - inv_active_power<br>In(+), Out(-)|<sub>sensor|<sub>Huawei Solar|
 ||<sub>Batteries_Active_Power</sub><br><sup>**bat_active_power**|<sub>W|<sub>= inv_in_power - inv_active_power<br>**= [32064] - [32080]**<br>In(+), Out(-)|<sub>sensor|<sub>Template|
@@ -104,7 +104,7 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
 | --- | ---:| --- | --- | --- |
 |<sub>emhass_naive_mpc_optim_forecast</sub><br><sup>emhass_forecast||||<sub>automation|
-|<sub>emhass_prediction_horizon</sub><br><sup>prediction_horizon||<sub>((prediction_end_time_tomorrow - now())/60/30) + 1|<sub>sensor|<sub>template|
+|<sub>emhass_prediction_horizon</sub><br><sup>emhass_prediction_horizon||<sub>((prediction_end_time_tomorrow - now())/60/30) + 1|<sub>sensor|<sub>template|
 |<sub>emhass_forecast_data|||<sub>sensor|<sub>template|
 |<sub>emhass_publish_data||||<sub>rest command|
 |<sub>emhass_perfect_optim||||<sub>rest command|
@@ -113,11 +113,11 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>emhass_ml_load_forecast_model_fit||||<sub>rest command|
 |<sub>emhass_ml_load_forecast_model_predict||||<sub>rest command|
 |<sub>emhass_ml_load_forecast_model_tune||||<sub>rest command|
-|<sub>p_grid_forecast</sub><br><sup>grid_active_power_forecast|<sub>W||<sub>sensor|<sub>emhass|
+|<sub>p_grid_forecast</sub><br><sup>emhass_grid_active_power_forecast|<sub>W||<sub>sensor|<sub>emhass|
 |<sub>p_load_forecast</sub><br><sup>house_power_forecast|<sub>W||<sub>sensor|<sub>emhass|
 |<sub>p_hybrid_inverter</sub><br><sup>inv_active_power_forecast|<sub>W||<sub>sensor|<sub>emhass|
 |<sub>p_batt_forecast</sub><br><sup>bat_active_power_forecast|<sub>W||<sub>sensor|<sub>emhass|
-|<sub>optim_status</sub><br><sup>prediction_status|||<sub>sensor|<sub>emhass|
+|<sub>optim_status</sub><br><sup>emhass_optim_status|||<sub>sensor|<sub>emhass|
 
 ### HEMS
 
@@ -180,9 +180,9 @@ The diagram and the table below shows the definitions and calculations used for 
 | --- | ---:| --- | --- | --- |
 |<sub>solcast_pv_forecast_prognose_heute</sub><br><sup>solcast_forecast_today|<sub>kWh||<sub>sensor|<sub>solcast|
 |<sub>solcast_pv_forecast_prognose_fur_morgen</sub><br><sup>solcast_forecast_tomorrow|<sub>kWh||<sub>sensor|<sub>solcast|
-|<sub>solcast_pv_forecast_zuletzt_abgefragte_api</sub><br><sup>solcast_last_poll_time|||<sub>sensor|<sub>solcast|
-|<sub>solcast_pv_forecast_api_limit</sub><br><sup>solcast_api_request_limit|||<sub>sensor|<sub>solcast|
-|<sub>solcast_pv_forecast_verwendete_api</sub><br><sup>solcast_api_request_used|||<sub>sensor|<sub>solcast|
+|<sub>solcast_pv_forecast_zuletzt_abgefragte_api</sub><br><sup>solcast_poll|||<sub>sensor|<sub>solcast|
+|<sub>solcast_pv_forecast_api_limit</sub><br><sup>solcast_api_limit|||<sub>sensor|<sub>solcast|
+|<sub>solcast_pv_forecast_verwendete_api</sub><br><sup>solcast_api_used|||<sub>sensor|<sub>solcast|
 |<sub>solcast_pv_forecast_api_update</sub><br><sup>solcast_api_update||||<sub>automation|
 |<sub>solcast_pv_forecast_api_update</sub><br><sup>solcast_api_update_control|||<sub>sensor|<sub>template|
 
