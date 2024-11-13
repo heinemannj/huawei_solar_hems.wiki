@@ -137,7 +137,7 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>load_forecast_remaining_today_every_minute</sub><br><sup>house_in_forecast|<sub>kWh||<sub>sensor|<sub>template|
 |<sub>solcast_forecast_remaining_today_every_minute</sub><br><sup>inv_in_solar_forecast|<sub>kWh||<sub>sensor|<sub>template|
 
-### Sun2
+### HEMS Sun (sun2)
 
 |<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
 | --- | ---:| --- | --- | --- |
@@ -151,7 +151,7 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>hems_sun_pv_excess_start</sub><br><sup>pv_excess_start_time|||<sub>sensor|<sub>template|
 |<sub>hems_sun_pv_excess_end</sub><br><sup>pv_excess_end_time|||<sub>sensor|<sub>template|
 
-### EPEXspot
+### EPEX Spot data
 
 |<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
 | --- | ---:| --- | --- | --- |
@@ -174,7 +174,7 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>epex_spot_data_quantile_1</sub><br><sup>epexspot_quantile_2|||<sub>sensor|<sub>epexspot|
 |<sub>epex_spot_data_quantile_2</sub><br><sup>epexspot_quantile_3|||<sub>sensor|<sub>epexspot|
 
-### Solcast
+### Solcast PV forecast
 
 |<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
 | --- | ---:| --- | --- | --- |
@@ -186,7 +186,7 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>solcast_pv_forecast_api_update</sub><br><sup>solcast_api_update||||<sub>automation|
 |<sub>solcast_pv_forecast_api_update</sub><br><sup>solcast_api_update_control|||<sub>sensor|<sub>template|
 
-### SG-Ready
+### SG-Ready controller
 
 |<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
 | --- | ---:| --- | --- | --- |
@@ -194,7 +194,7 @@ The diagram and the table below shows the definitions and calculations used for 
 |<sub>406_wp_sg_ready_pv_ma</sub><br><sup>sg_ready_pv_excess|||<sub>switch|<sub>shelly|
 |<sub>sg_ready_mode|||<sub>sensor|<sub>template|
 
-### Tibber
+### Tibber billing
 
 |<sub>Entity|<sub>Unit|<sub>Calculation|<sub>Type|<sub>Integration|
 | --- | ---:| --- | --- | --- |
