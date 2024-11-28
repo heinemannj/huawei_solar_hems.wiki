@@ -119,6 +119,7 @@ Accessible under:
 |<sup><sub><a name="c11">[custom:mushroom](https://github.com/piitaya/lovelace-mushroom)</a>|<sup><sub>HACS|<sup><sub>Mushroom is a collection of cards for Home Assistant Dashboard UI.
 |<sup><sub><a name="c12">[picture-elements](https://www.home-assistant.io/dashboards/picture-elements/)</a>|<sup><sub>N/A|<sup><sub>Position icons or text and even services on an image based on coordinates.
 |<sup><sub><a name="c13">[custom:bar-card](https://github.com/custom-cards/bar-card)</a>|<sup><sub>HACS|<sup><sub>Customizable Animated Bar card.
+|<sup><sub><a name="c14">[custom:auto-entities](https://github.com/thomasloven/lovelace-auto-entities)</a>|<sup><sub>HACS|<sup><sub>Automatically populate lovelace cards with entities matching certain criteria.
 
 1. Download all above Custom Cards with `HACS`.
 2. Restart HA.
