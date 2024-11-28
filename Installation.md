@@ -120,6 +120,7 @@ Accessible under:
 |<sup><sub><a name="c12">[picture-elements](https://www.home-assistant.io/dashboards/picture-elements/)</a>|<sup><sub>N/A|<sup><sub>Position icons or text and even services on an image based on coordinates.
 |<sup><sub><a name="c13">[custom:bar-card](https://github.com/custom-cards/bar-card)</a>|<sup><sub>HACS|<sup><sub>Customizable Animated Bar card.
 |<sup><sub><a name="c14">[custom:auto-entities](https://github.com/thomasloven/lovelace-auto-entities)</a>|<sup><sub>HACS|<sup><sub>Automatically populate lovelace cards with entities matching certain criteria.
+|<sup><sub><a name="c15">[custom:fold-entity-row](https://github.com/thomasloven/lovelace-fold-entity-row)</a>|<sup><sub>HACS|<sup><sub>Fold away and hide rows in lovelace [entities](https://www.home-assistant.io/lovelace/entities/) cards.
 
 1. Download all above Custom Cards with `HACS`.
 2. Restart HA.
