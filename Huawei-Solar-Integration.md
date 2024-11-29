@@ -50,8 +50,10 @@ recorder:
 
 # Sensors
 
-* **All Sensors shiped by** `Huawei Solar` Integration, **including the Diagnostic and the less popular** sensors which are disabled by default.
+* **Sensors shiped by** `Huawei Solar` Integration, **including the Diagnostic and the less popular** sensors which are disabled by default.
   - The less popular **to be enabled after installation** by going to the settings page of the relevant device, clicking on +XX entities not shown, clicking in the relevant sensor and then clicking Enable in the settings window.
+    - sensor.inverter_rated_power
+    - sensor.inverter_internal_temperature
 
 * **All advandced Configuration sensors** by using the elevate permissions feature.
   - **To be activated during Integration installation**.
