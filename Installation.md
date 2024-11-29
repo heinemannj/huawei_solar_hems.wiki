@@ -124,6 +124,7 @@ Accessible under:
 |<sup><sub><a name="c16">[custom:stack-in-card](https://github.com/custom-cards/stack-in-card)</a>|<sup><sub>HACS|<sup><sub>It allows to group multiple cards into one card without the borders. By default, it will stack everything vertically.
 |<sup><sub><a name="c17">[custom:multiple-entity-row](https://github.com/benct/lovelace-multiple-entity-row)</a>|<sup><sub>HACS|<sup><sub>Show multiple entity states, attributes and icons on entity rows in Home Assistant's Lovelace UI.
 |<sup><sub><a name="c18">[custom:tabbed-card](https://github.com/kinghat/tabbed-card)</a>|<sup><sub>HACS|<sup><sub>A custom card for home assistant that utilizes tabs to segregate individual cards.
+|<sup><sub><a name="c19">[custom:sunsynk-power-flow-card](https://github.com/slipx06/sunsynk-power-flow-card)</a>|<sup><sub>HACS|<sup><sub>An animated Home Assistant card to emulate the power flow.
 
 1. Download all above Custom Cards with `HACS`.
 2. Restart HA.
