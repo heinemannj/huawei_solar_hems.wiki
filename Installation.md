@@ -123,6 +123,7 @@ Accessible under:
 |<sup><sub><a name="c15">[custom:fold-entity-row](https://github.com/thomasloven/lovelace-fold-entity-row)</a>|<sup><sub>HACS|<sup><sub>Fold away and hide rows in lovelace [entities](https://www.home-assistant.io/lovelace/entities/) cards.
 |<sup><sub><a name="c16">[custom:stack-in-card](https://github.com/custom-cards/stack-in-card)</a>|<sup><sub>HACS|<sup><sub>It allows to group multiple cards into one card without the borders. By default, it will stack everything vertically.
 |<sup><sub><a name="c17">[custom:multiple-entity-row](https://github.com/benct/lovelace-multiple-entity-row)</a>|<sup><sub>HACS|<sup><sub>Show multiple entity states, attributes and icons on entity rows in Home Assistant's Lovelace UI.
+|<sup><sub><a name="c18">[custom:tabbed-card](https://github.com/kinghat/tabbed-card)</a>|<sup><sub>HACS|<sup><sub>A custom card for home assistant that utilizes tabs to segregate individual cards.
 
 1. Download all above Custom Cards with `HACS`.
 2. Restart HA.
